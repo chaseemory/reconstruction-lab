@@ -1,0 +1,12 @@
+[workspace]
+[package]
+name = "interp-lab"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[dependencies]
+contour-dsp = { path = "../../../crates/contour-dsp" }
+wide = "1.7.1"
+libc = "0.2"
+[profile.release]
+codegen-units = 1

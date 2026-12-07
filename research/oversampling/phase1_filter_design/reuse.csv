@@ -1,0 +1,4 @@
+n4,n2,identical_f64,max_abs_difference,delay_input_frames,active_2x,center,max_branch_gain_error
+8193,4097,True,0.0,1024.0,2048,1.0,8.704503995459528e-17
+16385,8193,True,0.0,2048.0,4096,1.0,2.99644836276151e-17
+32769,16385,True,0.0,4096.0,8192,1.0,9.20540930308645e-17

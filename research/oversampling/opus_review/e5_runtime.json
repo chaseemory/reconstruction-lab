@@ -1,0 +1,190 @@
+{
+ "L4-N16385-B35": {
+  "white noise \u00b11": {
+   "max_abs_err": 2.437832086889308e-16,
+   "rms_err": 2.900636734391248e-17,
+   "max_err_ulps_of_output": 293.3274860895557,
+   "p999_err_ulps": 68.04558252413213,
+   "max_abs_output": 1.855501135203167,
+   "copy_bit_exact": true,
+   "samples": 98304,
+   "ragged_blocks_bit_identical": true,
+   "sd4_max_abs_err_vs_stored_filter": 2.5248479528847025e-16,
+   "sd4_rms_err_vs_stored_filter": 3.021096272813436e-17,
+   "sd4_copy_and_half_phase_identical_to_s4": true
+  },
+  "pink noise 0.9 peak": {
+   "max_abs_err": 1.6574322186108646e-16,
+   "rms_err": 1.1810807407467818e-17,
+   "max_err_ulps_of_output": 63.57862049052116,
+   "p999_err_ulps": 18.965664543722358,
+   "max_abs_output": 0.9252064945365941,
+   "copy_bit_exact": true,
+   "samples": 98304,
+   "ragged_blocks_bit_identical": true,
+   "sd4_max_abs_err_vs_stored_filter": 1.965160234854118e-16,
+   "sd4_rms_err_vs_stored_filter": 1.5970571270281037e-17,
+   "sd4_copy_and_half_phase_identical_to_s4": true
+  },
+  "multitone": {
+   "max_abs_err": 1.8861892070061473e-16,
+   "rms_err": 2.6340023908713054e-17,
+   "max_err_ulps_of_output": 431.02356416656875,
+   "p999_err_ulps": 114.06641392671244,
+   "max_abs_output": 0.9785648267670526,
+   "copy_bit_exact": true,
+   "samples": 98304,
+   "ragged_blocks_bit_identical": true,
+   "sd4_max_abs_err_vs_stored_filter": 1.906356414324831e-16,
+   "sd4_rms_err_vs_stored_filter": 2.6536026736875025e-17,
+   "sd4_copy_and_half_phase_identical_to_s4": true
+  },
+  "tone 23.9 kHz 0.99": {
+   "max_abs_err": 1.3134122497062934e-15,
+   "rms_err": 1.582464717966543e-16,
+   "max_err_ulps_of_output": 1428.2105807992384,
+   "p999_err_ulps": 287.61940141824755,
+   "max_abs_output": 1.0624927030126725,
+   "copy_bit_exact": true,
+   "samples": 98304,
+   "ragged_blocks_bit_identical": true,
+   "sd4_max_abs_err_vs_stored_filter": 9.777638671161074e-16,
+   "sd4_rms_err_vs_stored_filter": 1.28386833088409e-16,
+   "sd4_copy_and_half_phase_identical_to_s4": true
+  },
+  "log sweep 20 Hz-23.99 kHz": {
+   "max_abs_err": 3.672646955411786e-16,
+   "rms_err": 3.0264378507768406e-17,
+   "max_err_ulps_of_output": 272.08355123459785,
+   "p999_err_ulps": 9.413526866093004,
+   "max_abs_output": 2.1456962646545246,
+   "copy_bit_exact": true,
+   "samples": 98304,
+   "ragged_blocks_bit_identical": true,
+   "sd4_max_abs_err_vs_stored_filter": 3.49307126587091e-16,
+   "sd4_rms_err_vs_stored_filter": 3.9839038639191825e-17,
+   "sd4_copy_and_half_phase_identical_to_s4": true
+  },
+  "sign-matched half phase": {
+   "max_abs_err": 1.5060416321662657e-15,
+   "rms_err": 1.4891009693163678e-16,
+   "max_err_ulps_of_output": 2329.8427531472535,
+   "p999_err_ulps": 532.7037088362212,
+   "max_abs_output": 5.009192110841739,
+   "copy_bit_exact": true,
+   "samples": 98304,
+   "ragged_blocks_bit_identical": true,
+   "sd4_max_abs_err_vs_stored_filter": 1.0319927734480263e-15,
+   "sd4_rms_err_vs_stored_filter": 1.0408320306685249e-16,
+   "sd4_copy_and_half_phase_identical_to_s4": true
+  },
+  "sign-matched phase 1": {
+   "max_abs_err": 1.5060416321662657e-15,
+   "rms_err": 1.4891009693163678e-16,
+   "max_err_ulps_of_output": 2329.8427531472535,
+   "p999_err_ulps": 532.7037088362212,
+   "max_abs_output": 5.009192110841739,
+   "copy_bit_exact": true,
+   "samples": 98304,
+   "ragged_blocks_bit_identical": true,
+   "sd4_max_abs_err_vs_stored_filter": 1.0319927734480263e-15,
+   "sd4_rms_err_vs_stored_filter": 1.0408320306685249e-16,
+   "sd4_copy_and_half_phase_identical_to_s4": true
+  },
+  "cancellation phase 1": {
+   "max_abs_err": 1.3763914453050738e-15,
+   "rms_err": 1.4836723087559615e-16,
+   "max_err_ulps_of_output": 5799.685506294507,
+   "p999_err_ulps": 323.51418749674104,
+   "max_abs_output": 5.009192110841739,
+   "copy_bit_exact": true,
+   "samples": 98304,
+   "ragged_blocks_bit_identical": true,
+   "sd4_max_abs_err_vs_stored_filter": 1.214778073369703e-15,
+   "sd4_rms_err_vs_stored_filter": 1.048738530818982e-16,
+   "sd4_copy_and_half_phase_identical_to_s4": true
+  }
+ },
+ "L2-N8193-B35": {
+  "white noise \u00b11": {
+   "max_abs_err": 2.062796637851587e-16,
+   "rms_err": 2.230685694743559e-17,
+   "max_err_ulps_of_output": 286.0136570996991,
+   "p999_err_ulps": 57.45838979364159,
+   "max_abs_output": 1.855501135203167,
+   "copy_bit_exact": true,
+   "samples": 49152,
+   "ragged_blocks_bit_identical": true
+  },
+  "pink noise 0.9 peak": {
+   "max_abs_err": 1.6574322186108646e-16,
+   "rms_err": 1.2340862629061591e-17,
+   "max_err_ulps_of_output": 63.57862049052116,
+   "p999_err_ulps": 18.516377971404275,
+   "max_abs_output": 0.9252064945365941,
+   "copy_bit_exact": true,
+   "samples": 49152,
+   "ragged_blocks_bit_identical": true
+  },
+  "multitone": {
+   "max_abs_err": 1.8861892070061473e-16,
+   "rms_err": 2.3125519633398513e-17,
+   "max_err_ulps_of_output": 431.02356416656875,
+   "p999_err_ulps": 85.74122739193064,
+   "max_abs_output": 0.9785648267670526,
+   "copy_bit_exact": true,
+   "samples": 49152,
+   "ragged_blocks_bit_identical": true
+  },
+  "tone 23.9 kHz 0.99": {
+   "max_abs_err": 9.777638671161074e-16,
+   "rms_err": 1.2217293844051573e-16,
+   "max_err_ulps_of_output": 165.5779927171711,
+   "p999_err_ulps": 10.137644587413982,
+   "max_abs_output": 1.0620861249860745,
+   "copy_bit_exact": true,
+   "samples": 49152,
+   "ragged_blocks_bit_identical": true
+  },
+  "log sweep 20 Hz-23.99 kHz": {
+   "max_abs_err": 3.49307126587091e-16,
+   "rms_err": 3.090624429575522e-17,
+   "max_err_ulps_of_output": 55.0735090255727,
+   "p999_err_ulps": 4.414032803139431,
+   "max_abs_output": 2.1456962646545246,
+   "copy_bit_exact": true,
+   "samples": 49152,
+   "ragged_blocks_bit_identical": true
+  },
+  "sign-matched half phase": {
+   "max_abs_err": 1.0319927734480263e-15,
+   "rms_err": 9.87351479075554e-17,
+   "max_err_ulps_of_output": 600.8913014140905,
+   "p999_err_ulps": 10.353838207045243,
+   "max_abs_output": 5.009192110841739,
+   "copy_bit_exact": true,
+   "samples": 49152,
+   "ragged_blocks_bit_identical": true
+  },
+  "sign-matched phase 1": {
+   "max_abs_err": 1.0319927734480263e-15,
+   "rms_err": 9.87351479075554e-17,
+   "max_err_ulps_of_output": 600.8913014140905,
+   "p999_err_ulps": 10.353838207045243,
+   "max_abs_output": 5.009192110841739,
+   "copy_bit_exact": true,
+   "samples": 49152,
+   "ragged_blocks_bit_identical": true
+  },
+  "cancellation phase 1": {
+   "max_abs_err": 1.214778073369703e-15,
+   "rms_err": 9.910212137858192e-17,
+   "max_err_ulps_of_output": 600.8913014140905,
+   "p999_err_ulps": 10.353713207045217,
+   "max_abs_output": 5.009192110841739,
+   "copy_bit_exact": true,
+   "samples": 49152,
+   "ragged_blocks_bit_identical": true
+  }
+ }
+}

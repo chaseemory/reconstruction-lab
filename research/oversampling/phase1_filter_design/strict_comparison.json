@@ -1,0 +1,53 @@
+[
+  {
+    "mode": "centered",
+    "n": 16385,
+    "cutoff_hz": 24000,
+    "pass_hz": 23865.234375,
+    "stop_hz": 24134.765625,
+    "peak_pass_db": 8.432115139219738e-16,
+    "stop_db": -320.143253089449,
+    "pb_image_db": -320.143253089449,
+    "full_image_db": -6.020599913279624,
+    "full_residual_peak": 0.7071067811865476,
+    "uniform_input_rms_residual": 0.01466512399452791,
+    "desired_nyquist": 0.5,
+    "delay_ms": 42.666666666666664,
+    "nonzero": 12289,
+    "generation_dps": 80
+  },
+  {
+    "mode": "strict",
+    "n": 32769,
+    "cutoff_hz": 23932.6171875,
+    "pass_hz": 23865.234375,
+    "stop_hz": 24000,
+    "peak_pass_db": 9.186393615758035e-16,
+    "stop_db": -319.46202562267695,
+    "pb_image_db": -325.1365610219039,
+    "full_image_db": -319.46202562267695,
+    "full_residual_peak": 1.0000000000000002,
+    "uniform_input_rms_residual": 0.05049395232669177,
+    "desired_nyquist": -1.0118730856196913e-16,
+    "delay_ms": 85.33333333333333,
+    "nonzero": 32769,
+    "generation_dps": 75
+  },
+  {
+    "mode": "strict-equal-length-control",
+    "n": 16385,
+    "cutoff_hz": 23932.6171875,
+    "pass_hz": 23865.234375,
+    "stop_hz": 24000,
+    "peak_pass_db": 0.006915753557685752,
+    "stop_db": -61.97949596270724,
+    "pb_image_db": -324.5752168258047,
+    "full_image_db": -61.97949596270724,
+    "full_residual_peak": 0.9992041116717287,
+    "uniform_input_rms_residual": 0.04787493352087399,
+    "desired_nyquist": 0.0007962055524373729,
+    "delay_ms": 42.666666666666664,
+    "nonzero": 16385,
+    "generation_dps": 75
+  }
+]

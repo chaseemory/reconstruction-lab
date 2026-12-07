@@ -1,0 +1,28 @@
+{
+  "os": "Linux-7.3.7-1-aarch64-ARCH-aarch64-with-glibc2.43",
+  "mpd": [
+    "playlistlength: 0",
+    "state: stop"
+  ],
+  "pcm": {
+    "/proc/asound/card0/pcm0p/sub0/hw_params": "closed",
+    "/proc/asound/card0/pcm0p/sub1/hw_params": "closed",
+    "/proc/asound/card0/pcm0p/sub2/hw_params": "closed",
+    "/proc/asound/card0/pcm0p/sub3/hw_params": "closed",
+    "/proc/asound/card0/pcm0p/sub4/hw_params": "closed",
+    "/proc/asound/card0/pcm0p/sub5/hw_params": "closed",
+    "/proc/asound/card0/pcm0p/sub6/hw_params": "closed",
+    "/proc/asound/card0/pcm0p/sub7/hw_params": "closed",
+    "/proc/asound/card1/pcm0p/sub0/hw_params": "closed",
+    "/proc/asound/card2/pcm0p/sub0/hw_params": "closed",
+    "/proc/asound/card3/pcm0p/sub0/hw_params": "access: RW_INTERLEAVED\nformat: S24_LE\nsubformat: STD\nchannels: 2\nrate: 48000 (48000/1)\nperiod_size: 128\nbuffer_size: 1152"
+  },
+  "firmware_tool": null,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Arch Linux rust 1:1.100.1-1.1)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "flags": "-C target-cpu=cortex-a72",
+  "native_sha256": {
+    "research/oversampling/review-detail-scratch/target/release/interp-lab": "5bdc00744c647081b01f8f60f527dccdc883ffff6df51b0f7b726711fb21ed55",
+    "research/oversampling/review-timing-scratch/target/release/interp-lab": "1ac8372aa3f51fb2d0db5c95d4ef30f6e37631243626a6a072c95794a8d64e70",
+    "research/oversampling/opus_review/kernels/target/release/review-kernels": "e3f5311c57722a412e32c6fa89bd5f56360a67d23fbaad07c9ee078a37659b23"
+  }
+}

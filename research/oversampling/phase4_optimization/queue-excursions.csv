@@ -1,0 +1,5 @@
+cohort,n,workers,blocks,late_2period,episodes_2period,late_20ms,episodes_20ms,max_queue_ms,max_first_block_start_after_release_ms,max_work_ms
+recovery,8193,1,450000,0,0,0,0,2.782391,0.539412,0.313312
+recovery,16385,2,450000,13,4,0,0,5.275692,1.820669,3.208743
+same-length,16385,1,450000,0,0,0,0,3.580607,1.126391,0.546455
+aggressive,32769,2,450000,6,3,0,0,4.607415,1.479348,2.544168

@@ -1,0 +1,382 @@
+{
+  "flat": {
+    "tracks": 91,
+    "src_seconds": 19441.280598639456,
+    "sink_seconds": 19449.717569161,
+    "frames": 3436413392,
+    "src_max": 1.467418942570359,
+    "peak_quantiles": [
+      -0.2758282196427769,
+      1.1042063170962526,
+      1.929127215833687,
+      2.1267661240439004,
+      2.7189288777348195,
+      3.0047153991775533
+    ],
+    "interpolation_rise_db": [
+      1.103866784596665,
+      2.1267661240439004,
+      3.0147939922118248
+    ],
+    "worst_id": 66,
+    "levels": {
+      "0": {
+        "tracks": 80,
+        "frames": 2463716,
+        "channel_samples": 2710187,
+        "frames_per_million": 716.944010792052,
+        "runs": 964598,
+        "longest_ms": 0.6462585034013606,
+        "clipped_seconds": 13.966642148526077,
+        "source_clipped_tracks": 1,
+        "only_after_tracks": 79
+      },
+      "1": {
+        "tracks": 51,
+        "frames": 891,
+        "channel_samples": 983,
+        "frames_per_million": 0.25928196010242993,
+        "runs": 522,
+        "longest_ms": 0.05102040816326531,
+        "clipped_seconds": 0.005051020408163265,
+        "source_clipped_tracks": 1,
+        "only_after_tracks": 50
+      },
+      "2": {
+        "tracks": 7,
+        "frames": 13,
+        "channel_samples": 14,
+        "frames_per_million": 0.0037830140082284955,
+        "runs": 10,
+        "longest_ms": 0.017006802721088437,
+        "clipped_seconds": 7.369614512471656e-05,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 7
+      },
+      "3": {
+        "tracks": 1,
+        "frames": 1,
+        "channel_samples": 1,
+        "frames_per_million": 0.00029100107755603813,
+        "runs": 1,
+        "longest_ms": 0.005668934240362812,
+        "clipped_seconds": 5.668934240362812e-06,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 1
+      }
+    },
+    "limiter": {
+      "clipped_frames": 0,
+      "max_gr": 3.0047153991775533,
+      "tracks_gr": 78,
+      "duty": 2.445269430572095,
+      "median_change": -0.005981741227180265,
+      "most_change": -0.19312801235748484,
+      "matched_error_dbr": -42.044560152514094
+    }
+  },
+  "mild_cut": {
+    "tracks": 91,
+    "src_seconds": 19441.280598639456,
+    "sink_seconds": 19449.717569161,
+    "frames": 3436413392,
+    "src_max": 0.19631161278417952,
+    "peak_quantiles": [
+      -1.2305843284194178,
+      0.07675867763201,
+      0.8906198800106069,
+      1.244526394609876,
+      1.7996908988642812,
+      2.1006202904145574
+    ],
+    "interpolation_rise_db": [
+      0.38703700619809445,
+      1.5947270292797955,
+      2.4045546029765936
+    ],
+    "worst_id": 66,
+    "levels": {
+      "0": {
+        "tracks": 51,
+        "frames": 549,
+        "channel_samples": 657,
+        "frames_per_million": 0.15975959157826491,
+        "runs": 315,
+        "longest_ms": 0.022675736961451247,
+        "clipped_seconds": 0.0031122448979591837,
+        "source_clipped_tracks": 4,
+        "only_after_tracks": 47
+      },
+      "1": {
+        "tracks": 9,
+        "frames": 32,
+        "channel_samples": 40,
+        "frames_per_million": 0.00931203448179322,
+        "runs": 23,
+        "longest_ms": 0.017006802721088437,
+        "clipped_seconds": 0.00018140589569160998,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 9
+      },
+      "2": {
+        "tracks": 1,
+        "frames": 1,
+        "channel_samples": 1,
+        "frames_per_million": 0.00029100107755603813,
+        "runs": 1,
+        "longest_ms": 0.005668934240362812,
+        "clipped_seconds": 5.668934240362812e-06,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 1
+      },
+      "3": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      }
+    },
+    "limiter": {
+      "clipped_frames": 0,
+      "max_gr": 2.1006202904145574,
+      "tracks_gr": 44,
+      "duty": 0.01871824742728358,
+      "median_change": -1.4195105706674513e-06,
+      "most_change": -0.002389275686984182,
+      "matched_error_dbr": -59.109126586809154
+    }
+  },
+  "tonal": {
+    "tracks": 91,
+    "src_seconds": 19441.280598639456,
+    "sink_seconds": 19449.717569161,
+    "frames": 3436413392,
+    "src_max": -4.339009501718223,
+    "peak_quantiles": [
+      -6.862401695952858,
+      -4.912076551314883,
+      -4.348715437282797,
+      -4.2248787636610565,
+      -4.1320174671868655,
+      -3.895080373014352
+    ],
+    "interpolation_rise_db": [
+      0.07458809562426882,
+      0.7146333523789982,
+      1.085868634745222
+    ],
+    "worst_id": 66,
+    "levels": {
+      "0": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      },
+      "1": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      },
+      "2": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      },
+      "3": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      }
+    },
+    "limiter": {
+      "clipped_frames": 0,
+      "max_gr": 0.0,
+      "tracks_gr": 0,
+      "duty": 0.0,
+      "median_change": 0.0,
+      "most_change": -0.0,
+      "matched_error_dbr": null
+    }
+  },
+  "corrective_eq": {
+    "tracks": 91,
+    "src_seconds": 19441.280598639456,
+    "sink_seconds": 19449.717569161,
+    "frames": 3436413392,
+    "src_max": -0.28839747561656726,
+    "peak_quantiles": [
+      -2.5745857158759238,
+      -1.0131386424153837,
+      -0.4320997081598248,
+      -0.382648792948576,
+      -0.33286135771036607,
+      -0.2510587712991784
+    ],
+    "interpolation_rise_db": [
+      0.02106361863472376,
+      0.19062633980013388,
+      0.3109213073568284
+    ],
+    "worst_id": 45,
+    "levels": {
+      "0": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      },
+      "1": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      },
+      "2": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      },
+      "3": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      }
+    },
+    "limiter": {
+      "clipped_frames": 0,
+      "max_gr": 0.0,
+      "tracks_gr": 0,
+      "duty": 0.0,
+      "median_change": 0.0,
+      "most_change": -0.0,
+      "matched_error_dbr": null
+    }
+  },
+  "corrective": {
+    "tracks": 91,
+    "src_seconds": 19441.280598639456,
+    "sink_seconds": 19449.717569161,
+    "frames": 3436413392,
+    "src_max": -0.6074337183944918,
+    "peak_quantiles": [
+      -3.717239645571441,
+      -1.3200399393342916,
+      -0.6079391377710753,
+      -0.5768172278913746,
+      -0.4773385946433075,
+      -0.43167093738913226
+    ],
+    "interpolation_rise_db": [
+      0.0065599851687294704,
+      0.2256311088532752,
+      0.33686303760680325
+    ],
+    "worst_id": 62,
+    "levels": {
+      "0": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      },
+      "1": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      },
+      "2": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      },
+      "3": {
+        "tracks": 0,
+        "frames": 0,
+        "channel_samples": 0,
+        "frames_per_million": 0.0,
+        "runs": 0,
+        "longest_ms": 0.0,
+        "clipped_seconds": 0.0,
+        "source_clipped_tracks": 0,
+        "only_after_tracks": 0
+      }
+    },
+    "limiter": {
+      "clipped_frames": 0,
+      "max_gr": 0.0,
+      "tracks_gr": 0,
+      "duty": 0.0,
+      "median_change": 0.0,
+      "most_change": -0.0,
+      "matched_error_dbr": null
+    }
+  }
+}

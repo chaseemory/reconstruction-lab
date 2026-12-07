@@ -1,0 +1,254 @@
+[
+  {
+    "l": 4,
+    "n": 32769,
+    "signal": "impulse",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 32769,
+    "signal": "impulse",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 32769,
+    "signal": "impulse",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 32769,
+    "signal": "random",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 32769,
+    "signal": "random",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 32769,
+    "signal": "random",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 32769,
+    "signal": "signed-zero",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 32769,
+    "signal": "signed-zero",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 32769,
+    "signal": "signed-zero",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 16385,
+    "signal": "impulse",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 16385,
+    "signal": "impulse",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 16385,
+    "signal": "impulse",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 16385,
+    "signal": "random",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 16385,
+    "signal": "random",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 16385,
+    "signal": "random",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 16385,
+    "signal": "signed-zero",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 16385,
+    "signal": "signed-zero",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 4,
+    "n": 16385,
+    "signal": "signed-zero",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 16385,
+    "signal": "impulse",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 16385,
+    "signal": "impulse",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 16385,
+    "signal": "impulse",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 16385,
+    "signal": "random",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 16385,
+    "signal": "random",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 16385,
+    "signal": "random",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 16385,
+    "signal": "signed-zero",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 16385,
+    "signal": "signed-zero",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 16385,
+    "signal": "signed-zero",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 8193,
+    "signal": "impulse",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 8193,
+    "signal": "impulse",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 8193,
+    "signal": "impulse",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 8193,
+    "signal": "random",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 8193,
+    "signal": "random",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 8193,
+    "signal": "random",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 8193,
+    "signal": "signed-zero",
+    "blocks": "32",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 8193,
+    "signal": "signed-zero",
+    "blocks": "1,5,7,31,67",
+    "max_vs_32": 0.0
+  },
+  {
+    "l": 2,
+    "n": 8193,
+    "signal": "signed-zero",
+    "blocks": "128,3",
+    "max_vs_32": 0.0
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "max_error_double_double_vs_80_decimal": 2.9149897809941922e-33,
+  "direct_vs_strided_high_bitwise": true,
+  "low_limb_difference": 0.0
+}

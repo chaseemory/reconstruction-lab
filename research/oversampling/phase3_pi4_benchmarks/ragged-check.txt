@@ -1,0 +1,2 @@
+All four ragged-block outputs matched the aligned Pi vectors byte for byte.
+Additional conservative configuration: 48 kHz, 4×, N=8193, beta=35, s4. Pi block pattern 1,5,7,31,67 and Mac block pattern 32, identical SHA-256 over both channels and the complete drain: 2aa5483a744af975a67d8967abff4a48ace16f7fdea291ee39576e7228736f42.

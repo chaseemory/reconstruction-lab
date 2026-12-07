@@ -1,0 +1,122 @@
+{
+ "L4-N16385-B35": {
+  "23865.23": {
+   "desired": 1.0,
+   "image_nearest": -2.7755575615628914e-16,
+   "image_nearest_db": -311.1329952303793,
+   "residual": 5.322706064955493e-15
+  },
+  "23932.62": {
+   "desired": 0.9992034044721918,
+   "image_nearest": 0.0007965955278111114,
+   "image_nearest_db": -61.975242722089135,
+   "residual": 0.001126556199154167
+  },
+  "23986.52": {
+   "desired": 0.7288828916970322,
+   "image_nearest": 0.2711171083033517,
+   "image_nearest_db": -11.33686152538723,
+   "residual": 0.38341749155370375
+  },
+  "23999.0": {
+   "desired": 0.518006377987874,
+   "image_nearest": 0.4819936220121596,
+   "image_nearest_db": -6.339174170627622,
+   "residual": 0.6816419172269035
+  },
+  "white_input_relative_rms": 0.014657450003042667,
+  "residual_power_equivalent_hz": 5.156180174200692,
+  "residual_above_0.001_from_hz": 23931.94,
+  "residual_above_1e-06_from_hz": 23902.5
+ },
+ "L4-N8193-B35": {
+  "23865.23": {
+   "desired": 0.9992040976433547,
+   "image_nearest": 0.0007959023566450341,
+   "image_nearest_db": -61.98280418724126,
+   "residual": 0.0011255759070922919
+  },
+  "23932.62": {
+   "desired": 0.9374987567270148,
+   "image_nearest": 0.06250124327304851,
+   "image_nearest_db": -24.08222687191717,
+   "residual": 0.08839010590188064
+  },
+  "23986.52": {
+   "desired": 0.6195938094281104,
+   "image_nearest": 0.38040619057210945,
+   "image_nearest_db": -8.395048482987383,
+   "residual": 0.537975593917606
+  },
+  "23999.0": {
+   "desired": 0.5090054337696475,
+   "image_nearest": 0.49099456623036936,
+   "image_nearest_db": -6.178466282559961,
+   "residual": 0.6943711746144713
+  },
+  "white_input_relative_rms": 0.020733786031504088,
+  "residual_power_equivalent_hz": 10.317357196804656,
+  "residual_above_0.001_from_hz": 23863.88,
+  "residual_above_1e-06_from_hz": 23805.0
+ },
+ "L4-N32769-B35": {
+  "23865.23": {
+   "desired": 0.9999999999999999,
+   "image_nearest": 0.0,
+   "image_nearest_db": -6000.0,
+   "residual": 5.892881946998207e-15
+  },
+  "23932.62": {
+   "desired": 1.0,
+   "image_nearest": -3.3306690738754696e-16,
+   "image_nearest_db": -309.5493703094268,
+   "residual": 7.152111528976949e-16
+  },
+  "23986.52": {
+   "desired": 0.8894937296095623,
+   "image_nearest": 0.11050627039088051,
+   "image_nearest_db": -19.132261567378862,
+   "residual": 0.15627946631373849
+  },
+  "23999.0": {
+   "desired": 0.5359768786812684,
+   "image_nearest": 0.46402312131879875,
+   "image_nearest_db": -6.669207578083771,
+   "residual": 0.6562277914236937
+  },
+  "white_input_relative_rms": 0.010359362187027885,
+  "residual_power_equivalent_hz": 2.575593238128556,
+  "residual_above_0.001_from_hz": 23965.97,
+  "residual_above_1e-06_from_hz": 23951.25
+ },
+ "strict-L4-N32769-B35": {
+  "23865.23": {
+   "desired": 1.0,
+   "image_nearest": -3.0531133177191805e-16,
+   "image_nearest_db": -310.3051415272148,
+   "residual": 2.8762866110855174e-15
+  },
+  "23932.62": {
+   "desired": 0.4998986804510976,
+   "image_nearest": 5.551115123125783e-17,
+   "image_nearest_db": -325.1123953170997,
+   "residual": 0.5001013195489024
+  },
+  "23986.52": {
+   "desired": 1.882270542208353e-08,
+   "image_nearest": 1.7208456881689926e-15,
+   "image_nearest_db": -295.28516144041424,
+   "residual": 0.9999999811772946
+  },
+  "23999.0": {
+   "desired": 8.604228440844963e-16,
+   "image_nearest": -2.7755575615628914e-16,
+   "image_nearest_db": -311.1329952303793,
+   "residual": 0.9999999999999991
+  },
+  "white_input_relative_rms": 0.05048982625146954,
+  "residual_power_equivalent_hz": 61.181341317685984,
+  "residual_above_0.001_from_hz": 23899.59,
+  "residual_above_1e-06_from_hz": 23884.44
+ }
+}

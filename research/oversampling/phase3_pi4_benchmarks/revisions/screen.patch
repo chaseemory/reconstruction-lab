@@ -1,0 +1,463 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -22,35 +22,6 @@
+ }
+ #[cfg(not(target_os = "linux"))]
+ fn pin(_: usize) {}
+-#[cfg(target_os = "linux")]
+-fn monotonic_ns() -> u64 {
+-    unsafe {
+-        let mut ts = std::mem::zeroed();
+-        assert_eq!(libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut ts), 0);
+-        ts.tv_sec as u64 * 1_000_000_000 + ts.tv_nsec as u64
+-    }
+-}
+-#[cfg(target_os = "linux")]
+-fn sleep_until_ns(ns: u64) {
+-    let ts = libc::timespec {
+-        tv_sec: (ns / 1_000_000_000) as _,
+-        tv_nsec: (ns % 1_000_000_000) as _,
+-    };
+-    loop {
+-        let rc = unsafe {
+-            libc::clock_nanosleep(
+-                libc::CLOCK_MONOTONIC,
+-                libc::TIMER_ABSTIME,
+-                &ts,
+-                std::ptr::null_mut(),
+-            )
+-        };
+-        if rc != libc::EINTR {
+-            assert_eq!(rc, 0);
+-            break;
+-        }
+-    }
+-}
+ fn cpu_time() -> f64 {
+     unsafe {
+         let mut t = std::mem::zeroed();
+@@ -85,19 +56,7 @@
+     assert!(matches!(mode, "single" | "time" | "phase" | "channel"));
+     let blocks: usize = a[7].parse().unwrap();
+     let bands: usize = a[8].parse().unwrap();
+-    let intermittent = a[9] == "gestures";
+-    let device = a[9] == "device" || intermittent;
+-    let revision_at = |block: usize| {
+-        let frames = block * b;
+-        if intermittent {
+-            frames / (30 * rate) * 240 + (frames % (30 * rate) * 120 / rate).min(240)
+-        } else {
+-            frames * 120 / rate
+-        }
+-    };
+-    let paced = a[9] == "1" || device;
+-    let hw_period = (rate * l / 500).max(128);
+-    let mut updates = Vec::new();
++    let paced = a[9] == "1";
+     let split = b / 2;
+     let kind = &a[5];
+     let mut chain = if bands == 0 {
+@@ -121,21 +80,6 @@
+             sample_rate: rate as u32,
+             max_block_frames: b,
+         };
+-        if device {
+-            let count = revision_at(blocks + 64) + 1;
+-            for rev in 1..=count {
+-                let mut next = profile.clone();
+-                let theta = (rev as f64) * std::f64::consts::TAU / 240.;
+-                let idx = (bands / 2).min(bands - 1);
+-                next.bands[idx].hz *= 2f64.powf(theta.sin() * 0.5);
+-                next.bands[idx].gain_db += 2. * theta.sin();
+-                updates.push(
+-                    next.prepare(cfg, rev as u64)
+-                        .unwrap()
+-                        .with_headroom_transitions(),
+-                );
+-            }
+-        }
+         Some(
+             LiveRenderChain::new(
+                 &profile.prepare(cfg, 0).unwrap(),
+@@ -161,14 +105,9 @@
+         let worker = if parallel {
+             Some(scope.spawn(move || {
+                 pin(1);
+-                let mut startcpu = cpu_time();
+-                let mut count = 0;
++                let startcpu = cpu_time();
+                 let mut dst = vec![[0.; 2]; b * l];
+                 while let Ok(src) = recv.recv() {
+-                    if count == 64 {
+-                        startcpu = cpu_time();
+-                    }
+-                    count += 1;
+                     match mode {
+                         "time" => bank.run(kind, &src[split..], &mut dst[split * l..], 0..l, 0..2),
+                         "channel" => bank.run(kind, &src, &mut dst, 0..l, 1..2),
+@@ -192,47 +131,16 @@
+         let mut host_start = 0.;
+         let mut start = Instant::now();
+         let period = Duration::from_secs_f64(b as f64 / rate as f64);
+-        #[cfg(target_os = "linux")]
+-        let absolute = std::env::var_os("CONTOUR_LAB_ABSOLUTE").is_some();
+-        #[cfg(target_os = "linux")]
+-        let mut origin = 0;
+         let warm = 64;
+         let mut worst_check = 0f64;
+-        let mut last_revision = 0;
+-        let mut queue_misses = 0;
+-        let mut full_queue_misses = 0;
+-        let mut min_queue_us = f64::INFINITY;
+-        let mut max_lag_us = 0.0f64;
+-        let mut trace = Vec::with_capacity(blocks);
+         for n in 0..blocks + warm {
+             if n == warm {
+                 host_start = cpu_time();
+                 start = Instant::now();
+-                #[cfg(target_os = "linux")]
+-                {
+-                    origin = monotonic_ns();
+-                }
+-            }
+-            let block = n.saturating_sub(warm);
+-            let consumed = ((block + 1) * b * l).div_ceil(hw_period) * hw_period;
+-            let release = if device {
+-                start + Duration::from_secs_f64(consumed as f64 / (rate * l) as f64)
+-            } else {
+-                start + period * (block as u32)
+-            };
+-
++            }
++            let release = start + period * (n.saturating_sub(warm) as u32);
+             if paced && n >= warm {
+-                let wait = release.saturating_duration_since(Instant::now());
+-                if !wait.is_zero() {
+-                    #[cfg(target_os = "linux")]
+-                    if absolute {
+-                        sleep_until_ns(origin + (release - start).as_nanos() as u64);
+-                    } else {
+-                        std::thread::sleep(wait);
+-                    }
+-                    #[cfg(not(target_os = "linux"))]
+-                    std::thread::sleep(wait);
+-                }
++                std::thread::sleep(release.saturating_duration_since(Instant::now()));
+             }
+             let begin = Instant::now();
+             let x = Arc::get_mut(&mut input).unwrap();
+@@ -247,17 +155,7 @@
+                 }
+             }
+             if let Some(c) = &mut chain {
+-                let rev = revision_at(n);
+-                let update = if device && rev > last_revision {
+-                    Some(&updates[rev - 1])
+-                } else {
+-                    None
+-                };
+-                c.process_block(1, &mut x[k..], update).unwrap();
+-                if update.is_some() {
+-                    assert_eq!(c.applied_revision(), rev as u64);
+-                }
+-                last_revision = rev;
++                c.process_block(1, &mut x[k..], None).unwrap();
+             }
+             if parallel {
+                 send.send(input.clone()).unwrap();
+@@ -304,21 +202,6 @@
+             let finish = Instant::now();
+             if n >= warm {
+                 times.push((finish - begin).as_secs_f64() * 1e6);
+-                if device {
+-                    let output_hz = (rate * l) as f64;
+-                    let lag = (finish - start).as_secs_f64() * 1e6
+-                        - 1e6 * (block * b * l) as f64 / output_hz;
+-                    let left = 1e6 * (2 * hw_period) as f64 / output_hz - lag;
+-                    let full = 1e6 * (rate * l / 50) as f64 / output_hz - lag;
+-                    queue_misses += usize::from(left < 0.);
+-                    full_queue_misses += usize::from(full < 0.);
+-                    min_queue_us = min_queue_us.min(left);
+-                    max_lag_us = max_lag_us.max(lag);
+-                    trace.push((
+-                        finish.duration_since(release).as_nanos() as u64,
+-                        (finish - begin).as_nanos() as u64,
+-                    ));
+-                }
+                 walltimes.push(if paced {
+                     (finish - release).as_secs_f64() * 1e6
+                 } else {
+@@ -345,18 +228,6 @@
+             }
+         }
+         let host_cpu = cpu_time() - host_start;
+-        if device {
+-            eprintln!(
+-                "queue,{hw_period},{queue_misses},{full_queue_misses},{min_queue_us:.4},{max_lag_us:.4}"
+-            );
+-            if let Ok(name) = std::env::var("CONTOUR_LAB_TRACE") {
+-                use std::io::Write;
+-                let mut f = std::io::BufWriter::new(std::fs::File::create(name).unwrap());
+-                for (response, work) in trace {
+-                    writeln!(f, "{response},{work}").unwrap();
+-                }
+-            }
+-        }
+         drop(send);
+         let other = worker.map_or(0., |w| w.join().unwrap());
+         let audio = blocks as f64 * b as f64 / rate as f64;
+--- a/src/kernel.rs
++++ b/src/kernel.rs
+@@ -13,12 +13,6 @@
+ 
+ impl Bank {
+     pub fn new(h: &[f64], l: usize) -> Self {
+-        assert!(matches!(l, 2 | 4) && h.len() > 2 * l);
+-        assert!(
+-            h.iter()
+-                .zip(h.iter().rev())
+-                .all(|(a, b)| a.is_finite() && a == b)
+-        );
+         assert_eq!((h.len() - 1) % (2 * l), 0);
+         let k = (h.len() - 1) / l;
+         let copy = h
+@@ -96,187 +90,6 @@
+         }
+     }
+ 
+-    #[inline(never)]
+-    unsafe fn wings<const T: usize, const FOUR: bool>(&self, x: &[Frame], y: &mut [Frame]) {
+-        let l = if FOUR { 4 } else { 2 };
+-        let k = self.k;
+-        let mut i = 0;
+-        while i + T <= y.len() / l {
+-            unsafe {
+-                let zero = vdupq_n_f64(0.);
+-                let mut lo = [zero; T];
+-                let mut mid = [zero; T];
+-                let mut hi = [zero; T];
+-                // The outside taps enter first. Conjugate phases exchange their
+-                // coefficients across the center. The half phase folds on itself.
+-                for j in 0..k / 2 {
+-                    let coeff = self.packed.as_ptr().add(j * (l - 1));
+-                    let pair = if FOUR {
+-                        vld1q_f64(coeff)
+-                    } else {
+-                        vdupq_n_f64(*coeff)
+-                    };
+-                    for t in 0..T {
+-                        let left = vld1q_f64(x.get_unchecked(i + t + j + 1).as_ptr());
+-                        let right = vld1q_f64(x.get_unchecked(i + t + k - j).as_ptr());
+-                        let both = vaddq_f64(left, right);
+-                        if FOUR {
+-                            lo[t] = vfmaq_laneq_f64::<0>(lo[t], left, pair);
+-                            lo[t] = vfmaq_n_f64(lo[t], right, *coeff.add(2));
+-                            hi[t] = vfmaq_n_f64(hi[t], left, *coeff.add(2));
+-                            hi[t] = vfmaq_laneq_f64::<0>(hi[t], right, pair);
+-                            mid[t] = vfmaq_laneq_f64::<1>(mid[t], both, pair);
+-                        } else {
+-                            mid[t] = vfmaq_laneq_f64::<0>(mid[t], both, pair);
+-                        }
+-                    }
+-                }
+-                for t in 0..T {
+-                    let frame = (i + t) * l;
+-                    y[frame] = x[i + t + k / 2];
+-                    vst1q_f64(y[frame + l / 2].as_mut_ptr(), mid[t]);
+-                    if FOUR {
+-                        vst1q_f64(y[frame + 1].as_mut_ptr(), lo[t]);
+-                        vst1q_f64(y[frame + 3].as_mut_ptr(), hi[t]);
+-                    }
+-                }
+-            }
+-            i += T;
+-        }
+-        if i < y.len() / l {
+-            // A short final tile preserves the same outside-in FP64 order.
+-            unsafe {
+-                self.wings::<1, FOUR>(&x[i..], &mut y[i * l..]);
+-            }
+-        }
+-    }
+-
+-    // An input-vector sliding window across adjacent output instants. Unroll a
+-    // complete rotation so physical registers can keep the previous vectors.
+-    #[inline(never)]
+-    unsafe fn slide<const T: usize, const FOUR: bool>(&self, x: &[Frame], y: &mut [Frame]) {
+-        let l = if FOUR { 4 } else { 2 };
+-        let k = self.k;
+-        let mut i = 0;
+-        while i + T <= y.len() / l && (k / 2) % T == 0 {
+-            unsafe {
+-                let zero = vdupq_n_f64(0.);
+-                let mut a = [zero; T];
+-                let mut b = [zero; T];
+-                let mut c = [zero; T];
+-                let mut left = [zero; T];
+-                let mut right = [zero; T];
+-                for t in 0..T {
+-                    left[t] = vld1q_f64(x.get_unchecked(i + 1 + t).as_ptr());
+-                    right[t] = vld1q_f64(x.get_unchecked(i + k + t).as_ptr());
+-                }
+-                for base in (0..k / 2).step_by(T) {
+-                    for q in 0..T {
+-                        let j = base + q;
+-                        let coeff = self.packed.as_ptr().add(j * (l - 1));
+-                        let v = if FOUR {
+-                            vld1q_f64(coeff)
+-                        } else {
+-                            vdupq_n_f64(*coeff)
+-                        };
+-                        for t in 0..T {
+-                            let f = left[(q + t) % T];
+-                            let g = right[(T + t - q) % T];
+-                            if FOUR {
+-                                a[t] = vfmaq_laneq_f64::<0>(a[t], f, v);
+-                                a[t] = vfmaq_n_f64(a[t], g, *coeff.add(2));
+-                                c[t] = vfmaq_n_f64(c[t], f, *coeff.add(2));
+-                                c[t] = vfmaq_laneq_f64::<0>(c[t], g, v);
+-                                b[t] = vfmaq_laneq_f64::<1>(b[t], vaddq_f64(f, g), v);
+-                            } else {
+-                                b[t] = vfmaq_laneq_f64::<0>(b[t], vaddq_f64(f, g), v);
+-                            }
+-                        }
+-                        left[q] = vld1q_f64(x.get_unchecked(i + j + T + 1).as_ptr());
+-                        right[T - 1 - q] = vld1q_f64(x.get_unchecked(i + k - j - 1).as_ptr());
+-                    }
+-                }
+-                for t in 0..T {
+-                    let frame = (i + t) * l;
+-                    y[frame] = x[i + t + k / 2];
+-                    vst1q_f64(y[frame + l / 2].as_mut_ptr(), b[t]);
+-                    if FOUR {
+-                        vst1q_f64(y[frame + 1].as_mut_ptr(), a[t]);
+-                        vst1q_f64(y[frame + 3].as_mut_ptr(), c[t]);
+-                    }
+-                }
+-            }
+-            i += T;
+-        }
+-        if i < y.len() / l {
+-            // A short final tile preserves the same outside-in FP64 order.
+-            unsafe {
+-                self.wings::<1, FOUR>(&x[i..], &mut y[i * l..]);
+-            }
+-        }
+-    }
+-
+-    // Lanes are two consecutive outputs of the same phase and channel.
+-    unsafe fn time_lanes(&self, x: &[Frame], y: &mut [Frame], lanes: std::ops::Range<usize>) {
+-        let l = self.l;
+-        let count = y.len() / l;
+-        for i in (0..count - count % 2).step_by(2) {
+-            for ch in lanes.clone() {
+-                for p in 0..l {
+-                    if self.copy && p == 0 {
+-                        y[i * l][ch] = x[i + self.k / 2][ch];
+-                        y[(i + 1) * l][ch] = x[i + 1 + self.k / 2][ch];
+-                        continue;
+-                    }
+-                    let from = i + usize::from(p != 0);
+-                    unsafe {
+-                        let mut sums = [vdupq_n_f64(0.); 4];
+-                        for (j, &c) in self.c[p].iter().enumerate() {
+-                            let pair = vld2q_f64(x.as_ptr().add(from + j).cast());
+-                            sums[j % 4] =
+-                                vfmaq_n_f64(sums[j % 4], if ch == 0 { pair.0 } else { pair.1 }, c);
+-                        }
+-                        let v = vaddq_f64(vaddq_f64(sums[0], sums[2]), vaddq_f64(sums[1], sums[3]));
+-                        y[i * l + p][ch] = vgetq_lane_f64::<0>(v);
+-                        y[(i + 1) * l + p][ch] = vgetq_lane_f64::<1>(v);
+-                    }
+-                }
+-            }
+-        }
+-        if count % 2 == 1 {
+-            self.direct(
+-                "scalar",
+-                &x[count - 1..],
+-                &mut y[(count - 1) * l..],
+-                0..l,
+-                lanes,
+-            );
+-        }
+-    }
+-
+-    // Lanes are two polyphase outputs of one channel. The third active phase
+-    // runs in a separate scalar accumulator for the centered 4x comparison.
+-    unsafe fn phase_lanes(&self, x: &[Frame], y: &mut [Frame], lanes: std::ops::Range<usize>) {
+-        for (i, out) in y.chunks_exact_mut(4).enumerate() {
+-            for ch in lanes.clone() {
+-                unsafe {
+-                    let mut pair = vdupq_n_f64(0.);
+-                    let mut third = 0.;
+-                    for j in 0..self.k {
+-                        let c = self.packed.as_ptr().add(3 * j);
+-                        let v = x[i + j + 1][ch];
+-                        pair = vfmaq_n_f64(pair, vld1q_f64(c), v);
+-                        third = v.mul_add(*c.add(2), third);
+-                    }
+-                    out[0][ch] = x[i + self.k / 2][ch];
+-                    out[1][ch] = vgetq_lane_f64::<0>(pair);
+-                    out[2][ch] = vgetq_lane_f64::<1>(pair);
+-                    out[3][ch] = third;
+-                }
+-            }
+-        }
+-    }
+-
+     pub fn run(
+         &self,
+         kind: &str,
+@@ -287,51 +100,7 @@
+     ) {
+         assert_eq!(y.len() % self.l, 0);
+         assert!(x.len() >= self.k + y.len() / self.l);
+-        if phases == (0..self.l) {
+-            if kind == "output-lanes" {
+-                return unsafe { self.time_lanes(x, y, lanes) };
+-            }
+-            if kind == "phase-lanes" && self.copy && self.l == 4 {
+-                return unsafe { self.phase_lanes(x, y, lanes) };
+-            }
+-        }
+         if phases == (0..self.l) && lanes == (0..2) {
+-            if self.copy {
+-                macro_rules! slide {
+-                    ($t:literal) => {
+-                        unsafe {
+-                            if self.l == 4 {
+-                                self.slide::<$t, true>(x, y)
+-                            } else {
+-                                self.slide::<$t, false>(x, y)
+-                            }
+-                        }
+-                    };
+-                }
+-                match kind {
+-                    "s2" => return slide!(2),
+-                    "s4" => return slide!(4),
+-                    "s8" => return slide!(8),
+-                    _ => (),
+-                }
+-                macro_rules! wings {
+-                    ($t:literal) => {
+-                        unsafe {
+-                            if self.l == 4 {
+-                                self.wings::<$t, true>(x, y)
+-                            } else {
+-                                self.wings::<$t, false>(x, y)
+-                            }
+-                        }
+-                    };
+-                }
+-                match kind {
+-                    "w2" => return wings!(2),
+-                    "w4" => return wings!(4),
+-                    "w8" => return wings!(8),
+-                    _ => (),
+-                }
+-            }
+             macro_rules! tile {
+                 ($n:literal) => {
+                     // AArch64 mandates Advanced SIMD on the two research platforms.

@@ -1,0 +1,38 @@
+{
+  "2": {
+    "candidate35": 35,
+    "candidate36": 36,
+    "bespoke": 36.125,
+    "shared": 36.125,
+    "relaxed": 35.75,
+    "deploy": 36.03125,
+    "bespoke_deploy": 36.125
+  },
+  "4": {
+    "candidate35": 35,
+    "candidate36": 36,
+    "bespoke": 36.125,
+    "shared": 36.125,
+    "relaxed": 36.125,
+    "deploy": 36.03125,
+    "bespoke_deploy": 36.03125
+  },
+  "8": {
+    "candidate35": 35,
+    "candidate36": 36,
+    "bespoke": 36.09375,
+    "shared": 36.125,
+    "relaxed": 38,
+    "deploy": 36.03125,
+    "bespoke_deploy": 36.0625
+  },
+  "16": {
+    "candidate35": 35,
+    "candidate36": 36,
+    "bespoke": 36.09375,
+    "shared": 36.125,
+    "relaxed": 36.09375,
+    "deploy": 36.03125,
+    "bespoke_deploy": 36.046875
+  }
+}

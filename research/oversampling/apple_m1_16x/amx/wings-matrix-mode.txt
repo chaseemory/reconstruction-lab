@@ -1,0 +1,9 @@
+thread_count_including_observer,2
+pc,contour-m1-amx-detail,other,39
+pc,libBLAS.dylib,AMX_FMA64,3
+pc,libBLAS.dylib,AMX_FMA64_matrix_masked_product_or_sum,1
+pc,libBLAS.dylib,AMX_FMA64_matrix_multiply_add,579
+pc,libBLAS.dylib,other,154
+pc,libBLAS.dylib,other_AMX_family,637
+worker_cpu_ids,5934588,4,5,6,7
+failed_thread_state_reads,0

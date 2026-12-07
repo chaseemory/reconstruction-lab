@@ -1,0 +1,9 @@
+thread_count_including_observer,2
+pc,libBLAS.dylib,AMX_FMA64,7
+pc,libBLAS.dylib,AMX_FMA64_matrix_multiply_add,594
+pc,libBLAS.dylib,other,126
+pc,libBLAS.dylib,other_AMX_family,671
+pc,libdyld.dylib,other,1
+pc,libsystem_pthread.dylib,other,1
+worker_cpu_ids,5934545,4,5,6,7
+failed_thread_state_reads,0

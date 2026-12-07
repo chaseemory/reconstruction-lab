@@ -1,0 +1,38 @@
+{
+  "impulse": {
+    "input_peak": 1.0,
+    "output_peak": 1.0,
+    "over_output_frames": 0,
+    "output_peak_dbfs": 0.0,
+    "num_input": 1,
+    "first_nonzero": 1,
+    "last_nonzero": 16383,
+    "peak_index": 8192,
+    "last_index_after_half_flush": 8195,
+    "nonzero_samples_lost_with_half_flush": 6141
+  },
+  "repeated_12k": {
+    "input_peak": 0.99,
+    "output_peak": 1.4143237646679545,
+    "over_output_frames": 24576,
+    "output_peak_dbfs": 3.010976776395623,
+    "num_input": 16384,
+    "steady_peak": 1.4000714267493641,
+    "steady_dbfs": 2.9230038485908105,
+    "steady_fraction_over": 0.375
+  },
+  "trumpet_native": {
+    "input_peak": 0.6916546821594238,
+    "output_peak": 0.6929722634309791,
+    "over_output_frames": 0,
+    "output_peak_dbfs": -3.1856829579785817,
+    "num_input": 65536
+  },
+  "trumpet_normalized": {
+    "input_peak": 1.0,
+    "output_peak": 1.0019049697855607,
+    "over_output_frames": 2,
+    "output_peak_dbfs": 0.016530617152376508,
+    "num_input": 65536
+  }
+}

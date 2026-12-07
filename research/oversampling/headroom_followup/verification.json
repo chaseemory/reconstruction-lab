@@ -1,0 +1,182 @@
+[
+  {
+    "rate": 44100,
+    "factor": 4,
+    "profile": "flat",
+    "source_frames": 49289,
+    "sink_peak_difference": 4.440892098500626e-16,
+    "checked_pads": 4,
+    "limiter_duty_frames": 205617
+  },
+  {
+    "rate": 44100,
+    "factor": 4,
+    "profile": "tonal",
+    "source_frames": 49289,
+    "sink_peak_difference": 4.440892098500626e-16,
+    "checked_pads": 4,
+    "limiter_duty_frames": 205599
+  },
+  {
+    "rate": 44100,
+    "factor": 4,
+    "profile": "corrective",
+    "source_frames": 49289,
+    "sink_peak_difference": 4.440892098500626e-16,
+    "checked_pads": 4,
+    "limiter_duty_frames": 205602
+  },
+  {
+    "rate": 44100,
+    "factor": 4,
+    "profile": "corrective_eq",
+    "source_frames": 49289,
+    "sink_peak_difference": 6.661338147750939e-16,
+    "checked_pads": 4,
+    "limiter_duty_frames": 205614
+  },
+  {
+    "rate": 44100,
+    "factor": 4,
+    "profile": "mild_cut",
+    "source_frames": 49289,
+    "sink_peak_difference": 8.881784197001252e-16,
+    "checked_pads": 4,
+    "limiter_duty_frames": 205617
+  },
+  {
+    "rate": 44100,
+    "factor": 2,
+    "profile": "flat",
+    "source_frames": 49289,
+    "sink_peak_difference": 0.0,
+    "checked_pads": 4,
+    "limiter_duty_frames": 102808
+  },
+  {
+    "rate": 44100,
+    "factor": 2,
+    "profile": "tonal",
+    "source_frames": 49289,
+    "sink_peak_difference": 2.220446049250313e-16,
+    "checked_pads": 4,
+    "limiter_duty_frames": 102799
+  },
+  {
+    "rate": 44100,
+    "factor": 2,
+    "profile": "corrective",
+    "source_frames": 49289,
+    "sink_peak_difference": 0.0,
+    "checked_pads": 4,
+    "limiter_duty_frames": 102801
+  },
+  {
+    "rate": 44100,
+    "factor": 2,
+    "profile": "corrective_eq",
+    "source_frames": 49289,
+    "sink_peak_difference": 2.220446049250313e-16,
+    "checked_pads": 4,
+    "limiter_duty_frames": 102807
+  },
+  {
+    "rate": 44100,
+    "factor": 2,
+    "profile": "mild_cut",
+    "source_frames": 49289,
+    "sink_peak_difference": 8.881784197001252e-16,
+    "checked_pads": 4,
+    "limiter_duty_frames": 102808
+  },
+  {
+    "rate": 48000,
+    "factor": 4,
+    "profile": "flat",
+    "source_frames": 49289,
+    "sink_peak_difference": 0.0,
+    "checked_pads": 4,
+    "limiter_duty_frames": 205665
+  },
+  {
+    "rate": 48000,
+    "factor": 4,
+    "profile": "tonal",
+    "source_frames": 49289,
+    "sink_peak_difference": 0.0,
+    "checked_pads": 4,
+    "limiter_duty_frames": 205538
+  },
+  {
+    "rate": 48000,
+    "factor": 4,
+    "profile": "corrective",
+    "source_frames": 49289,
+    "sink_peak_difference": 2.220446049250313e-16,
+    "checked_pads": 4,
+    "limiter_duty_frames": 205455
+  },
+  {
+    "rate": 48000,
+    "factor": 4,
+    "profile": "corrective_eq",
+    "source_frames": 49289,
+    "sink_peak_difference": 0.0,
+    "checked_pads": 4,
+    "limiter_duty_frames": 205660
+  },
+  {
+    "rate": 48000,
+    "factor": 4,
+    "profile": "mild_cut",
+    "source_frames": 49289,
+    "sink_peak_difference": 0.0,
+    "checked_pads": 4,
+    "limiter_duty_frames": 205664
+  },
+  {
+    "rate": 48000,
+    "factor": 2,
+    "profile": "flat",
+    "source_frames": 49289,
+    "sink_peak_difference": 0.0,
+    "checked_pads": 4,
+    "limiter_duty_frames": 102832
+  },
+  {
+    "rate": 48000,
+    "factor": 2,
+    "profile": "tonal",
+    "source_frames": 49289,
+    "sink_peak_difference": 0.0,
+    "checked_pads": 4,
+    "limiter_duty_frames": 102724
+  },
+  {
+    "rate": 48000,
+    "factor": 2,
+    "profile": "corrective",
+    "source_frames": 49289,
+    "sink_peak_difference": 2.220446049250313e-16,
+    "checked_pads": 4,
+    "limiter_duty_frames": 102727
+  },
+  {
+    "rate": 48000,
+    "factor": 2,
+    "profile": "corrective_eq",
+    "source_frames": 49289,
+    "sink_peak_difference": 0.0,
+    "checked_pads": 4,
+    "limiter_duty_frames": 102827
+  },
+  {
+    "rate": 48000,
+    "factor": 2,
+    "profile": "mild_cut",
+    "source_frames": 49289,
+    "sink_peak_difference": 0.0,
+    "checked_pads": 4,
+    "limiter_duty_frames": 102832
+  }
+]

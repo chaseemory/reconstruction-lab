@@ -1,0 +1,176 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -22,35 +22,6 @@
+ }
+ #[cfg(not(target_os = "linux"))]
+ fn pin(_: usize) {}
+-#[cfg(target_os = "linux")]
+-fn monotonic_ns() -> u64 {
+-    unsafe {
+-        let mut ts = std::mem::zeroed();
+-        assert_eq!(libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut ts), 0);
+-        ts.tv_sec as u64 * 1_000_000_000 + ts.tv_nsec as u64
+-    }
+-}
+-#[cfg(target_os = "linux")]
+-fn sleep_until_ns(ns: u64) {
+-    let ts = libc::timespec {
+-        tv_sec: (ns / 1_000_000_000) as _,
+-        tv_nsec: (ns % 1_000_000_000) as _,
+-    };
+-    loop {
+-        let rc = unsafe {
+-            libc::clock_nanosleep(
+-                libc::CLOCK_MONOTONIC,
+-                libc::TIMER_ABSTIME,
+-                &ts,
+-                std::ptr::null_mut(),
+-            )
+-        };
+-        if rc != libc::EINTR {
+-            assert_eq!(rc, 0);
+-            break;
+-        }
+-    }
+-}
+ fn cpu_time() -> f64 {
+     unsafe {
+         let mut t = std::mem::zeroed();
+@@ -192,10 +163,6 @@
+         let mut host_start = 0.;
+         let mut start = Instant::now();
+         let period = Duration::from_secs_f64(b as f64 / rate as f64);
+-        #[cfg(target_os = "linux")]
+-        let absolute = std::env::var_os("CONTOUR_LAB_ABSOLUTE").is_some();
+-        #[cfg(target_os = "linux")]
+-        let mut origin = 0;
+         let warm = 64;
+         let mut worst_check = 0f64;
+         let mut last_revision = 0;
+@@ -208,10 +175,6 @@
+             if n == warm {
+                 host_start = cpu_time();
+                 start = Instant::now();
+-                #[cfg(target_os = "linux")]
+-                {
+-                    origin = monotonic_ns();
+-                }
+             }
+             let block = n.saturating_sub(warm);
+             let consumed = ((block + 1) * b * l).div_ceil(hw_period) * hw_period;
+@@ -224,13 +187,6 @@
+             if paced && n >= warm {
+                 let wait = release.saturating_duration_since(Instant::now());
+                 if !wait.is_zero() {
+-                    #[cfg(target_os = "linux")]
+-                    if absolute {
+-                        sleep_until_ns(origin + (release - start).as_nanos() as u64);
+-                    } else {
+-                        std::thread::sleep(wait);
+-                    }
+-                    #[cfg(not(target_os = "linux"))]
+                     std::thread::sleep(wait);
+                 }
+             }
+--- a/src/kernel.rs
++++ b/src/kernel.rs
+@@ -144,10 +144,7 @@
+             i += T;
+         }
+         if i < y.len() / l {
+-            // A short final tile preserves the same outside-in FP64 order.
+-            unsafe {
+-                self.wings::<1, FOUR>(&x[i..], &mut y[i * l..]);
+-            }
++            self.direct("scalar", &x[i..], &mut y[i * l..], 0..l, 0..2);
+         }
+     }
+ 
+@@ -209,71 +206,7 @@
+             i += T;
+         }
+         if i < y.len() / l {
+-            // A short final tile preserves the same outside-in FP64 order.
+-            unsafe {
+-                self.wings::<1, FOUR>(&x[i..], &mut y[i * l..]);
+-            }
+-        }
+-    }
+-
+-    // Lanes are two consecutive outputs of the same phase and channel.
+-    unsafe fn time_lanes(&self, x: &[Frame], y: &mut [Frame], lanes: std::ops::Range<usize>) {
+-        let l = self.l;
+-        let count = y.len() / l;
+-        for i in (0..count - count % 2).step_by(2) {
+-            for ch in lanes.clone() {
+-                for p in 0..l {
+-                    if self.copy && p == 0 {
+-                        y[i * l][ch] = x[i + self.k / 2][ch];
+-                        y[(i + 1) * l][ch] = x[i + 1 + self.k / 2][ch];
+-                        continue;
+-                    }
+-                    let from = i + usize::from(p != 0);
+-                    unsafe {
+-                        let mut sums = [vdupq_n_f64(0.); 4];
+-                        for (j, &c) in self.c[p].iter().enumerate() {
+-                            let pair = vld2q_f64(x.as_ptr().add(from + j).cast());
+-                            sums[j % 4] =
+-                                vfmaq_n_f64(sums[j % 4], if ch == 0 { pair.0 } else { pair.1 }, c);
+-                        }
+-                        let v = vaddq_f64(vaddq_f64(sums[0], sums[2]), vaddq_f64(sums[1], sums[3]));
+-                        y[i * l + p][ch] = vgetq_lane_f64::<0>(v);
+-                        y[(i + 1) * l + p][ch] = vgetq_lane_f64::<1>(v);
+-                    }
+-                }
+-            }
+-        }
+-        if count % 2 == 1 {
+-            self.direct(
+-                "scalar",
+-                &x[count - 1..],
+-                &mut y[(count - 1) * l..],
+-                0..l,
+-                lanes,
+-            );
+-        }
+-    }
+-
+-    // Lanes are two polyphase outputs of one channel. The third active phase
+-    // runs in a separate scalar accumulator for the centered 4x comparison.
+-    unsafe fn phase_lanes(&self, x: &[Frame], y: &mut [Frame], lanes: std::ops::Range<usize>) {
+-        for (i, out) in y.chunks_exact_mut(4).enumerate() {
+-            for ch in lanes.clone() {
+-                unsafe {
+-                    let mut pair = vdupq_n_f64(0.);
+-                    let mut third = 0.;
+-                    for j in 0..self.k {
+-                        let c = self.packed.as_ptr().add(3 * j);
+-                        let v = x[i + j + 1][ch];
+-                        pair = vfmaq_n_f64(pair, vld1q_f64(c), v);
+-                        third = v.mul_add(*c.add(2), third);
+-                    }
+-                    out[0][ch] = x[i + self.k / 2][ch];
+-                    out[1][ch] = vgetq_lane_f64::<0>(pair);
+-                    out[2][ch] = vgetq_lane_f64::<1>(pair);
+-                    out[3][ch] = third;
+-                }
+-            }
++            self.direct("scalar", &x[i..], &mut y[i * l..], 0..l, 0..2);
+         }
+     }
+ 
+@@ -287,14 +220,6 @@
+     ) {
+         assert_eq!(y.len() % self.l, 0);
+         assert!(x.len() >= self.k + y.len() / self.l);
+-        if phases == (0..self.l) {
+-            if kind == "output-lanes" {
+-                return unsafe { self.time_lanes(x, y, lanes) };
+-            }
+-            if kind == "phase-lanes" && self.copy && self.l == 4 {
+-                return unsafe { self.phase_lanes(x, y, lanes) };
+-            }
+-        }
+         if phases == (0..self.l) && lanes == (0..2) {
+             if self.copy {
+                 macro_rules! slide {

@@ -1,0 +1,89 @@
+kernel=neon workers=1
+thread_count_including_observer,2
+pc,contour-m1-amx,other,4964
+worker_cpu_ids,5926872,4,5,6,7
+failed_thread_state_reads,0
+
+kernel=panel-neon workers=1
+thread_count_including_observer,2
+pc,contour-m1-amx,other,11405
+worker_cpu_ids,5926937,4,5,6,7
+failed_thread_state_reads,0
+
+kernel=gemm workers=1
+thread_count_including_observer,2
+pc,contour-m1-amx,other,3536
+pc,libBLAS.dylib,AMX_FMA64,380
+pc,libBLAS.dylib,other,140
+pc,libBLAS.dylib,other_AMX_family,297
+pc,libdyld.dylib,other,1
+worker_cpu_ids,5927068,4,5,6
+failed_thread_state_reads,0
+
+kernel=stride workers=1
+thread_count_including_observer,2
+pc,contour-m1-amx,other,3
+pc,libBLAS.dylib,AMX_FMA64,624
+pc,libBLAS.dylib,other,166
+pc,libBLAS.dylib,other_AMX_family,647
+worker_cpu_ids,5927154,4,5,6,7
+failed_thread_state_reads,0
+
+kernel=stride workers=2
+thread_count_including_observer,3
+pc,contour-m1-amx,other,3
+pc,libBLAS.dylib,AMX_FMA64,593
+pc,libBLAS.dylib,other,639
+pc,libBLAS.dylib,other_AMX_family,596
+pc,libsystem_kernel.dylib,other,415
+worker_cpu_ids,5927218,3,4,5,6,7
+worker_cpu_ids,5927219,0,1,2,3,4,5,6,7
+failed_thread_state_reads,0
+
+kernel=stride workers=4
+thread_count_including_observer,5
+pc,contour-m1-amx,other,1
+pc,libBLAS.dylib,AMX_FMA64,917
+pc,libBLAS.dylib,other,850
+pc,libBLAS.dylib,other_AMX_family,905
+pc,libsystem_kernel.dylib,other,659
+worker_cpu_ids,5927226,0,4,5,6,7
+worker_cpu_ids,5927227,0,1,2,3,4,5,6,7
+worker_cpu_ids,5927228,0,1,2,3,4,5,6,7
+worker_cpu_ids,5927229,0,1,2,3,4,5,6,7
+failed_thread_state_reads,0
+
+kernel=partial workers=1
+thread_count_including_observer,2
+pc,contour-m1-amx,other,370
+pc,libBLAS.dylib,AMX_FMA64,614
+pc,libBLAS.dylib,other,289
+pc,libBLAS.dylib,other_AMX_family,647
+pc,libdyld.dylib,other,4
+worker_cpu_ids,5927232,4,5,6,7
+failed_thread_state_reads,0
+
+kernel=nt workers=1
+thread_count_including_observer,2
+pc,contour-m1-amx,other,1
+pc,libBLAS.dylib,AMX_FMA64,583
+pc,libBLAS.dylib,other,287
+pc,libBLAS.dylib,other_AMX_family,971
+pc,libsystem_kernel.dylib,other,13
+pc,libsystem_malloc.dylib,other,5
+worker_cpu_ids,5927249,4,5,6,7
+failed_thread_state_reads,0
+
+kernel=hot-gemm workers=4
+thread_count_including_observer,5
+pc,contour-m1-amx,other,1
+pc,libBLAS.dylib,AMX_FMA64,1153
+pc,libBLAS.dylib,other,522
+pc,libBLAS.dylib,other_AMX_family,766
+pc,libsystem_kernel.dylib,other,582
+worker_cpu_ids,5927259,1,4,5,6,7
+worker_cpu_ids,5927260,0,1,2,3,4,5,6,7
+worker_cpu_ids,5927261,0,1,2,3,4,5,6,7
+worker_cpu_ids,5927262,0,1,2,3,4,5,6,7
+failed_thread_state_reads,0
+

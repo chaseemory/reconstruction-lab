@@ -1,0 +1,91 @@
+{
+ "family_C_wide_beta": [
+  {
+   "p": 2,
+   "guard320": 31.96875,
+   "beta": 52.0,
+   "exact_fraction": 0.0,
+   "ratio_to_kaiser": 2.869565217391304
+  },
+  {
+   "p": 4,
+   "guard320": 62.578125,
+   "beta": 72.0,
+   "exact_fraction": 0.005859375,
+   "ratio_to_kaiser": 5.61711079943899
+  },
+  {
+   "p": 8,
+   "guard320": 118.09375,
+   "beta": 112.0,
+   "exact_fraction": 0.07356770833333333,
+   "ratio_to_kaiser": 10.600280504908836
+  },
+  {
+   "p": 16,
+   "guard320": 224.03125,
+   "beta": 120.0,
+   "exact_fraction": 0.2760416666666667,
+   "ratio_to_kaiser": 20.109396914446002
+  }
+ ],
+ "lp_bound_N513_100dB": {
+  "kaiser_guard": 3.25,
+  "rows": [
+   {
+    "phi": 0.0,
+    "lp_guard": 3.002166748046875,
+    "lp_ratio_to_lp0": 1.0,
+    "lp_ratio_to_kaiser": 0.9237436147836539,
+    "familyB_guard": 0.0,
+    "familyB_ratio_to_kaiser": 0.0,
+    "bound_2_over_1_minus_phi": 2.0
+   },
+   {
+    "phi": 0.1,
+    "lp_guard": 4.876068115234375,
+    "lp_ratio_to_lp0": 1.6241829733163913,
+    "lp_ratio_to_kaiser": 1.5003286508413463,
+    "familyB_guard": 6.625,
+    "familyB_ratio_to_kaiser": 2.0384615384615383,
+    "bound_2_over_1_minus_phi": 2.2222222222222223
+   },
+   {
+    "phi": 0.2,
+    "lp_guard": 5.813018798828125,
+    "lp_ratio_to_lp0": 1.9362744599745871,
+    "lp_ratio_to_kaiser": 1.7886211688701923,
+    "familyB_guard": 7.1875,
+    "familyB_ratio_to_kaiser": 2.2115384615384617,
+    "bound_2_over_1_minus_phi": 2.5
+   },
+   {
+    "phi": 0.3,
+    "lp_guard": 6.626495361328125,
+    "lp_ratio_to_lp0": 2.2072376111817027,
+    "lp_ratio_to_kaiser": 2.038921649639423,
+    "familyB_guard": 7.9375,
+    "familyB_ratio_to_kaiser": 2.4423076923076925,
+    "bound_2_over_1_minus_phi": 2.857142857142857
+   },
+   {
+    "phi": 0.5,
+    "lp_guard": 8.7509765625,
+    "lp_ratio_to_lp0": 2.914886912325286,
+    "lp_ratio_to_kaiser": 2.692608173076923,
+    "familyB_guard": 11.5625,
+    "familyB_ratio_to_kaiser": 3.5576923076923075,
+    "bound_2_over_1_minus_phi": 4.0
+   },
+   {
+    "phi": 0.7,
+    "lp_guard": 14.3145751953125,
+    "lp_ratio_to_lp0": 4.768081321473952,
+    "lp_ratio_to_kaiser": 4.404484675480769,
+    "familyB_guard": 18.0,
+    "familyB_ratio_to_kaiser": 5.538461538461538,
+    "bound_2_over_1_minus_phi": 6.666666666666666
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+[workspace]
+[package]
+name = "review-kernels"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[dependencies]
+wide = "1.7.1"
+[profile.release]
+codegen-units = 1

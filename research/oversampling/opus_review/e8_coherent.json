@@ -1,0 +1,50 @@
+[
+ {
+  "kernel": "s4",
+  "source_hz": 996.09375,
+  "gain_minus_one": 0.0,
+  "max_image_db": -334.86696824099545
+ },
+ {
+  "kernel": "sd4",
+  "source_hz": 996.09375,
+  "gain_minus_one": 0.0,
+  "max_image_db": -332.51282570054804
+ },
+ {
+  "kernel": "s4",
+  "source_hz": 18761.71875,
+  "gain_minus_one": 0.0,
+  "max_image_db": -337.2996532412646
+ },
+ {
+  "kernel": "sd4",
+  "source_hz": 18761.71875,
+  "gain_minus_one": 0.0,
+  "max_image_db": -333.78710256278214
+ },
+ {
+  "kernel": "s4",
+  "source_hz": 23671.875,
+  "gain_minus_one": 0.0,
+  "max_image_db": -332.84612757014463
+ },
+ {
+  "kernel": "sd4",
+  "source_hz": 23671.875,
+  "gain_minus_one": 0.0,
+  "max_image_db": -335.8982044064537
+ },
+ {
+  "kernel": "s4",
+  "source_hz": 23859.375,
+  "gain_minus_one": 0.0,
+  "max_image_db": -335.12860571062174
+ },
+ {
+  "kernel": "sd4",
+  "source_hz": 23859.375,
+  "gain_minus_one": 0.0,
+  "max_image_db": -332.7948039122956
+ }
+]

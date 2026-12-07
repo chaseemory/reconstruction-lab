@@ -1,0 +1,2 @@
+repeat,tile,k,kernel,workers,block,loops,paced,budget_us,median_work_us,p99_work_us,max_work_us,p99_response_us,max_response_us,over_one_period,wall_per_audio,cpu_per_audio,checksum,mean_work_us,first_quarter_us,last_quarter_us,over_four_periods,over_eight_periods
+1,32,98304,stride,4,1024,2813,1,21333.3333,20916.8333,22398.5417,69480.5000,86235.7500,90526.7083,1404,1.00086,2.66497,7.47753049915,20815.407,20231.773,21348.049,34,0

@@ -1,0 +1,10 @@
+kernel,workers,channel_samples,peak_abs,tail_nonzero,copy_bit_errors
+neon,1,133344,1.1102230246251565e-16,0,0
+neon,2,133344,1.1102230246251565e-16,0,0
+neon,4,133344,1.1102230246251565e-16,0,0
+stride,1,133344,0.0,0,0
+stride,2,133344,0.0,0,0
+stride,4,133344,0.0,0,0
+wings,1,133344,0.0,0,0
+wings,2,133344,0.0,0,0
+wings,4,133344,0.0,0,0

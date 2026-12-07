@@ -1,0 +1,17 @@
+2026-12-07T01:49:28.759293+00:00
+playlistlength: 0
+state: stop
+/proc/asound/card3/pcm0p/sub0/hw_params
+access: RW_INTERLEAVED
+format: S24_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 128
+buffer_size: 1152
+RLIMIT_RTPRIO (0, 0)
+user.slice/user-1001.slice/session-141.scope max 100000 nr_throttled 0 throttled_usec 0
+user.slice/user-1001.slice max 100000 nr_throttled 0 throttled_usec 0
+user.slice max 100000 nr_throttled 0 throttled_usec 0
+. root nr_throttled 0 throttled_usec 0
+/sys/class/hwmon/hwmon0/in0_lcrit_alarm 0

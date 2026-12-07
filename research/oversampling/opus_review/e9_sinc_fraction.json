@@ -1,0 +1,427 @@
+{
+ "L4-N16385-B35": {
+  "taps": 16385,
+  "structural_zeros_plus_centre": 4097,
+  "exact_equal_to_rounded_sinc_total": 4097,
+  "exact_equal_nonstructural": 0,
+  "min_abs_diff_nonstructural_db": -132.71284054472892,
+  "min_rel_diff_nonstructural_db": -131.8007429607657,
+  "abs<=-300dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-300dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-250dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-250dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-200dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-200dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-180dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-180dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-160dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-160dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-140dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-140dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-120dB": {
+   "count_nonstructural": 6,
+   "pct_of_all": 25.041196216051265
+  },
+  "rel<=-120dB": {
+   "count_nonstructural": 2
+  },
+  "abs<=-100dB": {
+   "count_nonstructural": 60,
+   "pct_of_all": 25.370765944461397
+  },
+  "rel<=-100dB": {
+   "count_nonstructural": 10
+  },
+  "abs<=-80dB": {
+   "count_nonstructural": 596,
+   "pct_of_all": 28.642050656087886
+  },
+  "rel<=-80dB": {
+   "count_nonstructural": 30
+  },
+  "abs<=-60dB": {
+   "count_nonstructural": 12288,
+   "pct_of_all": 100.0
+  },
+  "rel<=-60dB": {
+   "count_nonstructural": 94
+  },
+  "abs<=-40dB": {
+   "count_nonstructural": 12288,
+   "pct_of_all": 100.0
+  },
+  "rel<=-40dB": {
+   "count_nonstructural": 296
+  }
+ },
+ "L4-N16385-B36": {
+  "taps": 16385,
+  "structural_zeros_plus_centre": 4097,
+  "exact_equal_to_rounded_sinc_total": 4097,
+  "exact_equal_nonstructural": 0,
+  "min_abs_diff_nonstructural_db": -132.46460358918713,
+  "min_rel_diff_nonstructural_db": -131.55250600522388,
+  "abs<=-300dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-300dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-250dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-250dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-200dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-200dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-180dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-180dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-160dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-160dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-140dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.00457735733903
+  },
+  "rel<=-140dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-120dB": {
+   "count_nonstructural": 6,
+   "pct_of_all": 25.041196216051265
+  },
+  "rel<=-120dB": {
+   "count_nonstructural": 2
+  },
+  "abs<=-100dB": {
+   "count_nonstructural": 56,
+   "pct_of_all": 25.346353371986574
+  },
+  "rel<=-100dB": {
+   "count_nonstructural": 10
+  },
+  "abs<=-80dB": {
+   "count_nonstructural": 580,
+   "pct_of_all": 28.544400366188587
+  },
+  "rel<=-80dB": {
+   "count_nonstructural": 30
+  },
+  "abs<=-60dB": {
+   "count_nonstructural": 12288,
+   "pct_of_all": 100.0
+  },
+  "rel<=-60dB": {
+   "count_nonstructural": 92
+  },
+  "abs<=-40dB": {
+   "count_nonstructural": 12288,
+   "pct_of_all": 100.0
+  },
+  "rel<=-40dB": {
+   "count_nonstructural": 292
+  }
+ },
+ "L4-N8193-B35": {
+  "taps": 8193,
+  "structural_zeros_plus_centre": 2049,
+  "exact_equal_to_rounded_sinc_total": 2049,
+  "exact_equal_nonstructural": 0,
+  "min_abs_diff_nonstructural_db": -120.67164397226648,
+  "min_rel_diff_nonstructural_db": -119.75954638830324,
+  "abs<=-300dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.009154155986817
+  },
+  "rel<=-300dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-250dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.009154155986817
+  },
+  "rel<=-250dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-200dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.009154155986817
+  },
+  "rel<=-200dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-180dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.009154155986817
+  },
+  "rel<=-180dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-160dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.009154155986817
+  },
+  "rel<=-160dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-140dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.009154155986817
+  },
+  "rel<=-140dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-120dB": {
+   "count_nonstructural": 2,
+   "pct_of_all": 25.033565238618333
+  },
+  "rel<=-120dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-100dB": {
+   "count_nonstructural": 14,
+   "pct_of_all": 25.18003173440742
+  },
+  "rel<=-100dB": {
+   "count_nonstructural": 6
+  },
+  "abs<=-80dB": {
+   "count_nonstructural": 146,
+   "pct_of_all": 26.791163188087392
+  },
+  "rel<=-80dB": {
+   "count_nonstructural": 14
+  },
+  "abs<=-60dB": {
+   "count_nonstructural": 6144,
+   "pct_of_all": 100.0
+  },
+  "rel<=-60dB": {
+   "count_nonstructural": 48
+  },
+  "abs<=-40dB": {
+   "count_nonstructural": 6144,
+   "pct_of_all": 100.0
+  },
+  "rel<=-40dB": {
+   "count_nonstructural": 148
+  }
+ },
+ "L4-N32769-B35": {
+  "taps": 32769,
+  "structural_zeros_plus_centre": 8193,
+  "exact_equal_to_rounded_sinc_total": 8193,
+  "exact_equal_nonstructural": 0,
+  "min_abs_diff_nonstructural_db": -144.7540395654242,
+  "min_rel_diff_nonstructural_db": -143.84194198146096,
+  "abs<=-300dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.002288748512314
+  },
+  "rel<=-300dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-250dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.002288748512314
+  },
+  "rel<=-250dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-200dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.002288748512314
+  },
+  "rel<=-200dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-180dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.002288748512314
+  },
+  "rel<=-180dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-160dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 25.002288748512314
+  },
+  "rel<=-160dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-140dB": {
+   "count_nonstructural": 2,
+   "pct_of_all": 25.008392077878483
+  },
+  "rel<=-140dB": {
+   "count_nonstructural": 2
+  },
+  "abs<=-120dB": {
+   "count_nonstructural": 24,
+   "pct_of_all": 25.075528700906343
+  },
+  "rel<=-120dB": {
+   "count_nonstructural": 6
+  },
+  "abs<=-100dB": {
+   "count_nonstructural": 236,
+   "pct_of_all": 25.722481613720284
+  },
+  "rel<=-100dB": {
+   "count_nonstructural": 18
+  },
+  "abs<=-80dB": {
+   "count_nonstructural": 11824,
+   "pct_of_all": 61.085171961304894
+  },
+  "rel<=-80dB": {
+   "count_nonstructural": 60
+  },
+  "abs<=-60dB": {
+   "count_nonstructural": 24576,
+   "pct_of_all": 100.0
+  },
+  "rel<=-60dB": {
+   "count_nonstructural": 186
+  },
+  "abs<=-40dB": {
+   "count_nonstructural": 24576,
+   "pct_of_all": 100.0
+  },
+  "rel<=-40dB": {
+   "count_nonstructural": 594
+  }
+ },
+ "L2-N8193-B35": {
+  "taps": 8193,
+  "structural_zeros_plus_centre": 4097,
+  "exact_equal_to_rounded_sinc_total": 4097,
+  "exact_equal_nonstructural": 0,
+  "min_abs_diff_nonstructural_db": -123.68194392901621,
+  "min_rel_diff_nonstructural_db": -119.75954638841317,
+  "abs<=-300dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 50.006102770657876
+  },
+  "rel<=-300dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-250dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 50.006102770657876
+  },
+  "rel<=-250dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-200dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 50.006102770657876
+  },
+  "rel<=-200dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-180dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 50.006102770657876
+  },
+  "rel<=-180dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-160dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 50.006102770657876
+  },
+  "rel<=-160dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-140dB": {
+   "count_nonstructural": 0,
+   "pct_of_all": 50.006102770657876
+  },
+  "rel<=-140dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-120dB": {
+   "count_nonstructural": 2,
+   "pct_of_all": 50.03051385328939
+  },
+  "rel<=-120dB": {
+   "count_nonstructural": 0
+  },
+  "abs<=-100dB": {
+   "count_nonstructural": 16,
+   "pct_of_all": 50.20139143170999
+  },
+  "rel<=-100dB": {
+   "count_nonstructural": 4
+  },
+  "abs<=-80dB": {
+   "count_nonstructural": 154,
+   "pct_of_all": 51.88575613328451
+  },
+  "rel<=-80dB": {
+   "count_nonstructural": 10
+  },
+  "abs<=-60dB": {
+   "count_nonstructural": 4096,
+   "pct_of_all": 100.0
+  },
+  "rel<=-60dB": {
+   "count_nonstructural": 32
+  },
+  "abs<=-40dB": {
+   "count_nonstructural": 4096,
+   "pct_of_all": 100.0
+  },
+  "rel<=-40dB": {
+   "count_nonstructural": 98
+  }
+ }
+}

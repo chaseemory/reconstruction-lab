@@ -1,0 +1,31 @@
+{
+  "wings": {
+    "paired_count": 916,
+    "max_sample_difference": 3.3306690738754696e-16,
+    "median_rms_difference": 1.6820959255158422e-17
+  },
+  "neon": {
+    "paired_count": 916,
+    "max_sample_difference": 3.3306690738754696e-16,
+    "median_rms_difference": 1.277409715942963e-17
+  },
+  "timing_crosscheck": {
+    "4096": 7.655876466564035e-30,
+    "65536": 1.2235669712630189e-29,
+    "256": 3.235230786484674e-20
+  },
+  "checks": {
+    "common": 8848,
+    "stress": 188,
+    "edge-detail": 30,
+    "edge-shifts": 256,
+    "isolated": 528,
+    "short-control": 108,
+    "quantization": 48,
+    "attribution": 840,
+    "phase": 32768,
+    "response-prediction": 12,
+    "timing-independent": 133,
+    "timing-injections": 35
+  }
+}

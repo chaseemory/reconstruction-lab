@@ -1,0 +1,45 @@
+{
+  "e1_coefficients": {
+    "exact_json_equality": true
+  },
+  "e3_transition": {
+    "exact_json_equality": true
+  },
+  "e4_temporal": {
+    "exact_json_equality": false,
+    "different_numeric_fields": 122,
+    "max_absolute_field_difference": 1.4863140620491322e-06
+  },
+  "e5_runtime": {
+    "exact_json_equality": true
+  },
+  "e7_traces": {
+    "exact_json_equality": true
+  },
+  "e7b_episodes": {
+    "exact_json_equality": true
+  },
+  "e8_coherent": {
+    "exact_json_equality": true
+  },
+  "refined": {
+    "L4-N16385-B35": {
+      "freq": 0.12570420712492014,
+      "peak": 9.861687002628187e-17,
+      "attenuation_db": 320.1209757107855
+    },
+    "L4-N16385-B36": {
+      "freq": 0.3255045583620211,
+      "peak": 4.6925062548355695e-17,
+      "attenuation_db": 326.57190279634324
+    }
+  },
+  "effective35": {
+    "changed_taps": 4012,
+    "max_coeff_change": 6.938893903907228e-18,
+    "stored_stop_db": 320.1244695923874,
+    "sd_stop_db": 320.1111437305354,
+    "stored_pass_linear": 9.720224207825302e-17,
+    "sd_pass_linear": 9.706366653050243e-17
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mpd": [
+    "playlistlength: 0",
+    "state: stop"
+  ],
+  "binary_sha256": {
+    "interp-lab": "9fd2df3d48a4ab1ce8ca6bacc167ea4331d3bafab2e44e504e94872eac16df6f",
+    "packed-stream": "4b8a042bd9a5eee0cc24a1be1d3e98e8bf63fa5976ce39f921ddc9b0689e9b8d"
+  }
+}

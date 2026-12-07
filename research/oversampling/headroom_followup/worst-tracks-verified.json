@@ -1,0 +1,74 @@
+[
+  {
+    "id": 66,
+    "profile": "flat",
+    "rate": 44100,
+    "peak_delta": 2.220446049250313e-16,
+    "over_frames": [
+      43575,
+      31,
+      4,
+      1
+    ]
+  },
+  {
+    "id": 66,
+    "profile": "tonal",
+    "rate": 44100,
+    "peak_delta": 1.1102230246251565e-16,
+    "over_frames": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 62,
+    "profile": "corrective",
+    "rate": 44100,
+    "peak_delta": 1.1102230246251565e-16,
+    "over_frames": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 45,
+    "profile": "corrective_eq",
+    "rate": 44100,
+    "peak_delta": 1.1102230246251565e-16,
+    "over_frames": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 66,
+    "profile": "mild_cut",
+    "rate": 44100,
+    "peak_delta": 0.0,
+    "over_frames": [
+      36,
+      9,
+      1,
+      0
+    ]
+  },
+  {
+    "id": 11,
+    "profile": "flat",
+    "rate": 48000,
+    "peak_delta": 0.0,
+    "over_frames": [
+      2,
+      0,
+      0,
+      0
+    ]
+  }
+]

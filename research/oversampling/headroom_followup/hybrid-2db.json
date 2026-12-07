@@ -1,0 +1,66 @@
+[
+  {
+    "id": 3,
+    "profile": "flat",
+    "rate": 176400,
+    "reduced_frames": 921,
+    "max_dynamic_gr_db": 0.17586463231942004,
+    "over_output": 0
+  },
+  {
+    "id": 10,
+    "profile": "flat",
+    "rate": 176400,
+    "reduced_frames": 0,
+    "max_dynamic_gr_db": 0.07766761576837726,
+    "over_output": 0
+  },
+  {
+    "id": 23,
+    "profile": "flat",
+    "rate": 176400,
+    "reduced_frames": 3705,
+    "max_dynamic_gr_db": 0.4843118312417751,
+    "over_output": 0
+  },
+  {
+    "id": 56,
+    "profile": "flat",
+    "rate": 176400,
+    "reduced_frames": 0,
+    "max_dynamic_gr_db": 0.07766761576837726,
+    "over_output": 0
+  },
+  {
+    "id": 58,
+    "profile": "flat",
+    "rate": 176400,
+    "reduced_frames": 1120,
+    "max_dynamic_gr_db": 0.19724481143258926,
+    "over_output": 0
+  },
+  {
+    "id": 65,
+    "profile": "flat",
+    "rate": 176400,
+    "reduced_frames": 5505,
+    "max_dynamic_gr_db": 0.6871748197967398,
+    "over_output": 0
+  },
+  {
+    "id": 66,
+    "profile": "flat",
+    "rate": 176400,
+    "reduced_frames": 11140,
+    "max_dynamic_gr_db": 1.0047153991775528,
+    "over_output": 0
+  },
+  {
+    "id": 66,
+    "profile": "mild_cut",
+    "rate": 176400,
+    "reduced_frames": 183,
+    "max_dynamic_gr_db": 0.10062029041455693,
+    "over_output": 0
+  }
+]

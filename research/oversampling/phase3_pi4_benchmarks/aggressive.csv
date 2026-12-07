@@ -1,0 +1,2 @@
+n,l,rate,block,kernel,split,blocks,bands,paced,budget_us,p50_us,p99_us,p999_us,max_us,response_p999_us,response_max_us,misses,main_core,worker_core_with_warmup,checksum,check_error,period_frames,late_at_2period,late_at_20ms,min_2period_slack_us,max_required_queue_us
+32769,4,48000,32,s4,time,450000,128,true,666.6667,418.8840,430.7910,475.4570,2544.1680,1384.3480,3478.0330,300039,0.594523,0.499884,-191.895886219879,2.287e-20,384,6,0,-607.4150,4607.4150

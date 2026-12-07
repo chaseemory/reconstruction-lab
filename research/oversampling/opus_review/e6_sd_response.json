@@ -1,0 +1,8 @@
+{
+ "changed_taps": 4012,
+ "max_coeff_change": 6.938893903907228e-18,
+ "stored_stop_db": 320.1244695923874,
+ "sd_stop_db": 320.1111437305354,
+ "stored_pass_linear": 9.720224207825302e-17,
+ "sd_pass_linear": 9.706366653050243e-17
+}

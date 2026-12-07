@@ -1,0 +1,16 @@
+# Integer interpolation research
+
+**Post-review decision, December 6, 2026.** Use β=36 on one worker, with the directly rounded sum/difference kernel and redundant tile check removed for primary 4×, and the original folded kernel for 2×. The original β=35 experiments below remain the historical baseline. [Final addendum](FINAL_REPORT.md#post-review-addendum) · [Adversarial review response](OPUS_REBUTTAL.md)
+
+Start with the [final report](FINAL_REPORT.md) and the [six conversion specifications](phase4_optimization/SPECIFICATIONS.md).
+
+| Research area | Evidence |
+|---|---|
+| Window design, frequency bounds, transition errors and pre-echo | [Filter measurements](phase1_filter_design/FINDINGS.md) |
+| FP64 arithmetic, streaming continuity and output quantization | [Kernel comparisons](phase2_convolution/FINDINGS.md) |
+| Native Cortex-A72 counters, thermal observations and callback deadlines | [Hardware experiments](phase3_pi4_benchmarks/FINDINGS.md) |
+| Tested computational ceilings, threading and filter choice | [Operating recommendations](phase4_optimization/FINDINGS.md) |
+
+[Original brief](BRIEF.md) · [Status](STATUS.md) · [Experiment log](RESEARCH_LOG.md) · [Decisions](DECISIONS.md) · [Reproduction instructions](REPRODUCE.md)
+
+All prototypes run offline. A filter file stores a causal, symmetric prototype in little-endian binary64 with interpolation gain L. Reports use H/L with the linear delay removed. Frequencies in scripts are in cycles per output sample unless a column gives units.

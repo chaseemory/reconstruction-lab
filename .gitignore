@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+target/
+/research/oversampling/review-timing-scratch/
+/research/oversampling/review-detail-scratch/
+/crates/

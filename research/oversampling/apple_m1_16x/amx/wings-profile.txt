@@ -1,0 +1,7 @@
+thread_count_including_observer,2
+pc,contour-m1-wings,other,56
+pc,libBLAS.dylib,AMX_FMA64,575
+pc,libBLAS.dylib,other,132
+pc,libBLAS.dylib,other_AMX_family,630
+worker_cpu_ids,5929822,4,5,6,7
+failed_thread_state_reads,0

@@ -1,0 +1,19 @@
+{
+  "frames_per_signal": 16384,
+  "labels": [
+    "silence",
+    "impulse",
+    "dc",
+    "tone",
+    "multitone",
+    "sweep",
+    "noise",
+    "music",
+    "nyquist",
+    "cancellation",
+    "matched-sign",
+    "subnormal"
+  ],
+  "source_sha256": "8374466fd3951d24509da6e799b132a0db0bdeda69d99c69d989a6888d3d727d",
+  "corpus_sha256": "30ad847e4cfdcb3e3f2f119cb2697f7949fcbb4aebb0864b5a425023b5e66c19"
+}

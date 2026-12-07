@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "max_abs_stream_difference": 1.1102230246251565e-15,
+    "over_frames": 32
+  },
+  {
+    "id": 13,
+    "max_abs_stream_difference": 1.3322676295501878e-15,
+    "over_frames": 5162
+  },
+  {
+    "id": 40,
+    "max_abs_stream_difference": 1.1102230246251565e-15,
+    "over_frames": 40
+  },
+  {
+    "id": 90,
+    "max_abs_stream_difference": 1.3322676295501878e-15,
+    "over_frames": 0
+  }
+]

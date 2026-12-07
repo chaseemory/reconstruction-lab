@@ -1,0 +1,16 @@
+[
+  {
+    "beta": 35,
+    "sha256": "70fe815a9af24b8c016f1f414b3dee0dcd1f612a086e9d48bfd3412cb0b27465",
+    "pass_bound_db": 8.33224598162988e-16,
+    "stop_lower_db": 320.21984924344315,
+    "changed_taps": 8134
+  },
+  {
+    "beta": 36,
+    "sha256": "000305abc583e73e60c99edf83ba04c2fe87c3b444ae1fff02e5df1257b948d2",
+    "pass_bound_db": 3.113432388452413e-16,
+    "stop_lower_db": 326.0515414538414,
+    "changed_taps": 8130
+  }
+]
