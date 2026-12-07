@@ -1,0 +1,2 @@
+profile,k,factor,block,workers,rate,blocks,paced,wall_per_audio,cpu_per_audio,p50_us,p99_us,max_us,late,checksum
+guarded,256,16,128,1,48000,22500,1,0.999961087,0.101036717,263.498,272.127,295.886,0,44.93643468617071

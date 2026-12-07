@@ -1,0 +1,14 @@
+{
+  "platform": "Linux-7.3.7-1-aarch64-ARCH-aarch64-with-glibc2.43",
+  "machine": "aarch64",
+  "python": "3.14.10 (main, Nov 10 2026, 12:22:04) [GCC 16.1.1 20260430]",
+  "temp": "63783",
+  "clock": "1500000",
+  "model": "Raspberry Pi 4 Model B Rev 1.2",
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

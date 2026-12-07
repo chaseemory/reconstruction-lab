@@ -4,6 +4,7 @@ The first collection follows one interpolation design from coefficient generatio
 
 | Research question | Findings | Data and methods |
 |---|---|---|
+| How short can a filter be and still reach FP64-limited accuracy? | [Minimum cost, measured accuracy and Pi viability](oversampling/minimum_cost/README.md) | [Frontier](oversampling/minimum_cost/frontier.csv) · [Four-factor comparison](oversampling/minimum_cost/comparison.csv) · [Reproduction](oversampling/minimum_cost/REPRODUCE.md) |
 | Which window, length and guard preserve the wanted band? | [Filter design](oversampling/phase1_filter_design/FINDINGS.md) | [Design sweep](oversampling/phase1_filter_design/window_sweep.csv) · [Continuous bounds](oversampling/phase1_filter_design/continuous_bounds.csv) |
 | Where does broadband pulse error occur before and after a transient? | [Broadband pre-echo](oversampling/FINAL_REPORT.md#broadband-pre-echo) · [Review of stimulus dependence](oversampling/OPUS_REBUTTAL.md) | [Temporal probe](oversampling/phase1_filter_design/temporal.py) · [Pulse measurements](oversampling/phase1_filter_design/temporal.json) |
 | How do summation order, coefficient packing, and 24-bit output change the residual? | [Convolution and numerical accuracy](oversampling/phase2_convolution/FINDINGS.md) · [Independent review](oversampling/OPUS_REVIEW.md) | [Kernel sources](oversampling/phase2_convolution/src/) · [Independent experiments](oversampling/opus_review/README.md) · [Rebuttal experiments](oversampling/rebuttal/README.md) |

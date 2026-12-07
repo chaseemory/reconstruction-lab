@@ -6,6 +6,8 @@ How accurately can a finite filter reconstruct the music between recorded sample
 
 ## Findings
 
+**A 4,097-tap filter makes 16× interpolation practical on the Pi 4 within a 20 kHz passband at 44.1 kHz input.** A 3,841-tap design was the shortest found to meet the −320 dB coefficient limits at all four factors. Adding 16 taps per phase gave the 4,097-tap design at least 330 dB of rejection and reduced finite-filter error on difficult near-edge transients. Both completed one-minute stereo 48 → 768 kHz compute trials on a single Pi worker. [Minimum-cost interpolation study](research/oversampling/minimum_cost/README.md)
+
 **A million taps bought another 126.34 Hz of passband at 48 kHz input.** In 916 matched transient cases inside the 65,537-tap filter’s preserved band, median RMS error was 1.280 × 10⁻¹⁷ of full scale with 65,537 taps and 1.282 × 10⁻¹⁷ with 1,048,577. Where the shorter filter attenuated wanted content, the difference was large. On a burst reaching 23,990 Hz, the shorter filter shifted the crest by 686 ns. The longer filter reconstructed that burst to a peak waveform error of 2.49 × 10⁻¹⁶ of full scale. [Transient reconstruction study](research/oversampling/TRANSIENT_RECONSTRUCTION.md)
 
 ![Waveforms and magnified reconstruction residuals in the common passband and near Nyquist](research/oversampling/transient_reconstruction/waveforms.png)
