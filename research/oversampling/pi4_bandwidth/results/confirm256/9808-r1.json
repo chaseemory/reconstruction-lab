@@ -1,0 +1,27 @@
+{
+  "profile": "9808",
+  "rep": 1,
+  "cohort": "confirm256",
+  "block": 256,
+  "k": 1236,
+  "blocks": 16875,
+  "start_unix": 1796680252.5881255,
+  "start": {
+    "temperature_mC": "72549",
+    "clock_kHz": "1500000",
+    "governor": "performance",
+    "load": "0.75 0.76 0.64 1/174 73079",
+    "model": "Raspberry Pi 4 Model B Rev 1.2"
+  },
+  "end": {
+    "temperature_mC": "75958",
+    "clock_kHz": "1500000",
+    "governor": "performance",
+    "load": "0.92 0.79 0.66 2/182 73104",
+    "model": "Raspberry Pi 4 Model B Rev 1.2"
+  },
+  "system": "Linux-7.3.7-1-aarch64-ARCH-aarch64-with-glibc2.43",
+  "native": "1236,16,256,1,48000,16875,1,0.999973492,0.519438256,2760.879,2930.859,3131.190,0,32.59943056124607",
+  "compiler": "g++ (GCC) 16.1.1 20260430",
+  "binary_sha256": "89bb4f8d35b2452b03bd4497f9d6c51202db936adac42f6ff2137818d04b7a73"
+}

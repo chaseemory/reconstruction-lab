@@ -1,0 +1,5 @@
+profile,factor,unique_master_weights,binary64_mismatches,packed_words,impulse_samples,impulse_mismatches,copy_cases
+9880,2,15601,0,975,7808,0,6
+9880,4,15601,0,2925,15616,0,6
+9880,8,15601,0,6825,31232,0,6
+9880,16,15601,0,14625,62464,0,6

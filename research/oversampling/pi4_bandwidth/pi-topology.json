@@ -1,0 +1,13 @@
+{
+  "model": "Raspberry Pi 4 Model B Rev 1.2",
+  "observation_utc": "2026-12-07T21:38:52Z",
+  "linux": "7.3.7-1-aarch64-ARCH #1 SMP PREEMPT_DYNAMIC",
+  "logical_cpu": 2,
+  "core_id": 2,
+  "thread_siblings_list": "2",
+  "online": "0-3",
+  "governor": "performance",
+  "cpuinfo_max_freq_kHz": 1500000,
+  "sysfs": "/sys/devices/system/cpu/cpu2",
+  "affinity": "pthread_setaffinity_np before warmup; abort on failure; one thread"
+}

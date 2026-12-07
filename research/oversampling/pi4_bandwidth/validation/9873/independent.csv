@@ -1,0 +1,5 @@
+profile,factor,unique_master_weights,binary64_mismatches,packed_words,impulse_samples,impulse_mismatches,copy_cases
+9873,2,14721,0,920,7368,0,6
+9873,4,14721,0,2760,14736,0,6
+9873,8,14721,0,6440,29472,0,6
+9873,16,14721,0,13800,58944,0,6

@@ -1,6 +1,6 @@
 # Coefficient catalog
 
-The masters are little-endian IEEE 754 binary64 words in causal tap order. An input copy lands on the exact unit center, with exact zeros at all other integer input offsets. Each dense prototype spans 4,096 input sample intervals and delays the signal by 2,048 input samples, or 42.667 ms at 48 kHz. The same words apply within either the 44.1 or 48 kHz family at a given integer factor. [Derivation and measured limits](../research/oversampling/CANONICAL_KERNEL_REUSE.md)
+The masters are little-endian IEEE 754 binary64 words in causal tap order. An input copy lands on the exact unit center, with exact zeros at all other integer input offsets. In the original canonical family each dense prototype spans 4,096 input sample intervals and delays the signal by 2,048 input samples, or 42.667 ms at 48 kHz. The same words apply within either the 44.1 or 48 kHz family at a given integer factor. [Derivation and measured limits](../research/oversampling/CANONICAL_KERNEL_REUSE.md)
 
 | Intended use | Source | Offline construction |
 |---|---|---|
@@ -16,6 +16,8 @@ The masters are little-endian IEEE 754 binary64 words in causal tap order. An in
 | 16× | 1 | 65,537 | 245,760 |
 
 The independent bespoke designs, rounded and direct-packed controls, and all four derived sets live beside the canonical study. Different input-time support requires a separately designed window. See the short 4× fallback and longer 2× case before selecting a profile for a new workload. [All canonical study banks](../research/oversampling/canonical_reuse/banks/) · [SHA-256 manifest](../research/oversampling/canonical_reuse/sha256.txt) · [Support comparison](../research/oversampling/canonical_reuse/support.csv)
+
+The [single-core Pi 4 collection](../research/oversampling/pi4_bandwidth/README.md) adds four shorter operating points for stereo 48 → 768 kHz. Its [ready-to-use dense and direct-packed subsets](../research/oversampling/pi4_bandwidth/banks/) and [recipe table](../research/oversampling/pi4_bandwidth/recipes.csv) specify each profile’s support, bandwidth, delay and coefficient storage.
 
 ## Derive a set
 
