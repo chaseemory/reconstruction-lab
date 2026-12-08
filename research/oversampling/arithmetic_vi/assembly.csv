@@ -1,0 +1,9 @@
+cpu_schedule,method,vector_registers,static_fmla,static_spill_store,static_spill_reload
+apple-m1,outside,26,16,18,24
+apple-m1,tail1,27,32,21,22
+apple-m1,tail4,27,32,18,22
+apple-m1,tail12,27,24,11,10
+cortex-a72,outside,26,16,19,25
+cortex-a72,tail1,28,32,19,22
+cortex-a72,tail4,28,32,19,22
+cortex-a72,tail12,28,24,11,10

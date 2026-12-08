@@ -4,6 +4,7 @@ The first collection follows one interpolation design from coefficient generatio
 
 | Research question | Findings | Data and methods |
 |---|---|---|
+| How much transient timing error can FP64 arithmetic remove? | [Waveform, derivatives and continuous-time feature displacement](oversampling/arithmetic_vi/README.md) | [Correctly rounded controls](oversampling/arithmetic_vi/comparison.csv) · [M1 accuracy/cost frontier](oversampling/arithmetic_vi/pareto.csv) · [Reproduction](oversampling/arithmetic_vi/REPRODUCE.md) |
 | How much bandwidth fits in 50–85% of a single Pi 4 core at stereo 768 kHz? | [Certified higher-bandwidth profiles](oversampling/pi4_bandwidth/README.md) | [Native block traces](oversampling/pi4_bandwidth/results/) · [Per-stage numerical errors](oversampling/pi4_bandwidth/stage-comparison.csv) · [Reproduction](oversampling/pi4_bandwidth/REPRODUCE.md) |
 | How short can a filter be and still reach FP64-limited accuracy? | [Minimum cost, measured accuracy and Pi viability](oversampling/minimum_cost/README.md) | [Frontier](oversampling/minimum_cost/frontier.csv) · [Four-factor comparison](oversampling/minimum_cost/comparison.csv) · [Reproduction](oversampling/minimum_cost/REPRODUCE.md) |
 | Which window, length and guard preserve the wanted band? | [Filter design](oversampling/phase1_filter_design/FINDINGS.md) | [Design sweep](oversampling/phase1_filter_design/window_sweep.csv) · [Continuous bounds](oversampling/phase1_filter_design/continuous_bounds.csv) |

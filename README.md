@@ -6,6 +6,8 @@ How accurately can a finite filter reconstruct the music between recorded sample
 
 ## Findings
 
+**FP64 arithmetic can improve transient reconstruction after the filter response has reached −330 dB.** Compensating four of Standard’s 618 folded rows reduced worst crest displacement from 1.95 to 1.12 as on the historical cohort, with 8.3% more warmed M1 CPU time. A deliberately shallow held-out crest moved farther, and even directly rounding the ideal waveform to FP64 left measurable timing errors. [Arithmetic, conditioning and timing study](research/oversampling/arithmetic_vi/README.md)
+
 **One physical Pi 4 core sustained stereo 48 → 768 kHz at 98.85% of input Nyquist.** The high-bandwidth profile averaged 84.6% CPU, while a 98.09% profile averaged 51.8%. All four recommended families meet −330 dB coefficient-domain bounds across 2×–16×. The study reports scheduled-release completion times, competing-build failures and the finite-filter contribution on exact-edge transients. [Single-core bandwidth and timing study](research/oversampling/pi4_bandwidth/README.md)
 
 **A 4,097-tap filter makes 16× interpolation practical on the Pi 4 within a 20 kHz passband at 44.1 kHz input.** A 3,841-tap design was the shortest found to meet the −320 dB coefficient limits at all four factors. Adding 16 taps per phase gave the 4,097-tap design at least 330 dB of rejection and reduced finite-filter error on difficult near-edge transients. Both completed one-minute stereo 48 → 768 kHz compute trials on a single Pi worker. [Minimum-cost interpolation study](research/oversampling/minimum_cost/README.md)
