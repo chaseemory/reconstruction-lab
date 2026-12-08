@@ -1,0 +1,5 @@
+kind,name,max_magnitude_change,dc,pass_envelope_db,stop_envelope_db,fft_amplitude_allowance,step,difference_rms
+magnitude-pair,sharp-M,4.9083626052492946e-09,,,,,,
+magnitude-pair,slow-M,3.4757148493405895e-09,,,,,,
+alternate-length-no-DC-constraint,sharp-L,,0.999701224609575,-70.35908496204361,-115.81271610689592,6.329518559986195e-13,1.52587890625e-05,0.0004093018860837439
+alternate-length-no-DC-constraint,precise-L,,0.999998857333446,-118.53938225869291,-130.54050030773135,6.614013898744786e-13,1.52587890625e-05,0.0002098204237238147

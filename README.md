@@ -102,6 +102,10 @@ The first four rows use the matched 141-case historical cohort. Q128 uses a sepa
 
 In the separate 14-case Q128 diagnostic, one independently verified crest displacement was **6.1981 × 10⁻⁴⁰ seconds**. Independent multiprecision root evaluation differed by about 5.8 × 10⁻⁵³ seconds. That displacement belongs to the mathematical waveform. We had run out of useful SI prefixes long before running out of mathematical questions. [Diagnostic data](research/oversampling/beyond_binary64/deep-summary.csv) · [Independent root checks](research/oversampling/beyond_binary64/root-validation.csv)
 
+## 8. Ordinary Decibels
+
+Six conventional DAC filter models put the extreme-precision work in context. On 20 kHz transients, two sharp filters with matched magnitude responses moved the worst tracked crest by **0.34 ns** in linear phase and **19.3 µs** in minimum phase under the same DC-delay convention. On real music, actual SoX VHQ and Standard differed on **0.125% of 24-bit codes** with a 20 kHz source limit and **94.66%** with the excerpts’ original bandwidth. The measured differences depend on how much of the source falls in the transition. [Ordinary Decibels](research/oversampling/ordinary_decibels/README.md) · [DAC datasheet survey](research/oversampling/ordinary_decibels/SURVEY.md) · [Eight-path comparison](research/oversampling/ordinary_decibels/comparison.csv)
+
 ## What actually reaches the DAC?
 
 After investigating waveform errors spanning hundreds of decibels, we returned to integer PCM. We applied identical TPDF dither draws to each render before quantizing it.

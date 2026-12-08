@@ -6,6 +6,7 @@ Start with the [final report](FINAL_REPORT.md) and the [six conversion specifica
 
 | Research area | Evidence |
 |---|---|
+| What reaches PCM when conventional DAC models, SoX VHQ and Standard reconstruct the same music? | [Ordinary Decibels](ordinary_decibels/README.md) · [Measured comparison](ordinary_decibels/comparison.csv) |
 | What precision and M1 CPU time take transient timing beyond binary64? | [Exact mixed-width convolution, numerical limits and buffered playback](beyond_binary64/README.md) |
 | Can FP64 arithmetic improve crest, crossing and slope timing? | [Matched controls, M1 cost and the conditioning limit](arithmetic_vi/README.md) |
 | Single-core stereo 48 → 768 kHz at higher preserved bandwidths | [−330 dB families, timing tails and validated operating points](pi4_bandwidth/README.md) |
