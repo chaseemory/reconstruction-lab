@@ -102,13 +102,111 @@ The first four rows use the matched 141-case historical cohort. Q128 uses a sepa
 
 In the separate 14-case Q128 diagnostic, one independently verified crest displacement was **6.1981 × 10⁻⁴⁰ seconds**. Independent multiprecision root evaluation differed by about 5.8 × 10⁻⁵³ seconds. That displacement belongs to the mathematical waveform. We had run out of useful SI prefixes long before running out of mathematical questions. [Diagnostic data](research/oversampling/beyond_binary64/deep-summary.csv) · [Independent root checks](research/oversampling/beyond_binary64/root-validation.csv)
 
-## 8. Ordinary Decibels
+<a id="8-ordinary-decibels"></a>
 
-Six conventional DAC filter models put the extreme-precision work in context. On 20 kHz transients, two sharp filters with matched magnitude responses moved the worst tracked crest by **0.34 ns** in linear phase and **19.3 µs** in minimum phase under the same DC-delay convention. On real music, actual SoX VHQ and Standard differed on **0.125% of 24-bit codes** with a 20 kHz source limit and **94.66%** with the excerpts’ original bandwidth. The measured differences depend on how much of the source falls in the transition. [Ordinary Decibels](research/oversampling/ordinary_decibels/README.md) · [DAC datasheet survey](research/oversampling/ordinary_decibels/SURVEY.md) · [Eight-path comparison](research/oversampling/ordinary_decibels/comparison.csv)
+## 8. Ordinary Decibels — what conventional reconstruction actually costs
+
+The first seven investigations established how accurately a waveform could be reconstructed, how little computation was needed to reach the FP64 limit, and what lay beyond it. Most of our comparisons, however, were between filters that were already extraordinarily accurate.
+
+We had built a rather elaborate microscope. It was time to put an ordinary reconstruction filter underneath it.
+
+### Eight ways to reconstruct the same input
+
+We surveyed the published digital filter specifications for the ESS ES9039Q2M used in the SMSL RAW-MDA1, the AKM AK4493S, the TI/Burr-Brown PCM1792A and the historical Philips SAA7220. Eight paths cover the main trade-offs.
+
+- **Sharp linear equiripple** — a representative of conventional fast-roll-off linear-phase DAC filters, anchored to the ESS specifications.
+- **Sharp minimum phase** — a magnitude-matched minimum-phase counterpart to the sharp linear model.
+- **Slow linear** — a shorter, wider-transition Kaiser filter, anchored to the ESS slow-roll-off knee.
+- **Slow minimum phase** — the magnitude-matched minimum-phase counterpart to the slow linear model.
+- **Sharp two-stage Kaiser** — an alternative solution satisfying the sharp passband and stopband constraints, with a different ripple distribution and delay.
+- **Precision linear equiripple** — a representative of the more stringent TI/Burr-Brown sharp-filter specifications.
+- **SoX VHQ** — the actual SoX 14.4.2 rate effect, using linear phase and 95% nominal bandwidth.
+- **Contour Standard** — our existing 19,777-tap, 16× FP64 outside-in implementation.
+
+The six hardware-inspired designs are **independent software models**. A manufacturer’s passband and stopband limits leave room for different coefficients, delays and impulse responses. We measured the actual SoX and Standard implementations. The comparison ends at the digital output of each path. [Manufacturer survey and model selection](research/oversampling/ordinary_decibels/SURVEY.md) · [Filter construction](research/oversampling/ordinary_decibels/filters.py)
+
+The six representative FIRs operate at 8×. We evaluated their complete native spectra on the same 16× output grid as SoX and Standard, retaining the spectral images through each filter’s native output Nyquist frequency. For linear-phase filters we removed the known constant delay. For minimum-phase filters we removed the group delay at DC, then repeated selected cases with other fixed delay conventions. [Measurement definitions](research/oversampling/ordinary_decibels/METHODS.md) · [Common-grid verification](research/oversampling/ordinary_decibels/lattice-check.csv) · [Full study](research/oversampling/ordinary_decibels/README.md) · [Reproduction guide](research/oversampling/ordinary_decibels/REPRODUCE.md)
+
+### How accurate are the conventional filters?
+
+| Digital path | Gain error through 20 kHz | Stopband leakage | Worst tracked crest | Crest timing bits |
+|---|---:|---:|---:|---:|
+| Sharp linear equiripple | −70.2 dB | −121.8 dB | 344 ps | 15.89 |
+| Sharp minimum phase | −70.2 dB | −121.8 dB | 19.3 µs | 0.11 |
+| Slow linear | −13.8 dB | −94.2 dB | 1.50 µs | 3.80 |
+| Slow minimum phase | −13.8 dB | −94.2 dB | 9.95 µs | 1.07 |
+| Sharp two-stage Kaiser | −124.8 dB | −123.3 dB | 5.11 ps | 21.96 |
+| Precision linear equiripple | −120.7 dB | −138.7 dB | 35.8 ps | 19.15 |
+| SoX VHQ | −180.9 dB | −180.7 dB | 1.38 ns | 13.88 |
+| Contour Standard | −331.6 dB | −333.6 dB | 0.117 as | 47.34 |
+
+Gain error is the maximum absolute magnitude deviation from unity through 20 kHz at 48 kHz input, expressed in relative dB. Stopband leakage starts at each filter’s own stop edge. Each crest value is the largest successfully tracked absolute displacement across 378 matched 20 kHz analytical cases. Timing bits are calculated from the unrounded displacement as `−log₂(|Δt|/Ts)`, with `Ts` equal to one 48 kHz input period. They describe a feature of the reconstructed waveform. SoX’s spectral figures describe its recovered transfer before rounding, while its timing figures come from the executable. Standard’s spectral figures here apply to the 16× bank. [Consolidated numerical comparison](research/oversampling/ordinary_decibels/comparison.csv) · [Frequency bands at 44.1 and 48 kHz](research/oversampling/ordinary_decibels/frequency.csv)
+
+On those analytical cases, median signal-relative waveform RMS error was −74.3 dB for the sharp linear model, −124.3 dB for precision equiripple, −175.5 dB for SoX and −319.8 dB for Standard. The slow linear model reached −45.0 dB at the median and −12.6 dB in its worst case as more signal energy occupied its transition region. [Conventional responses in detail](research/oversampling/ordinary_decibels/conventional.png) · [Transient distributions and worst cases](research/oversampling/ordinary_decibels/transient-summary.csv)
+
+![Magnitude and phase responses of the eight reconstruction paths](research/oversampling/ordinary_decibels/frequency.png)
+
+### What changes when we move the impulse energy earlier?
+
+The sharp linear and minimum-phase models have normalized magnitude responses matching to within 5 × 10⁻⁹ across their native spectrum. Yet the worst tracked crest moved 344 ps for the linear filter and 19.3 µs for the minimum-phase filter, a factor of about 56,000 under the selected alignment. Those maxima occurred on different transients. [Magnitude-match check](research/oversampling/ordinary_decibels/model-uncertainty.csv)
+
+On an 18 kHz asymmetric pulse, removing the minimum-phase filter’s DC group delay left a measured crest shift of 4.253 µs. Applying only its desired-component phase response predicted 4.254 µs. Removing a constant delay fitted across frequencies up to 0.4 times the input sample rate gave −10.03 µs for that same pulse. [Phase and error attribution](research/oversampling/ordinary_decibels/mechanisms.csv) · [Bulk-delay sensitivity](research/oversampling/ordinary_decibels/alignment.csv)
+
+Rise and decay durations, half-height widths and separation between crests reveal changes in shape whatever constant bulk delay we remove. Across the full 1,727-case suite, 19 sharp minimum-phase crests had no eligible root in the prescribed search neighbourhood and another 19 had multiple eligible roots. The timing distributions cover the features we could identify. [Feature validity](research/oversampling/ordinary_decibels/feature-status.csv) · [Independent root checks](research/oversampling/ordinary_decibels/root-checks.csv)
+
+![Transient feature timing distributions](research/oversampling/ordinary_decibels/timing.png)
+
+The minimum-phase filter concentrates impulse energy toward the beginning of its response. To see what happens *before an actual transient*, we measured the residual against the ideal pulse on both sides of its peak.
+
+### Back to Purifi's broadband pulse
+
+We returned to the original question using the same 270 µs broadband pulse construction, projected into the common 14 kHz band where all eight paths remain within ±0.1 dB of unity at 48 kHz input. [Original broadband pulse experiment](research/oversampling/FINAL_REPORT.md#broadband-pre-echo)
+
+| Digital path | Peak pre-transient residual | Peak post-transient residual |
+|---|---:|---:|
+| Sharp linear equiripple | −82.1 dB | −82.1 dB |
+| Sharp minimum phase | −62.2 dB | −61.5 dB |
+| Slow linear | −95.3 dB | −95.3 dB |
+| Slow minimum phase | −68.2 dB | −67.8 dB |
+| Sharp two-stage Kaiser | −148.7 dB | −148.7 dB |
+| Precision linear equiripple | −127.4 dB | −127.4 dB |
+| SoX VHQ transfer | −202.7 dB | −202.7 dB |
+| Contour Standard | −346.7 dB | −346.7 dB |
+
+The peaks are relative to the ideal pulse peak, measured outside the original pulse width with native image bands included. The minimum-phase sharp model had a larger residual on **both** sides of the pulse than its linear-phase counterpart. SoX’s entry describes its recovered digital transfer before effect-boundary quantization. [Pre/post peaks, energies and residual radii](research/oversampling/ordinary_decibels/echo.csv)
+
+The sharp two-stage Kaiser model produced **66.6 dB less peak pre-echo** than the sharp linear equiripple model, over 2,000 times lower in amplitude. Both satisfy the same sharp passband and stopband limits.
+
+The two designs have different realized ripple and delays. The Kaiser design puts much of its ripple where this particular pulse has little energy. A manufacturer’s peak ripple specification alone could not have predicted the difference. This is what motivated the first experiment.
+
+![Impulse responses, broadband pulse reconstruction and temporal residuals](research/oversampling/ordinary_decibels/time.png)
+
+### Music, occupied bandwidth, and the importance of the transition region
+
+We measured seven lossless stereo excerpts at their original 44.1 or 48 kHz input rate, then repeated the measurements after limiting the source to 20 kHz. The independent reference reconstructs the decoded source PCM. [Music measurements](research/oversampling/ordinary_decibels/music-summary.csv) · [Energy by source band](research/oversampling/ordinary_decibels/source-band-energy.csv)
+
+| Digital path | Original-band music error | 20 kHz music error |
+|---|---:|---:|
+| Sharp linear equiripple | −50.4 dB | −75.8 dB |
+| Sharp minimum phase | −20.3 dB | −20.5 dB |
+| Slow linear | −38.6 dB | −40.9 dB |
+| Slow minimum phase | −25.6 dB | −26.1 dB |
+| Sharp two-stage Kaiser | −51.3 dB | −106.1 dB |
+| Precision linear equiripple | −54.3 dB | −125.3 dB |
+| SoX VHQ | −43.9 dB | −177.7 dB |
+| Contour Standard | −65.3 dB | −319.9 dB |
+
+Errors are pooled RMS residuals relative to the reconstructed signal’s RMS. The original-band reference also depends on how we extend a finite recording. Doubling the enclosing history changed the reference by at most 3.98 × 10⁻⁶ FS RMS. Direct comparisons between each candidate and Standard use identical source histories. [Source-history sensitivity](research/oversampling/ordinary_decibels/music-boundary.csv) · [Direct comparisons with Standard](research/oversampling/ordinary_decibels/music-vs-standard.csv)
+
+Even Standard's original-band error was much larger than its 20 kHz-projected error. Real recordings can contain energy near Nyquist, where even our extremely accurate filter must make the finite-transition compromise. Above-20-kHz energy ranged from 0.0000093% to 0.172% across the measured source channels.
+
+SoX reached −177.7 dB relative to signal RMS on the 20 kHz music. Its two recovered FIR stages gave approximately −181 dB gain error through 20 kHz at 48 kHz input and −181 dB leakage in their stopband. The executable passes signed 32-bit samples across its effect boundaries even with FP64 file I/O. Replaying those conversions around the recovered stages reproduced every tested output code in 15 diagnostic cases. The fixed step consumes a larger fraction of the signal at low levels, which also explains SoX’s higher relative error on the quiet analytical pulse. [Captured SoX stage parameters](research/oversampling/ordinary_decibels/sox-stage-parameters.txt) · [SoX arithmetic and quantization replay](research/oversampling/ordinary_decibels/sox-rounding.csv)
 
 ## What actually reaches the DAC?
 
-After investigating waveform errors spanning hundreds of decibels, we returned to integer PCM. We applied identical TPDF dither draws to each render before quantizing it.
+After investigating waveform errors spanning hundreds of decibels, we returned to integer PCM. We applied the same triangular probability density function (TPDF) dither draws to each render before quantizing it. This lets us count how often a change in the reconstructed waveform crosses a code boundary, and by how many steps.
+
+### Eight integers beyond FP64
 
 | Implementation | Different 24-bit codes vs. outside-in FP64 | Different 32-bit codes vs. outside-in FP64 |
 |---|---:|---:|
@@ -116,13 +214,50 @@ After investigating waveform errors spanning hundreds of decibels, we returned t
 | Mixed Q66 × Q88 | 0 | 8 |
 | Ideal analytical reconstruction | 0 | 8 |
 
-Each comparison contains **209,190,912 paired quantization draws per format** from 1,024 dither realizations over the same periodic in-band signals and offsets. Every changed 32-bit code differed by one step. The mixed-width and analytical renders changed exactly the same eight codes, four upward and four downward. Four-row compensation matched the analytical reference on five of those eight changes and changed one additional code. The transition-region burst from the million-tap study produced far more differences at 24 bits. [Paired PCM results](research/oversampling/beyond_binary64/dither-summary.csv) · [Individual code changes](research/oversampling/beyond_binary64/dither-locations.csv) · [Million-tap quantization tests](research/oversampling/transient_reconstruction/quantization.csv)
+Each comparison contains **209,190,912 paired quantization draws per format** from 1,024 dither realizations over the same periodic in-band signals and offsets. Every changed 32-bit code differed by one step. The mixed-width and analytical renders changed exactly the same eight codes, four upward and four downward. Four-row compensation matched five of those eight corrections and changed one additional code, leaving four discrepancies relative to the ideal reference.
+
+The 1,024 dither realizations reuse the same signals and offsets. The counts tell us how rarely wider arithmetic crossed a final quantization boundary on that cohort. [Paired PCM results](research/oversampling/beyond_binary64/dither-summary.csv) · [Individual code changes](research/oversampling/beyond_binary64/dither-locations.csv)
+
+### Conventional reconstruction gives us lots of different integers
+
+For Lab VIII we compared each path with Standard over **442,368 shared-dither draws** on a separate 20 kHz analytical cohort.
+
+| Digital path | 24-bit codes differing from Standard |
+|---|---:|
+| Sharp linear equiripple | 83.61% |
+| Sharp minimum phase | 97.69% |
+| Slow linear | 91.14% |
+| Slow minimum phase | 95.22% |
+| Sharp two-stage Kaiser | 16.49% |
+| Precision linear equiripple | 35.08% |
+| SoX VHQ | 0.128% |
+| Contour Standard | 0% by definition |
+
+On the historical signals, Lab VIII replayed the first eight dither realizations, giving **1,634,304 paired draws per format**. Standard matched the independent analytical reference at both bit depths on that subset. The full 1,024-realization run above resolved the eight one-step differences. [Analytical PCM counts by cohort and bit depth](research/oversampling/ordinary_decibels/analytical-pcm.csv)
+
+The music comparison puts the code counts alongside their magnitudes. Here are three filters on the same seven excerpts limited to 20 kHz. One LSB is one integer step in the indicated output format.
+
+| Digital path | Different 24-bit music codes | RMS code difference (24-bit LSB) |
+|---|---:|---:|
+| Sharp linear equiripple | 99.70% | 195 |
+| Precision linear equiripple | 42.83% | 0.769 |
+| SoX VHQ | 0.125% | 0.0354 |
+
+RMS includes every compared sample, including matching codes. On the same band-limited music, SoX changed 32.69% of 32-bit codes with just 0.573 LSB RMS difference. Nearly one third of the integers changed while the RMS error remained below one step of that format. [Music PCM distributions at both depths](research/oversampling/ordinary_decibels/music-pcm.csv) · [Signed code-difference histograms](research/oversampling/ordinary_decibels/music-pcm-bins.csv)
+
+Restoring the excerpts’ original bandwidth raised SoX’s 24-bit differing-code fraction to **94.66%** and its RMS difference to **7,642 LSB**. The excerpts now exercised the filters’ different upper-band transitions. We saw the same effect in the million-tap study when a burst occupied the extra bandwidth that the longer filter preserved. [Million-tap quantization tests](research/oversampling/transient_reconstruction/quantization.csv)
+
+![Music residual spectra and output-code difference distributions](research/oversampling/ordinary_decibels/music-pcm.png)
+
+These experiments measure digital waveforms and PCM integers. Establishing what listeners can hear, or what appears at a particular DAC’s analog output, requires a different measurement.
 
 ### A more practical problem
 
 Intersample overshoot matters rather more in an actual playback chain. Even after a 2 dB pad, flat 4× reconstruction pushed 13 stereo frames above full scale across seven of 91 complete recordings. [Whole-track headroom and limiter study](research/oversampling/CLIPPING_HEADROOM_FOLLOWUP.md)
 
-For ordinary Contour playback, we’d keep the FP64 windowed-sinc interpolator. After working through every stage from the mathematical filter to the final dithered samples, we could put a number on what wider arithmetic bought us and what made it to PCM.
+For ordinary Contour playback, we’d keep the FP64 windowed-sinc interpolator. On the historical in-band signals, switching from FP64 to exact Q66 × Q88 convolution changed eight 32-bit codes by one step each. Changing the phase response or putting recorded music into a different transition band bought us much larger differences. SoX also showed how close an existing high-quality software resampler already comes to ideal when the music stays inside its passband.
+
+We started by investigating the pre-echo of conventional reconstruction filters, spent seven investigations establishing a numerical reference, and then returned to the conventional filters with a much better understanding of what we were measuring.
 
 **We spent an extraordinary amount of computational effort establishing exactly how much computational effort we didn't need to spend.**
 
