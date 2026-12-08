@@ -1,0 +1,7 @@
+cpu,mode,register_names,mulh,smlal,fmla,spills
+cortex-a72,scalar,1,4,0,0,30
+cortex-a72,intphase16,11,0,21,0,100
+cortex-a72,ddv,22,0,0,6,4
+apple-m1,scalar,1,4,0,0,31
+apple-m1,intphase16,11,0,15,0,92
+apple-m1,ddv,19,0,0,6,4

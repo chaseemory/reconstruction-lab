@@ -1,10 +1,12 @@
 # Reconstruction Lab
 
-How accurately can a finite filter reconstruct the music between recorded samples, and what does that accuracy cost on real hardware? This lab grew out of Contour’s playback research. It contains direct, single-stage FP64 polyphase interpolators, independently generated references, coefficient banks, native benchmark traces, and the experiments that challenged the original conclusions.
+How accurately can a finite filter reconstruct the music between recorded samples, and what does that accuracy cost on real hardware? This lab grew out of Contour’s playback research. It contains direct, single-stage polyphase interpolators in floating-point and fixed-point arithmetic, independently generated references, coefficient banks, native benchmark traces, and the experiments that challenged the original conclusions.
 
 [Research index](research/README.md) · [Reproduce an experiment](REPRODUCE.md) · [Coefficient catalog](coefficients/README.md) · [Original research brief](research/oversampling/BRIEF.md)
 
 ## Findings
+
+**Exact mixed-width convolution took all three historical timing features below −330 dB.** At stereo 48 → 768 kHz, 66-bit input and 88-bit coefficients reduced the worst crest displacement from 1.95 attoseconds to 14.4 yoctoseconds. The 23,841-tap filter met all 1,875 M1 block deadlines at 6.59× the warmed cost of outside-in FP64. [Beyond Binary64](research/oversampling/beyond_binary64/README.md)
 
 **FP64 arithmetic can improve transient reconstruction after the filter response has reached −330 dB.** Compensating four of Standard’s 618 folded rows reduced worst crest displacement from 1.95 to 1.12 as on the historical cohort, with 8.3% more warmed M1 CPU time. A deliberately shallow held-out crest moved farther, and even directly rounding the ideal waveform to FP64 left measurable timing errors. [Arithmetic, conditioning and timing study](research/oversampling/arithmetic_vi/README.md)
 
