@@ -1,0 +1,31 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2",
+  "cpu": "Apple M1",
+  "source_sha256": {
+    "04-shortest-fp64-limited-filter/bench.cpp": "a10a54826098bea9f872e4cff60598c96ddf009983cedde5f57e0226d7d5e51e",
+    "04-shortest-fp64-limited-filter/kernel.py": "4d7ebbfc6e7014fc25f00dbf9b9ef1ac655cbaa8599387d5f44e0659d71ef180",
+    "04-shortest-fp64-limited-filter/common.py": "299982591eb60de96b983608d056e43fb3e685419f399b5b6297c8245675d7c4",
+    "04-shortest-fp64-limited-filter/verify.py": "5140a13c86b761f5fb9e3ac8767a5ee47b5a97bb4fea34f45fadbd18a133541f",
+    "04-shortest-fp64-limited-filter/search.py": "0db8e85ed4addb8c55b053df110155f4aa889368e01e5c7edbaa3157f35fef9c",
+    "04-shortest-fp64-limited-filter/build.py": "c0a53c4072d29a66b6441bcd64d659f0bb76c3c90a1ef181a1e03a225556c7a5",
+    "04-shortest-fp64-limited-filter/reference.py": "d89fbcc142948b30acf0b1bd46dd8b477914d9d30071f175a8cb05d022d0e7f3",
+    "04-shortest-fp64-limited-filter/temporal.py": "cc60cfbc47d5713ff89cf03f08cce94ae4ce3ee733c855371fb2eef6ed6f7580",
+    "04-shortest-fp64-limited-filter/transients.py": "97a671878d4fb222b09f7f06db3d8f909ed9b33112cd357030889344ce5633fe",
+    "04-shortest-fp64-limited-filter/exact_edge.py": "a65a144d241c966779dcaf5ef5f99eaab4f41f00c4cc9c29fd87d09dd268528a",
+    "04-shortest-fp64-limited-filter/checks.py": "a5079a39605604b2247ac0cc1babeac87729b0be3164ad96fb2d6e1914b4b74e",
+    "04-shortest-fp64-limited-filter/timing_oracle.py": "b9a82654b0701d602309d4a58961c0a1b9ba4938ca5d7059ae44d0c541e1132d",
+    "04-shortest-fp64-limited-filter/spectral_stages.py": "0d6c709b34a3eab55c9db76215e1b16aadff250e3ea18a9632324ca900676394",
+    "02-what-a-million-taps-bought/lab.py": "405aa0619ac17a6c120ccc6625cef577ca1ff223535d71dd08171a87ead01757",
+    "02-what-a-million-taps-bought/native.cpp": "5e53407119b3d97c1a6dd2da498c580393ed8c92f349a2f957088457e974bc08",
+    "03-one-prototype-for-2x-4x-8x-and-16x/runtime.cpp": "1d1c0fce36d814c3d1a381bb82e8a3e19f7426524269a42f5bf7f80df48618ec"
+  },
+  "harness_sha256": "9a42d3074a8984e17424d57ef342b49f74f04311feebe8d1e2f3e3da00118a8e",
+  "kernel_sha256": "f7678171168710bbf1a46c80f15921e82375b74d727c27eb110a60ac9c66a977",
+  "trumpet_sha256": "8374466fd3951d24509da6e799b132a0db0bdeda69d99c69d989a6888d3d727d",
+  "master_precision_bits": 224,
+  "analytical_reference_bits": 256,
+  "oracle_response_bits": 192,
+  "clean_build_replay_labels": 22,
+  "matched_bundle_members": 49
+}

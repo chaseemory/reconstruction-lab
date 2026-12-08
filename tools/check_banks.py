@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-STUDY = ROOT / "research/oversampling/canonical_reuse"
+STUDY = ROOT / "research/03-one-prototype-for-2x-4x-8x-and-16x"
 BANKS = STUDY / "banks"
 
 

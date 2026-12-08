@@ -1,0 +1,34 @@
+{
+  "host": "Apple M1",
+  "os": "27.2.1",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "python": "3.15.2",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "reference": "224-bit coefficients, 256-bit synthesis, exact fixed-input packed convolution",
+  "fixture_sha256": "8374466fd3951d24509da6e799b132a0db0bdeda69d99c69d989a6888d3d727d",
+  "input_sha256": {
+    "../04-shortest-fp64-limited-filter/build.py": "c0a53c4072d29a66b6441bcd64d659f0bb76c3c90a1ef181a1e03a225556c7a5",
+    "../04-shortest-fp64-limited-filter/kernel.py": "4d7ebbfc6e7014fc25f00dbf9b9ef1ac655cbaa8599387d5f44e0659d71ef180",
+    "../03-one-prototype-for-2x-4x-8x-and-16x/runtime.cpp": "1d1c0fce36d814c3d1a381bb82e8a3e19f7426524269a42f5bf7f80df48618ec",
+    "../04-shortest-fp64-limited-filter/bench.cpp": "a10a54826098bea9f872e4cff60598c96ddf009983cedde5f57e0226d7d5e51e",
+    "../02-what-a-million-taps-bought/lab.py": "405aa0619ac17a6c120ccc6625cef577ca1ff223535d71dd08171a87ead01757",
+    "../02-what-a-million-taps-bought/native.cpp": "5e53407119b3d97c1a6dd2da498c580393ed8c92f349a2f957088457e974bc08",
+    "../05-bandwidth-on-one-pi4-core/results/fingerprints.json": "4e0be4049ba02c1e1bde6c35555576d21f5533183abbc1f1fa009bf4a86996f3",
+    "../04-shortest-fp64-limited-filter/banks/guarded-L2.packed": "72253570e9c66b4fdb743e4bc0392f7f4af9b4c03b482f9d5c71684fd908c5db",
+    "../05-bandwidth-on-one-pi4-core/banks/9808/L2.packed": "1da74e3a3f8931bedff0713af2ad0d7856c1d1df3adf222919bacac3c2fde6a1",
+    "../03-one-prototype-for-2x-4x-8x-and-16x/banks/L2-B36-direct.packed": "e3056f67d75425fb0beaff238c6f7c1ef44edb310d85677b8782d1a509584a2c",
+    "../04-shortest-fp64-limited-filter/banks/guarded-L4.packed": "a04dfce1e195d608a483b907a980393bb845d548d541f8756b8708960a913842",
+    "../05-bandwidth-on-one-pi4-core/banks/9808/L4.packed": "837cce57bb6ed8b601be96e6c54247edb271b61303b3bb8e2edb23a89b5985aa",
+    "../03-one-prototype-for-2x-4x-8x-and-16x/banks/L4-B36-direct.packed": "000305abc583e73e60c99edf83ba04c2fe87c3b444ae1fff02e5df1257b948d2",
+    "../04-shortest-fp64-limited-filter/banks/guarded-L8.packed": "ca8315776dc0fe919883f3741646a3b8b231984a172e456889018b6213e2f9c0",
+    "../05-bandwidth-on-one-pi4-core/banks/9808/L8.packed": "300cb1885506a5711c19e48c88dce3f35fa64fc90dbcda8bdddfec81007b73c3",
+    "../03-one-prototype-for-2x-4x-8x-and-16x/banks/L8-B36-direct.packed": "a0e84122a5b2f4557af0b2f29548d58a9253428a485e46fc3ae9e7cafbb31c04",
+    "../04-shortest-fp64-limited-filter/banks/guarded-L16.packed": "7609d39a31b11eae807ee2a89ca3de0f165483906472e9712120858521709460",
+    "../05-bandwidth-on-one-pi4-core/banks/9808/L16.packed": "018fd32dce213cb276a0ea746ec87b7d25d785c331690c0044a998fc79d83810",
+    "../03-one-prototype-for-2x-4x-8x-and-16x/banks/L16-B36-direct.packed": "d75162aac91b6c23bc6436089c3a9fe898d939bf9a74ad1746963f1f844f9d10"
+  }
+}

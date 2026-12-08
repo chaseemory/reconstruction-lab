@@ -1,0 +1,32 @@
+{
+  "host": "Apple M1",
+  "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "python": "3.15.2",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "mpmath": "1.3.0"
+  },
+  "arithmetic_lattice_fractional_bits": 224,
+  "input_sha256": {
+    "../01-from-pre-echo-to-a-pi-filter/apple-silicon/precise.c": "b1468784b41170fcb7d21a2d42bf677eed8dc3e7840ded733ac442a5e0e7c5db",
+    "../06-why-accurate-samples-can-shift-a-transient/provenance.json": "71b91be7a23812a1f7ff2496f0ae29c25bfc306ff2ea03ab6847875585835c50",
+    "../06-why-accurate-samples-can-shift-a-transient/trials.py": "388cdd4b88d73da315affb9e59edd266d2f96acd0f8a4f7c6198e0adeec91a03",
+    "../06-why-accurate-samples-can-shift-a-transient/exact_vi.py": "1632ef75fc778bf41a93ffea692619be404b1a7c54aa78bc27bfd066343dc0ef",
+    "../06-why-accurate-samples-can-shift-a-transient/metrics.py": "4e6348567d69e80c73a7001f55cb2e3b822a589c1fe28864a002a75b2047e645",
+    "../06-why-accurate-samples-can-shift-a-transient/common_vi.py": "f1599fb3123331048cd3b3722eb3bcca49ae17fc293059d85698e3b5a4ad208d",
+    "../06-why-accurate-samples-can-shift-a-transient/variants.cpp": "71fffd9030d519637a0788c900934f5e2d7a8ef0eef5cdbb5e8e72d03bd053b7",
+    "../06-why-accurate-samples-can-shift-a-transient/comparison.csv": "dbb18eecf06516a0c1a076344be2842a7ee5611a35b7ba858e648fbf687e6582",
+    "../06-why-accurate-samples-can-shift-a-transient/summary.csv": "6dbcde9280002d6bb8f3a448e1da054f0fb0483acf38712adcb35b6c5090cded",
+    "../05-bandwidth-on-one-pi4-core/results/fingerprints.json": "4e0be4049ba02c1e1bde6c35555576d21f5533183abbc1f1fa009bf4a86996f3",
+    "../02-what-a-million-taps-bought/lab.py": "405aa0619ac17a6c120ccc6625cef577ca1ff223535d71dd08171a87ead01757"
+  },
+  "local_build_sha256": {
+    "kernels.so": "e8bef217f675aa66eb2456a498009574709e262d3a161234d3f19f7bef2e6834",
+    "a72.so": "c3c3c493338431ca0d15a31b48f1a869c3774a7e53012aca976195576b639fd1",
+    "taps": "8fde09bdeae18738f168df6f2b484d7774b7b91ed480be9b10788104d7dee91c"
+  },
+  "local_build_note": "Native library hashes identify this machine build. Toolchain versions and Mach-O metadata can change them."
+}

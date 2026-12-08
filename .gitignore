@@ -2,6 +2,6 @@
 __pycache__/
 *.py[cod]
 target/
-/research/oversampling/review-timing-scratch/
-/research/oversampling/review-detail-scratch/
+/research/01-from-pre-echo-to-a-pi-filter/review-timing-scratch/
+/research/01-from-pre-echo-to-a-pi-filter/review-detail-scratch/
 /crates/

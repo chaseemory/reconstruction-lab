@@ -1,0 +1,24 @@
+{
+  "mac": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "cpu": "Apple M1",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "mpmath": "1.3.0",
+  "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "mpfr": "4.2.2",
+  "research_sources": {
+    "01-from-pre-echo-to-a-pi-filter/apple-silicon/precise.c": "b1468784b41170fcb7d21a2d42bf677eed8dc3e7840ded733ac442a5e0e7c5db",
+    "01-from-pre-echo-to-a-pi-filter/apple-silicon/amx/probe.cpp": "aeda80cc1b558adb09464150b4cc351da3bc09586dea945c658ff3d0ae6f09d5",
+    "03-one-prototype-for-2x-4x-8x-and-16x/runtime.cpp": "1d1c0fce36d814c3d1a381bb82e8a3e19f7426524269a42f5bf7f80df48618ec",
+    "02-what-a-million-taps-bought/ddgrid.cpp": "a68485b874fb958079128dc5a77d5156b6a8cff029e9eba27b7ecc9cc613c4d3",
+    "02-what-a-million-taps-bought/lab.py": "405aa0619ac17a6c120ccc6625cef577ca1ff223535d71dd08171a87ead01757",
+    "02-what-a-million-taps-bought/setup.py": "1e2ab59f55793716d4c79d87045b120d679cdab2965fcaaaac6921f491eda178",
+    "02-what-a-million-taps-bought/native.cpp": "5e53407119b3d97c1a6dd2da498c580393ed8c92f349a2f957088457e974bc08",
+    "02-what-a-million-taps-bought/tightbands.py": "0cb8b07fcb08ee828fcc3b26ad4e5bb89c256f70db7aa79fd2070f90eec74f90",
+    "02-what-a-million-taps-bought/validate_timing.py": "1dd85c78a3ea493a5753903eac5cf36abe8b93596bb220aa3d52ee66b3163a21",
+    "01-from-pre-echo-to-a-pi-filter/filter-design/response.c": "8aecb0e0731c5af23a03a16bca7fd1f99a0922b3add5c75a9b8cbfd1d17db3c0"
+  },
+  "public_trumpet_sha256": "8374466fd3951d24509da6e799b132a0db0bdeda69d99c69d989a6888d3d727d",
+  "external_device_quantizer_sha256": "456588c6619dfb42cb07d936bb467234183b5bb466383d30e79b67144bfd93ef"
+}
