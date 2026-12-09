@@ -289,6 +289,12 @@ At 24 bits the price is visible outside the source band. At 768 kHz, Deep moves 
 
 The upper panels predict timing from the error spectrum and feature geometry. The lower panels use the residual measured at each individual feature. Both are compared with the actual displacements on held-out signals. All four profiles have frozen coefficient banks, native measurements and reference vectors for implementation; physical playback and audibility are separate questions.
 
+#### Where does temporal fidelity matter?
+
+On the same 423 historical crest observations at 768 kHz and 32 bits, unquantized Standard's crest RMS displacement was **424.3 zs full band, 25.49 zs through the 40 kHz low-pass model and 13.45 zs under the protected-source projection**. The reference passed through the same filter each time. When a linear observer rejects the ultrasonic components that moved a crest, their contribution disappears from the waveform it observes. A delay or phase error within the audible band can survive.
+
+Full-band timing describes the complete digital waveform. Preserving source information, preserving the audible waveform and limiting ultrasonic energy provide three distinct reasons to choose a playback quantizer. They can lead to different choices. [Where Does Temporal Fidelity Matter? — matched distributions and bandwidth comparisons](research/11-the-last-stand-of-noise-shaping/part-ii/README.md#where-does-temporal-fidelity-matter)
+
 After investigating noise shapers of up to 96th order, extreme arithmetic precision, mathematical spectral bounds and millions of temporal feature measurements, our recommended default is ordinary TPDF.
 
 We are keeping the other three anyway.

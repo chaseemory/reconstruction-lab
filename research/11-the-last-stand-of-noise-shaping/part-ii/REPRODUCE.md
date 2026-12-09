@@ -14,6 +14,12 @@ python3 evidence.py --words
 
 A new implementation can instead start with the [standalone scalar reference, bank archive and vectors](implementation/README.md). Each reference output code sequence has a little-endian signed int32 SHA-256 digest. The selection key includes the actual significant word depth.
 
+### Reproduce the temporal comparison across bandwidths
+
+Run `python3 temporal_boundaries.py` here to write the [full-precision CSV](temporal-boundaries.csv) and [figure](figures/temporal-boundaries.png) and print the historical tables. The extractor selects the four named views and principal features from the five-waveform common populations. It checks RMS and population fields against the chapter's comparison, attribution and correspondence tables. The two stages are total displacement from the analytical reference and the incremental displacement from Standard. Both the 141-case and complete 1,647-case cohorts use seeds 11, 97 and 541.
+
+Use `python3 temporal_boundaries.py --check-records` to also recompute counts, RMS, median absolute and maximum absolute displacement directly from the saved signed root records at both rates and depths. The check reports Standard's historical crest RMS for the intersection across all four views on standard error. It reads existing observations and requires no native rendering. [Extraction and record checks](temporal_boundaries.py)
+
 ## Recompute the experiment
 
 Use a separate working copy. Follow **Native dependencies** in the [Lab XI reproduction guide](../REPRODUCE.md) for the MPFR/GMP analytical oracle, archived Standard convolution, Boost-based independent meter and temporary directory environment. Use the archived research sources and an FP64-FMA-capable compiler. Set the numerical libraries to one thread per process. The local reference machine is an Apple M1. The [evidence manifest](fingerprints.json) records dependency versions, primary source hashes and hashes of every published Part II file and reused observation shard.
