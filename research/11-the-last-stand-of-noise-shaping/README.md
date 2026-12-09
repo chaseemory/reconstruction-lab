@@ -1,6 +1,6 @@
 # XI. The Last Stand of Noise Shaping
 
-> **Historical recommendation.** The initial single-biquad nomination document the decision at this stage. Lab XI Part II supersedes that selection with TPDF, Gentle, Deep and Rontist. [Final comparison](part-ii/README.md) · [Current implementation package](part-ii/implementation/README.md)
+> **Historical recommendation.** The initial single-biquad nomination documents the decision at this stage. Lab XI Part II supersedes that selection with TPDF, Gentle, Deep and Rontist. [Final comparison](part-ii/README.md) · [Current implementation package](part-ii/implementation/README.md)
 
 **Keep flat, full-amplitude TPDF as the default for both 24- and 32-bit PCM. Carry one optional source-band shaper into formal verification.** A single biquad bought 14.09 dB of suppression over the entire input band at both 16× rates. Its largest full-band moment penalty was +1.00 dB, equivalent to 12.2% in RMS for a fixed feature geometry. That is a useful exchange when source-band fidelity has explicit priority. Flat TPDF still minimizes total noise power, uses less CPU and needs no feedback state. The measurements supply no requirement to switch modes automatically with word depth. [Operating points](operating-points.csv) · [Exact single-section coefficients](one-section.json)
 

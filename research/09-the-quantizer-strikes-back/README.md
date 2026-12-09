@@ -41,6 +41,8 @@ At 768 kHz/32 bits, one run put approximately −244.5 dBFS in 20–40 kHz, −1
 
 ![Measured one-sided spectra of the digital residual before and after noise shaping at 768 kHz](noise-density.png)
 
+[Context for these digital residuals: integrated analog noise, voltage references and measurement bandwidth](../../references/DAC-NOISE.md)
+
 ## What sets the numerical floor
 
 In the split implementation, the large integer part of a sample bypasses the feedback calculation. The small fractional part, dither and feedback share the same LSB units. At 768 kHz/32 bits this reduced the **broadband** error from combining the input and feedback from −335.1 to −515.1 dBFS on the attribution probe. In a matched 1,536-sample channel, split FP64 produced the same integer codes as an 80-decimal feedback oracle. Conventional full-scale FP64 differed in 1,044 positions even though its in-band RMS on the longer tone remained close to the split result. Feedback makes subsequent dithered code decisions sensitive to earlier ones. [Signed attribution](attribution.csv) · [Exact residual checks](dyadic-checks.csv)

@@ -1,0 +1,24 @@
+# Quantization residuals and analog line-output noise
+
+A digital subtraction answers how far the delivered PCM stream departs from its FP64 input. To put that error in scale, the table below gives integrated stationary RMS levels for 24 significant bits at 48 → 768 kHz. The denominator is **full-scale peak amplitude**. DC is included and the integrations are unweighted. The source band ends at 24 kHz and the digital full band ends at 384 kHz. [Stored-response integrals](../research/11-the-last-stand-of-noise-shaping/part-ii/spectral.csv) · [Independent measurements of Deep](../research/11-the-last-stand-of-noise-shaping/part-ii/source-meter.csv)
+
+| 24-bit digital mode | DC–20 kHz | DC–24 kHz | DC–384 kHz |
+|---|---:|---:|---:|
+| Flat TPDF | −157.33 dBFS | −156.54 dBFS | −144.49 dBFS |
+| Deep | −330.79 dBFS | −330.00 dBFS | −132.20 dBFS |
+
+Deep buys about 173.46 dB of whole-source suppression at a cost of **12.29 dB more total noise power**. Nearly all of that power is ultrasonic. The measured whole-source mean at 768 kHz was −329.98 dBFS. The delivered digital spectrum matters for downstream headroom, filtering and possible nonlinear mixing even when the protected-band improvement lies far below representative analog noise levels. Which frequencies reach an analog output depends on the device. [Ultrasonic bands and modeled downstream residuals](../research/11-the-last-stand-of-noise-shaping/part-ii/stream-results/768000-24/)
+
+## Analog scale and reference conventions
+
+| Converter and provenance | Output and reference | Published integrated result | Measurement conditions and limits |
+|---|---|---|---|
+| SMSL RAW-MDA1, manufacturer manual | Balanced XLR, specified 5.2 V RMS line amplitude | SNR 132 dB. Dynamic range separately listed as 132 dB. | The specification table omits the noise bandwidth, weighting, noise stimulus and sample rate for these two figures. “Non-weighting” is printed on the THD+N line. [SMSL manual, English specifications](https://www.smsl-audio.com/upload/portal/download/RAWMDA1Manual.pdf#page=14) |
+| Benchmark DAC3 B, manufacturer specification | Balanced, +24 dBu at digital full scale, output attenuator off | SNR 123 dB unweighted, 125 dB A-weighted, relative to the full-scale sine | Published conditions are 20 Hz–20 kHz, 44.1–96 kHz sampling, 1 kHz test tone unless otherwise noted. Benchmark also quotes a separate intersample-peak reference 3 dB higher. [DAC3 B audio performance](https://benchmarkmedia.com/collections/digital-to-analog-audio-converter/products/benchmark-dac3-b-digital-to-analog-audio-converter) |
+| dCS Varèse, independent *Hi-Fi News* bench test | USB-A, balanced XLR, 6 V setting, measured maximum 5.88 V RMS | 118.1 dB A-weighted S/N relative to 0 dBFS | The S/N entry specifies weighting but gives no separate integration limits. This is an electrical output measurement on another converter. [Independent lab report](https://www.hifinews.com/content/dcs-var%C3%A8se-streamerdac-lab-report) |
+
+An SNR of $R$ dB referenced to a full-scale sine of $V_s$ volts RMS implies $V_n=V_s10^{-R/20}$ volts RMS. On the lab’s peak-amplitude convention the same noise reads $-R-3.01$ dBFS because the sine peak is $\sqrt{2}V_s$. For example, **if** SMSL’s 132 dB SNR uses its 5.2 V RMS full-scale line output, the implied noise is 1.31 µV RMS, or −135.01 dB relative to that peak, under the maker’s unspecified noise conditions. Benchmark’s two stated SNRs similarly give −126.01 dB unweighted and −128.01 dB A-weighted on the sine-peak reference. These conversions change the denominator only. They cannot align different bandwidths, gains or weighting filters.
+
+SNR compares a specified signal with noise. A dynamic-range procedure can instead measure the residual in the presence of a low-level tone after removing its fundamental. A digital-zero noise measurement can also be affected by converter muting. THD+N includes harmonic distortion, so the SMSL’s separately stated −124.5 dB THD+N cannot supply the missing noise-only conditions. An integrated level supplies no noise density in dBFS/Hz without a spectral model. The lab therefore keeps the analog figures in this table and the measured digital densities in their own plot. [Digital density measurements](../research/11-the-last-stand-of-noise-shaping/part-ii/figures/density.png)
+
+The Pi trials verified the submitted PCM and playback continuity. They did not measure an analog residual at the SMSL output. Establishing how these particular spectra propagate through that device, and whether listeners can distinguish the four profiles, requires separate experiments. [Physical playback boundary](../research/09-the-quantizer-strikes-back/pi4/README.md) · [Controlled comparison protocol](../research/11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)

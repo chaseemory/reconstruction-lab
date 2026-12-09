@@ -283,6 +283,8 @@ The first figure shows how each filter shapes noise. The second puts that noise 
 
 The independent 65,536-point meter put Deep’s integrated source-band error between −330.00 and −329.97 dBFS across both rates and depths. All four 95% intervals across dither seeds included −330 dBFS. Those measurements compare digital PCM with the incoming FP64 samples. [Independent source-band measurements](research/11-the-last-stand-of-noise-shaping/part-ii/source-meter.csv)
 
+At 24 bits the price is visible outside the source band. At 768 kHz, Deep moves whole-source error from flat TPDF’s −156.54 to −330.00 dBFS while raising full-band error from −144.49 to −132.20 dBFS. SMSL quotes an analog signal-to-noise ratio and leaves its measurement bandwidth unspecified. [What those levels mean beside a physical DAC](references/DAC-NOISE.md)
+
 ![Predicted versus observed RMS shifts for held-out crossings, crests and maximum-slope features at 768 kHz](research/11-the-last-stand-of-noise-shaping/part-ii/figures/prediction.png)
 
 The upper panels predict timing from the error spectrum and feature geometry. The lower panels use the residual measured at each individual feature. Both are compared with the actual displacements on held-out signals. All four profiles have frozen coefficient banks, native measurements and reference vectors for implementation; physical playback and audibility are separate questions.

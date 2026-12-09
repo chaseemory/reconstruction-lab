@@ -1,6 +1,6 @@
 # Beyond the Guard Band
 
-> **Historical recommendation.** The Reach 400R verification nomination document the decision at this stage. Lab XI Part II supersedes that selection with TPDF, Gentle, Deep and Rontist. [Final comparison](../../11-the-last-stand-of-noise-shaping/part-ii/README.md) · [Current implementation package](../../11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)
+> **Historical recommendation.** The Reach 400R verification nomination documents the decision at this stage. Lab XI Part II supersedes that selection with TPDF, Gentle, Deep and Rontist. [Final comparison](../../11-the-last-stand-of-noise-shaping/part-ii/README.md) · [Current implementation package](../../11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)
 
 **Carry Reach 400R forward alongside the historical inverse-Chebyshev shaper for Attokin formal verification.** At both 16× rates it keeps the historical order and maximum pole radius. It gives up 10.2 dB of predicted audible suppression at 705.6 kHz and 21.4 dB at 768 kHz. In exchange, it lowers noise in every measured interval from 20 to 80 kHz. The measured stationary DC–20 kHz error is still about **−400 dBFS at 32 bits and −352 dBFS at 24 bits**. Keep the historical bank as the qualified production reference until the new candidate has equivalent integration coverage. [Stored banks](finalists.json) · [Consolidated measurements and costs](comparison.csv) · [Part III hardware qualification](../part-iii/README.md)
 

@@ -16,6 +16,8 @@ These are integrated stationary RMS predictions in dBFS relative to full-scale p
 
 Deep's native whole-source measurements were **−329.973 and −330.000 dBFS** at 705.6 kHz and **−329.984 and −329.975 dBFS** at 768 kHz, in 24/32-bit order. Each 95% seed-bootstrap interval includes −330. The estimate uses 16 independent stereo seeds per configuration. Shorter spectral windows admit enough noise from just beyond the source edge to shift the result by several tenths of a decibel. The measured means support the design target within the stated uncertainty. [Independent meter and intervals](source-meter.csv) · [Absolute measured densities](figures/density.png) · [Continuous responses at 705.6](figures/ntf-705600.png) and [768 kHz](figures/ntf-768000.png) · [Integrated bands and moments](spectral.csv)
 
+At 24 bits, Deep moves enough noise above the source band to bring full-band error to −132.20 dBFS at 768 kHz. The SMSL manual quotes 132 dB balanced-output SNR but gives no bandwidth or weighting for that figure. A meaningful scale comparison needs both the voltage reference and the integration conditions. [Digital residuals and representative analog line outputs](../../../references/DAC-NOISE.md)
+
 ## How much of Standard survives?
 
 These RMS displacements are relative to the analytical input waveform on the historical **141-case, 768 kHz, 32-bit** cohort. Each column compares corresponding features accepted for all five waveforms. The protected-source projection rolls off below 24 kHz. The full-band measurement retains frequencies through 384 kHz.
