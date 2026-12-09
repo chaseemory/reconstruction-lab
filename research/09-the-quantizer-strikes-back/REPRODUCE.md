@@ -88,3 +88,7 @@ The physical Pi follow-up uses a dependency-free timing harness, per-thread Linu
 ## Part III evidence and reproduction
 
 The stability and precision-frontier extension lives in the same chapter. Its search, native arithmetic controls, measurement fixtures and physical streaming harnesses have their own working directory. [Part III reproduction instructions and evidence index](part-iii/REPRODUCE.md)
+
+## Part IV — Alternative spectral objectives
+
+The targeted M1 experiment includes two 16× rates, six candidate families, analytical and private post-PEQ records, and short native kernel timings. The public archive includes the generators, effective coefficients and a validation script. [Reproduction and evidence index](part-iv/REPRODUCE.md) · [Main report](part-iv/README.md)

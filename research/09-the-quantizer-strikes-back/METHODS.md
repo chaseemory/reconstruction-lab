@@ -59,3 +59,7 @@ A Cortex-A72-targeted static compile emitted 17 instructions per stereo section 
 ## Part III extension
 
 The precision-frontier study adds an integrated ultrasonic power bound, finite-precision invariant state bounds for stored SOS coefficients, event-aligned overload measurements, a 72-decimal-digit reference FFT, and a matched separated/combined worker comparison. Its datasets use separate filenames. [Part III mathematical and measurement methods](part-iii/METHODS.md)
+
+## Part IV — Continuous noise weights
+
+The next study fixes an audible-power budget and minimizes total, downstream-filtered or bandwidth-weighted noise. A variational relaxation, independently integrated stored responses and equal-total-power nonlinear controls distinguish the effects of spectral placement and absolute level. [Methods and derivation](part-iv/METHODS.md) · [Idealized bounds](part-iv/ideal-bounds.csv)
