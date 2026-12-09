@@ -1,0 +1,2 @@
+cpu,abi,region,instruction_count,mnemonics
+cortex-a72,Darwin arm64,stereo section update,17,ldp ldr ldp ldr fneg fmul.2d fmls.2d fmla.2d fmla.2d zip1.2d zip2.2d fadd.2d stur str subs add b.ne

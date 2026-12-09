@@ -1,0 +1,13 @@
+{
+  "contour_revision": "3e0eee0a08e59e98fe0762c1d17d099bec5a41da",
+  "reconstruction_lab_base": "bc8990143e72a451e409d5d54600f38a4684fed4",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "processor": "Apple M1",
+  "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Homebrew)",
+  "python": "3.15.2",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "selected_sha256": "33e177ecb4755d582a55cb3f51c3efa3244d0859f23e2eaab84aa3b9a5501d90",
+  "contour_quantizer_sha256": "093d42935792099edf5cd5dbcc30f32b5e67e0b5dcc6bb0279e325b96b1dd89a"
+}

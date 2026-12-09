@@ -6,7 +6,7 @@ This project began with a relatively modest question about pre-echo in digital r
 
 What followed was a somewhat disproportionate investigation into windowed-sinc interpolation, million-tap filters, SIMD optimization, the limitations of double precision, and eventually exact wide-integer convolution using floating-point matrix hardware. At various points, the limiting factor was computational throughput, coefficient representation, accumulation order, output rounding, and our increasingly unreasonable expectations of reconstruction accuracy.
 
-[Browse the eight research chapters](research/README.md) · [Reproduce the experiments](REPRODUCE.md) · [Coefficient catalog](coefficients/README.md) · [Original research brief](research/01-from-pre-echo-to-a-pi-filter/BRIEF.md)
+[Browse the nine research chapters](research/README.md) · [Reproduce the experiments](REPRODUCE.md) · [Coefficient catalog](coefficients/README.md) · [Original research brief](research/01-from-pre-echo-to-a-pi-filter/BRIEF.md)
 
 ## 1. From pre-echo to a filter the Pi could run
 
@@ -201,6 +201,12 @@ Errors are pooled RMS residuals relative to the reconstructed signal’s RMS. Th
 Even Standard's original-band error was much larger than its 20 kHz-projected error. Real recordings can contain energy near Nyquist, where even our extremely accurate filter must make the finite-transition compromise. Above-20-kHz energy ranged from 0.0000093% to 0.172% across the measured source channels.
 
 SoX reached −177.7 dB relative to signal RMS on the 20 kHz music. Its two recovered FIR stages gave approximately −181 dB gain error through 20 kHz at 48 kHz input and −181 dB leakage in their stopband. The executable passes signed 32-bit samples across its effect boundaries even with FP64 file I/O. Replaying those conversions around the recovered stages reproduced every tested output code in 15 diagnostic cases. The fixed step consumes a larger fraction of the signal at low levels, which also explains SoX’s higher relative error on the quiet analytical pulse. [Captured SoX stage parameters](research/08-ordinary-decibels/sox-stage-parameters.txt) · [SoX arithmetic and quantization replay](research/08-ordinary-decibels/sox-rounding.csv)
+
+## 9. The Quantizer Strikes Back
+
+The last conversion in the playback chain changes the scale of the problem. At 768 kHz our existing TPDF quantizer measured **−205.6 dBFS** of integrated DC–20 kHz error at 32 bits. By shaping the final quantization error we measured **−335.8 dBFS at 32 bits and −334.2 dBFS at 24 bits**, relative to the actual FP64 samples arriving from the DSP. The compact designs raised peak ultrasonic noise gain by **12.6 and 16.2 dB**, respectively. Seven lossless excerpts processed through Standard and moving PEQ agreed with the analytical tests. [Quantizer study](research/09-the-quantizer-strikes-back/README.md) · [Measured operating points](research/09-the-quantizer-strikes-back/operating-points.csv) · [Music results](research/09-the-quantizer-strikes-back/music.csv)
+
+That performance depends on both output rate and how noise is measured. Keeping noise below the unshaped density through 40 kHz makes −330 dBFS expensive at 8× and rules out modest-gain solutions at 4×. Clipping or abruptly cutting a record can raise its measured low-frequency error by many tens of decibels. The three-worker M1 trial covered interpolation, moving PEQ and quantization. Qualification on a physical Pi and DAC remains open. [Gain bounds](research/09-the-quantizer-strikes-back/jensen.csv) · [Finite-record measurements](research/09-the-quantizer-strikes-back/finite-record.csv) · [Buffered M1 pipeline](research/09-the-quantizer-strikes-back/pipeline-long-m1.csv)
 
 ## What actually reaches the DAC?
 
