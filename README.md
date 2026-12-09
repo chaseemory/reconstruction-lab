@@ -12,6 +12,16 @@ Much of this investigation ran on a fanless M1 MacBook Air, now affectionately k
 
 [Browse the eleven research chapters](research/README.md) · [Reproduce the experiments](REPRODUCE.md) · [Coefficient catalog](coefficients/README.md) · [Original research brief](research/01-from-pre-echo-to-a-pi-filter/BRIEF.md)
 
+### The practical outcome
+
+- A single-stage FP64 windowed-sinc interpolator whose Standard coefficient bank preserves 98.09% of input Nyquist with approximately −330 dB maximum passband amplitude error and stopband leakage.
+- Real-time 16× stereo USB playback on a Raspberry Pi 4. The research pipeline ran Standard interpolation and 12 bands of Contour EQ at the output rate. [Physical playback trials](research/09-the-quantizer-strikes-back/pi4/usb-playback.csv)
+- Four independently characterized quantization modes at 16×, ranging from ordinary TPDF to approximately −330 dBFS whole-source-band noise shaping at both 24 and 32 significant bits.
+- A way to predict timing error from the quantization-noise spectrum and the local shape of a transient, tested on held-out signals. [Predicted and measured displacements](research/11-the-last-stand-of-noise-shaping/part-ii/figures/prediction.png)
+- Reproducible experiments exploring numerical accuracy far beyond the requirements of ordinary audio playback.
+
+The implementation is considerably simpler than the investigation that produced it. This README documents how we got there.
+
 ## 1. From pre-echo to a filter the Pi could run
 
 We settled on a **single-stage, Nyquist-centered Kaiser-windowed sinc** after comparing windows, transition widths, passband ripple and stopband rejection. The centered sinc gave us an exact copy of every original sample at its delayed output position. It also reached roughly 320 dB of stopband rejection at the same preserved edge with about half the taps of a design whose stopband started at Nyquist. Input tones very close to Nyquist still produced image energy in the transition. [Window and transition study](research/01-from-pre-echo-to-a-pi-filter/filter-design/FINDINGS.md)
@@ -264,6 +274,12 @@ The four frozen quantizers now have matched results for all 1,647 stimulus/offse
 | Rontist (Hump 2) | 17 | Reduce full-band derivative error at the expense of waveform error |
 
 ![The four frozen noise transfer functions at 768 kHz, at both significant output depths](research/11-the-last-stand-of-noise-shaping/part-ii/figures/ntf-768000.png)
+
+![Measured quantization residual noise densities for the four profiles at 768 kHz and both significant output depths](research/11-the-last-stand-of-noise-shaping/part-ii/figures/density.png)
+
+The first figure shows how each filter shapes noise. The second puts that noise on an absolute scale. The dashed lines predict the density from the stored coefficients, and the solid lines measure it from the delivered PCM. Flat TPDF is 48.16 dB quieter at 32 bits than at 24. Deep uses a different filter at each depth, and its two densities nearly coincide across the source band.
+
+The independent 65,536-point meter put Deep’s integrated source-band error between −330.00 and −329.97 dBFS across both rates and depths. All four 95% intervals across dither seeds included −330 dBFS. Those measurements compare digital PCM with the incoming FP64 samples. [Independent source-band measurements](research/11-the-last-stand-of-noise-shaping/part-ii/source-meter.csv)
 
 ![Predicted versus observed RMS shifts for held-out crossings, crests and maximum-slope features at 768 kHz](research/11-the-last-stand-of-noise-shaping/part-ii/figures/prediction.png)
 
