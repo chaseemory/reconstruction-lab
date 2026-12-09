@@ -22,7 +22,7 @@ Holding the source mask, all three moment normalizations and the +1 dB budget fi
 
 | Admissible spectra | Source suppression | Meaning for Gentle |
 |---|---:|---|
-| Ideal spectral relaxation, free envelope and unrestricted order | 18.98 dB | Includes Gentle. It leaves a 4.89 dB gap to the relaxed optimum. |
+| Ideal spectral relaxation, free envelope and unrestricted order | 18.98 dB | Includes Gentle. It leaves a 4.89 dB gap to the free-envelope optimum. |
 | Finite search, ≤1 dB drawdown in roughly 5 kHz power bins | 14.84 dB | Best archived witness under the same envelope screen, order 24. Gentle is 0.76 dB behind at order 2. |
 | Ideal spectral relaxation, pointwise nondecreasing above the edge | 15.00 dB | A different feasible set. Gentle permits 0.995 dB drawdown. Even the finite “strict” screen compares bin means. |
 
