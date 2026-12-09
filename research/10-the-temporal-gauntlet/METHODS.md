@@ -1,5 +1,7 @@
 # Measuring the delivered waveform
 
+For an isolated simple root of the reference derivative of order j, the local shift is approximately −e⁽ʲ⁾/x⁽ʲ⁺¹⁾. Across white-innovation draws, the numerator’s RMS follows from integrating the residual PSD times (2πf)²ʲ and the common projection power gain. Local geometry can amplify the shift or cause the tracked root to split or disappear. The measurements below solve for corresponding roots independently, count invalid orientations and distinguish finite-record endpoint leakage from continuous-history results. [Per-feature tests](prediction-check.csv) · [Root counts](topology.csv)
+
 ## Controlled signal chain
 
 The two paths use 44.1 → 705.6 kHz and 48 → 768 kHz. The input samples come from the same normalized analytical waveforms, so an occupied 20 kHz line in the 48 kHz family lies at 18.375 kHz in the 44.1 kHz family. The 20 kHz measurement edge stays at the same physical frequency. The Standard filter has 19,777 prototype taps, 1,236 active taps on an ordinary branch, Kaiser β = 36.90625, and a group delay of 618 input frames. Its archived direct-packed words have SHA-256 `018fd32dce213cb276a0ea746ec87b7d25d785c331690c0044a998fc79d83810`. Lab VI's native outside-in kernel processes periodic analytical history with the known center offset. The run verifies bit-exact copies at all original sample positions. The primary path has unity gain and no PEQ. The analytical fixtures provide their own common headroom, with actual peaks below 0.99 full scale. [Bank manifest](manifest.csv)

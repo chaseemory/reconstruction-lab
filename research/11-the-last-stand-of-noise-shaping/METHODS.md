@@ -1,5 +1,7 @@
 # Mathematical and numerical methods
 
+Gerzon and Craven established the monic noise-shaping theorem in 1989. The derivation below applies it to moment budgets and constrained spectra. Gentle’s relaxed finite envelope and the pointwise strict ideal have different admissible sets. [Literature, derivations and matched bound comparisons](../../references/NOISE-SHAPING.md)
+
 ## The quantizer and its objective
 
 Let u = 2f/Fs, so uniform integration on [0,1] is normalized by output Nyquist. A b-bit signed code represents an amplitude in steps of 2⁽¹⁻ᵇ⁾ relative to full-scale peak. Unclipped full-amplitude, non-subtractive TPDF has innovation variance 2⁻²ᵇ in these units. The feedback receives the innovation including the dither. With v = x + (H−1)e, e = y−v, the delivered output is y = x + He. The monic direct coefficient makes H−1 strictly causal. The signal transfer is unity. The filters and the reference sequence remain fixed across each matched comparison.

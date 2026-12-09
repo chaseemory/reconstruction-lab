@@ -1,5 +1,7 @@
 # Quantizer design, uncertainty and failure modes
 
+The monic log-area constraint below is the Gerzon–Craven noise-shaping theorem (1989). Lab IX uses it to bound the ultrasonic gain required by a finite in-band power budget. [Literature, derivations and matched bound comparisons](../../references/NOISE-SHAPING.md)
+
 ## From input bits to delivered error
 
 Use Δ = 2^(1−b) for b significant two's-complement bits. One code equals Δ of full-scale peak amplitude. The maximum code is 1−Δ, the minimum −1. The input reference is the exact binary64 word entering the worker. For a post-PEQ word x, the measured error is the signed integer code times Δ minus x. Multiplication by a power of two, centering on a nearby integer and error-free TwoSum give two dyadic limbs. The meter transforms both limbs. Direct comparison to Python rational subtraction covered positive and negative subnormals, near-rail inputs and typical normalized inputs. [Residual extraction](native.py) · [Exact checks](dyadic-checks.csv)

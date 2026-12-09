@@ -16,6 +16,8 @@ We capped **all three** full-band noise moments relative to flat TPDF. They meas
 | +6 dB | 94.02 | 88.60 | 90.00 | 86.55 |
 | +10 dB | 154.02 | 142.47 | 150.00 | 139.54 |
 
+At the +1 dB budget, Gentle is 0.76 dB behind the best sampled bank under the same relaxed envelope screen and 4.89 dB below the free-envelope ideal. The strict ideal’s 15.00 dB belongs to its own constraint set. [Gerzon–Craven attribution and comparison of admissible sets](../../references/NOISE-SHAPING.md)
+
 **There is no compelling knee.** For a 30 dB reduction across one sixteenth of the spectrum, monic normalization requires at least a 2 dB peak rise elsewhere. An ideal flat plateau outside that band attains this lower bound and gives almost exactly +2 dB derivative cost. That relation remains close to linear across the strict frontier. Waveform power rises more slowly at first. Curvature-based knee estimates move when plotted in linear power instead of decibels. The budget table is the more reproducible basis for choosing a mode. Finite entries are verified examples. Differences from ideal bounds leave room for better finite designs. [Ideal primal and dual solutions](ideal-at-budget.csv) · [Verified finite endpoints and designs](pooled-budgets.csv) · [Marginal costs and scaling sensitivity](knee-sensitivity.csv)
 
 ![Full-source moment frontiers for both rate families; dashed curves are ideal bounds](figures/frontier-source.png)
@@ -33,8 +35,8 @@ The following are **total delivered RMS displacements** relative to the analytic
 | **One biquad, ≤1 dB envelope drawdown** | **62.8** | **1.449** | **222** | **5.41** |
 | Six-pole strict design, +1 dB budget | 65.7 | 1.624 | 233 | 4.24 |
 | Twelve-pole strict design, +2 dB budget | 68.6 | 1.792 | 245 | 0.78 |
-| Derivative hump targeting first derivative | 98.4 | 1.135 | 163 | 2.11 |
-| Derivative hump targeting second derivative | 179.5 | 1.323 | 131 | 2.03 |
+| Hump 2 (Rontist), first-derivative objective | 98.4 | 1.135 | 163 | 2.11 |
+| Hump 4, second-derivative research control | 179.5 | 1.323 | 131 | 2.03 |
 
 Unquantized Standard's full-band crest displacement on this population was 0.424 attoseconds. At 24 bits the optional biquad moved full-band crest RMS from 0.361 to 0.412 ns and protected-source crest RMS from 6.10 to 1.49 ps. At 44.1 → 705.6 kHz and 32 bits the corresponding changes were 1.501 to 1.577 ps and 27.21 to 5.72 fs. [Matched timing distributions](timing.csv) · [Waveform and pre/post-event measurements](waveform.csv) · [Correspondence failures](correspondence.csv)
 
@@ -42,9 +44,19 @@ The 11 new designs were selected from spectral results before their respective t
 
 ## The Cursed Rontist Noise Hump
 
-The derivative-only optimum genuinely puts noise just above the protected band and lets its power fall toward output Nyquist. With 20 dB source suppression, the ideal second-derivative solution peaks just above 24 kHz at +35.34 dB and falls 3 dB by about 28.5 kHz. The finite realization peaks at +23.34 dB near 26.9 kHz. It cuts second-derivative power by 3.97 dB relative to flat TPDF **while suppressing the source band**. On the independent 2,048-seed stimulus the measured maximum-slope RMS fell 4.11 dB (95% interval 3.84–4.38 dB). Crossing RMS rose 9.78 dB. Its noise power after the illustrative 40 kHz low-pass was 16.21 dB higher than flat. The one-biquad candidate reduced that downstream power by 3.03 dB. [Actual optimized ideal spectra and integrated moments](figures/hump-and-moments.png) · [Illustrative nonlinear mixing](nonlinear.csv)
+The derivative-only optimum genuinely puts noise just above the protected band and lets its power fall toward output Nyquist. With 20 dB source suppression, the ideal second-derivative solution peaks just above 24 kHz at +35.34 dB and falls 3 dB by about 28.5 kHz. The finite Hump 4 realization peaks at +23.34 dB near 26.9 kHz. It cuts second-derivative power by 3.97 dB relative to flat TPDF **while suppressing the source band**. On the independent 2,048-seed stimulus the measured maximum-slope RMS fell 4.11 dB (95% interval 3.84–4.38 dB). Crossing RMS rose 9.78 dB. Its noise power after the illustrative 40 kHz low-pass was 16.21 dB higher than flat. The one-biquad candidate reduced that downstream power by 3.03 dB. [Actual optimized ideal spectra and integrated moments](figures/hump-and-moments.png) · [Illustrative nonlinear mixing](nonlinear.csv)
 
-This result overturns a tempting generalization from Lab X. Flat TPDF won on full-band timing among the historical designs. It can be beaten on crest and maximum-slope timing separately. Doing so concentrates noise in a region passed by plausible downstream filters and increases waveform error. The hump is valuable as a control for the optimization method. [Effective stored responses](figures/stored-responses.png) · [Timing prediction and native cost](figures/prediction-and-cost.png)
+This result overturns a tempting generalization from Lab X. Flat TPDF won on full-band timing among the historical designs. It can be beaten on crest and maximum-slope timing separately. Doing so concentrates noise in a region passed by plausible downstream filters and increases waveform error. Hump 4 remains a research control. Part II carries Hump 2 forward as Rontist. [Effective stored responses](figures/stored-responses.png) · [Timing prediction and native cost](figures/prediction-and-cost.png)
+
+On the matched historical 768 kHz, 32-bit cohort, the two humps have different penalties even when both improve full-band timing. All noise penalties below are power ratios in dB relative to flat TPDF in the same view. LP40 is the common second-order 40 kHz low-pass.
+
+| Profile | Broadband, stored NTF / observed | LP40, stored NTF / observed | Full crest RMS | Full maximum-slope RMS |
+|---|---:|---:|---:|---:|
+| TPDF | 0 / 0 | 0 / 0 | 1.379 ps | 206 ps |
+| Hump 2, order 17 | +3.84 / +3.92 | +7.95 / +8.09 | 1.135 ps | 163 ps |
+| Hump 4, order 18 | +9.85 / +10.08 | +16.21 / +16.43 | 1.323 ps | 131 ps |
+
+The first noise entry uses the theoretical stationary moment of the stored bank. The second subtracts the matched flat total-waveform RMS level from the candidate’s measured level. Each comparison uses the archived population for its view. The timing columns use 423 common accepted feature observations per column. Part II tests Rontist on the expanded corpus, where rare, poorly conditioned crests reverse the 24-bit RMS result. [Stored-bank moments](measured-response.csv) · [Historical native results](operating-points.csv) · [Part II paired results](part-ii/rontist-vs-flat.csv)
 
 ## Production decision
 

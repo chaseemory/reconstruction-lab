@@ -1,5 +1,7 @@
 # Part III methods and reproducibility
 
+The guard and peak inequalities in this study specialize the Gerzon–Craven theorem to the chosen physical bands. The finite SOS searches and bounded-state checks concern particular realizations. [Literature, derivations and matched bound comparisons](../../../references/NOISE-SHAPING.md)
+
 ## Definitions and control records
 
 The unit of amplitude is full-scale peak. The unshaped non-subtractive TPDF control has total variance Δ²/4, where Δ = 2^(1−bits). Its expected one-sided density is Δ²/(2fs). Each trial measures integer output minus the **exact incoming word**, using the chapter's two-limb subtraction. No input sine is subtracted from an FFT of the delivered signal. With the original positive-feedback sign convention, output minus input equals NTF times innovation in exact arithmetic. The noise model predicts stationary power when the innovations are white, centered and have variance Δ²/4. The native signal tests measure these assumptions separately. [Part I methods](../METHODS.md) · [Part II captures](../pi4/usb-noise.csv)

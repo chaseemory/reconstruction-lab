@@ -1,5 +1,7 @@
 # Part IV methods
 
+The reciprocal-power solution below follows from classical log-area normalization and weighted-power minimization. Part IV applies it to a family of illustrative downstream filters and compares the resulting stored NTFs. [Literature, derivations and matched bound comparisons](../../../references/NOISE-SHAPING.md)
+
 ## The quantity being minimized
 
 Let μ be uniform probability measure on the positive-frequency interval [0, Fs/2], and let P(f) = |NTF(f)|². A full-amplitude, non-subtractive TPDF innovation has modeled variance 2^(−2b) relative to full-scale peak for b significant bits. The one-sided delivered noise density is 2^(−2b) P(f)/(Fs/2). Integration includes DC. Each band level in the tables is 10 log10 of its integrated power. A 32-bit budget of −330, −360, −400, −420 or −450 dBFS corresponds to −281.84, −311.84, −351.84, −371.84 or −401.84 dBFS at 24 bits under the same NTF. The digital reference is the exact incoming FP64 sequence. These estimates describe stationary error. A finite record's arithmetic mean and its literal projection can be much larger. [Part III measurement controls](../part-iii/METHODS.md)
