@@ -224,6 +224,10 @@ How much full-band timing accuracy does useful source-band suppression cost? At 
 
 Flat TPDF remains our recommended default. The single biquad is the optional candidate for users who prioritize protected-source fidelity. A deliberately nonmonotonic design did beat flat TPDF on maximum-slope timing, reducing RMS from 206 to 131 ps, but concentrated noise around 27 kHz and more than tripled crossing displacement. [Optimized noise hump](research/11-the-last-stand-of-noise-shaping/figures/hump-and-moments.png) · [Paired seed measurements](research/11-the-last-stand-of-noise-shaping/seed-intervals.csv) · [Reproduce Lab XI](research/11-the-last-stand-of-noise-shaping/REPRODUCE.md)
 
+### Part II — The Final Four
+
+The four frozen quantizers now have matched results for all 1,647 stimulus/offset combinations at each rate and depth. Deep delivered approximately **−330 dBFS over the whole source band** at 24 and 32 bits. On the historical 768 kHz, 32-bit cases, protected-source crest displacement rose from **13.45 zs for unquantized Standard to 16.36 zs with Deep**. Full-band crest RMS was **3.801 ps with Deep and 1.379 ps with flat TPDF**. Rontist (Hump 2) improved full-band maximum-slope RMS on the complete corpus at both depths. It improved complete-corpus crest RMS at 32 bits and worsened it at 24 bits. Flat TPDF remains the default, with Gentle, Deep and Rontist retained for distinct reconstruction objectives. [The Final Four](research/11-the-last-stand-of-noise-shaping/part-ii/README.md) · [Matched results](research/11-the-last-stand-of-noise-shaping/part-ii/comparison.csv) · [Frozen banks and implementation handoff](research/11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)
+
 ## What actually reaches the DAC?
 
 After investigating waveform errors spanning hundreds of decibels, we returned to integer PCM. We applied the same triangular probability density function (TPDF) dither draws to each render before quantizing it. This lets us count how often a change in the reconstructed waveform crosses a code boundary, and by how many steps.

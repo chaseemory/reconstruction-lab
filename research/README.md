@@ -15,6 +15,7 @@ The folders follow the chapters in the [main README](../README.md). Each chapter
 | 9 | [The Quantizer Strikes Back](09-the-quantizer-strikes-back/README.md) | [Guide](09-the-quantizer-strikes-back/REPRODUCE.md) |
 | 10 | [The Temporal Gauntlet](10-the-temporal-gauntlet/README.md) | [Guide](10-the-temporal-gauntlet/REPRODUCE.md) |
 | 11 | [The Last Stand of Noise Shaping](11-the-last-stand-of-noise-shaping/README.md) | [Guide](11-the-last-stand-of-noise-shaping/REPRODUCE.md) |
+| 11, Part II | [The Final Four](11-the-last-stand-of-noise-shaping/part-ii/README.md) | [Guide](11-the-last-stand-of-noise-shaping/part-ii/REPRODUCE.md) · [Four-profile implementation reference](11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md) |
 | Closing study | [What actually reaches the DAC?](what-actually-reaches-the-dac/README.md) | [Guide](what-actually-reaches-the-dac/REPRODUCE.md) |
 
 The closing study folder contains the whole-recording headroom and limiter experiments. The final PCM comparisons in the closing section draw on [Lab VII’s paired dither results](07-beyond-binary64/dither-summary.csv) and [Lab VIII’s analytical and music comparisons](08-ordinary-decibels/README.md#what-reaches-the-delivered-pcm).
