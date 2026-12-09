@@ -6,7 +6,7 @@ This project began with a relatively modest question about pre-echo in digital r
 
 What followed was a somewhat disproportionate investigation into windowed-sinc interpolation, million-tap filters, SIMD optimization, the limitations of double precision, and eventually exact wide-integer convolution using floating-point matrix hardware. At various points, the limiting factor was computational throughput, coefficient representation, accumulation order, output rounding, and our increasingly unreasonable expectations of reconstruction accuracy.
 
-[Browse the nine research chapters](research/README.md) · [Reproduce the experiments](REPRODUCE.md) · [Coefficient catalog](coefficients/README.md) · [Original research brief](research/01-from-pre-echo-to-a-pi-filter/BRIEF.md)
+[Browse the ten research chapters](research/README.md) · [Reproduce the experiments](REPRODUCE.md) · [Coefficient catalog](coefficients/README.md) · [Original research brief](research/01-from-pre-echo-to-a-pi-filter/BRIEF.md)
 
 ## 1. From pre-echo to a filter the Pi could run
 
@@ -211,6 +211,12 @@ That performance depends on both output rate and how noise is measured. Keeping 
 Part III reached **−494.79 dBFS** in captured Pi USB output words at 768 kHz and 32 bits with split FP64, a 40 kHz guard and less than +18 dB peak noise gain. The recommended 18th/19th-order shapers completed one physical hour at each 16× rate with 32-bit PCM and zero ALSA underruns. At 768 kHz the quantizer used 14.17% of one Pi core. The report also locates the 8× limit, bounds every stored feedback state, and measures the additional ultrasonic noise and CPU time needed for a −753 dBFS double-double control. [Stability and the precision frontier](research/09-the-quantizer-strikes-back/part-iii/README.md) · [Physical playback durations](research/09-the-quantizer-strikes-back/part-iii/playback-durations.csv) · [Reproduction and evidence](research/09-the-quantizer-strikes-back/part-iii/REPRODUCE.md)
 
 Part IV trades some of that extreme suppression for less noise near the audible band. At 768 kHz, **Reach 400R** holds the historical order and maximum pole radius, lowers integrated 30–40 kHz noise by **12.26 dB**, and measures **−400 dBFS at 32 bits and −352 dBFS at 24 bits**. The report compares the actual spectra, held-out downstream filters and nonlinear mixing at equal total noise power. [Beyond the Guard Band](research/09-the-quantizer-strikes-back/part-iv/README.md) · [Frequency-response overlays](research/09-the-quantizer-strikes-back/part-iv/responses-768000.png) · [Methods and evidence](research/09-the-quantizer-strikes-back/part-iv/REPRODUCE.md)
+
+## 10. The Temporal Gauntlet
+
+How much of Standard’s transient timing survives integer PCM? On the historical 141 cases at 48 → 768 kHz, the pre-quantization waveform had **0.424 as RMS full-band crest displacement**. At 32 bits it became **1.38 ps with flat TPDF, 4.34 ps with the retuned inverse Chebyshev and 11.9 ps with direct order 48**. The deepest in-band shaper moved crests farther in the full-band waveform. Restoring the original source bandwidth changed the ranking again. Reach 400R gave **−335.9 dBFS** of total waveform error under the protected 24 kHz projection, compared with **−217.3 dBFS** for direct order 48. [The Temporal Gauntlet](research/10-the-temporal-gauntlet/README.md) · [Measured distributions](research/10-the-temporal-gauntlet/figures/distributions.png) · [Bandwidth and boundary conventions](research/10-the-temporal-gauntlet/METHODS.md)
+
+On a common, smoothly tapered projection supported strictly below 20 kHz, several 32-bit shapers preserved Standard’s **−336.7 dBFS** waveform RMS and **0.0123 as** crest RMS to the reported precision. The literal brick-wall reconstruction of a short PCM record gave a different answer because its endpoints are part of that waveform. Lab X preserves both results, the signed per-feature shifts, and tests of how well derivative-weighted noise power predicts timing on held-out signals. [Stage crossover](research/10-the-temporal-gauntlet/stage-crossover.csv) · [Held-out moment predictions](research/10-the-temporal-gauntlet/rank-correlations.csv) · [Reproduction and raw evidence](research/10-the-temporal-gauntlet/REPRODUCE.md)
 
 ## What actually reaches the DAC?
 

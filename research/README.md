@@ -13,6 +13,7 @@ The folders follow the chapters in the [main README](../README.md). Each chapter
 | 7 | [Beyond Binary64](07-beyond-binary64/README.md) | [Guide](07-beyond-binary64/REPRODUCE.md) |
 | 8 | [Ordinary Decibels](08-ordinary-decibels/README.md) | [Guide](08-ordinary-decibels/REPRODUCE.md) |
 | 9 | [The Quantizer Strikes Back](09-the-quantizer-strikes-back/README.md) | [Guide](09-the-quantizer-strikes-back/REPRODUCE.md) |
+| 10 | [The Temporal Gauntlet](10-the-temporal-gauntlet/README.md) | [Guide](10-the-temporal-gauntlet/REPRODUCE.md) |
 | Closing study | [What actually reaches the DAC?](what-actually-reaches-the-dac/README.md) | [Guide](what-actually-reaches-the-dac/REPRODUCE.md) |
 
 The closing study folder contains the whole-recording headroom and limiter experiments. The final PCM comparisons in the closing section draw on [Lab VII’s paired dither results](07-beyond-binary64/dither-summary.csv) and [Lab VIII’s analytical and music comparisons](08-ordinary-decibels/README.md#what-reaches-the-delivered-pcm).
@@ -21,6 +22,7 @@ The closing study folder contains the whole-recording headroom and limiter exper
 
 | Research question | Findings | Data and methods |
 |---|---|---|
+| How much of Standard’s transient timing survives 24- and 32-bit PCM at 16×? | [The Temporal Gauntlet](10-the-temporal-gauntlet/README.md) | [Matched timing](10-the-temporal-gauntlet/timing-summary.csv) · [Stage crossover](10-the-temporal-gauntlet/stage-crossover.csv) · [Projection and root validation](10-the-temporal-gauntlet/METHODS.md) |
 | How accurately can shaped 24/32-bit PCM preserve the audible band after PEQ? | [The Quantizer Strikes Back](09-the-quantizer-strikes-back/README.md) | [Gain and cost](09-the-quantizer-strikes-back/operating-points.csv) · [DC and overload](09-the-quantizer-strikes-back/METHODS.md) · [Measured music](09-the-quantizer-strikes-back/music.csv) · [Physical Pi and SMSL](09-the-quantizer-strikes-back/pi4/README.md) |
 | How do conventional DAC filters and actual SoX compare with Standard on transients, music and delivered PCM? | [Ordinary Decibels](08-ordinary-decibels/README.md) | [Manufacturer survey](08-ordinary-decibels/SURVEY.md) · [Comparison](08-ordinary-decibels/comparison.csv) · [Reproduction](08-ordinary-decibels/REPRODUCE.md) |
 | How accurately can integer and extended floating-point convolution reconstruct transients? | [Beyond Binary64](07-beyond-binary64/README.md) | [Consolidated numerical comparison](07-beyond-binary64/architecture-comparison.csv) · [M1 streaming trials](07-beyond-binary64/reservoir.csv) · [Reproduction](07-beyond-binary64/REPRODUCE.md) |
