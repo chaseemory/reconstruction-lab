@@ -1,0 +1,113 @@
+name,fs,bits,source,selector,sos_sha256,order,mode
+standard,705600,24,control,standard,,0,standard
+nearest,705600,24,control,nearest,,0,nearest
+flat,705600,24,control,flat,,0,native split FP64/TPDF
+compact,705600,24,IX/finalists.json,target,8c109be32c2fbcd10c6be832f832a16e0a20364988f674e5f10bf2d80555a16b,12,native split FP64/TPDF
+deep,705600,24,IX/finalists.json,cap18,9f3c490fa100d0b6d40e6e258a0e37b237b38a7bbfeeb57d945a422b81b6e337,18,native split FP64/TPDF
+lowgain,705600,24,X/banks/lowgain-705600-24.txt,IX Part III physical fixture,5545f0131f651517c2f1ba7179c6f3de629dd82366ddecba4a90791eb9f6bddc,15,native split FP64/TPDF
+free12n32,705600,24,IX/part-iii/free-sos.json,"('free12n32', 0)",3aeb74a6b80688adeb9f1385749cadc972557f2fa070cea060bc300167e2a01f,31,native split FP64/TPDF
+free18n32,705600,24,IX/part-iii/free-sos.json,"('free18n32', 0)",7a37322457b25e7d876efc037b97be21337ddd635107c54fef0f2a0edeae94c3,31,native split FP64/TPDF
+free18n48,705600,24,IX/part-iii/free-sos.json,"('free18n48', 0)",d691d29595df23e1cb10e4342db01225ae4003e669fefa1022e356eefce8b71f,48,native split FP64/TPDF
+free18n48guard12,705600,24,IX/part-iii/free-sos.json,"('free18n48', -12)",ec6c9945315259df7b366f9fec6bcf6bc556f89025ca7285bdb017ef305e6976,48,native split FP64/TPDF
+reach14,705600,24,IX/part-iv/finalists.json,reach14,4af7969b9fb6c2780ed71298cb0dc8715a6f9cc411a651892bcef4bf42164ad4,14,native split FP64/TPDF
+reach400,705600,24,IX/part-iv/finalists.json,reach400,c73d290fdba1b50ce6ed1a0272513c44da7c7d330c267ad5971d60250f684da1,18,native split FP64/TPDF
+ensemble420,705600,24,IX/part-iv/finalists.json,ensemble420,5b46ce0ca90bc4e2ceec2aa6dc17b9a349f070fbfb09e96626c9a031169376cc,18,native split FP64/TPDF
+ensemble31,705600,24,IX/part-iv/finalists.json,ensemble31,7f1d42c9ee171ebb1abea7785b67d714708195b62252714021fd0f711b6126a5,31,native split FP64/TPDF
+matchedReach,705600,24,IX/part-iv/finalists.json,matchedReach,467acc681dd4bf2e143deee57d02d704c3eff5a252e5321d4dd05bcaad0eacf1,18,native split FP64/TPDF
+reach400R,705600,24,IX/part-iv/finalists.json,reach400R,3f06036212df109a88b4f17328c830b9fc589f260f7cddd89a27701662cee0b0,18,native split FP64/TPDF
+retune360,705600,24,IX/part-iv/search-banks.json,row 3 in search.csv,750e8a89507650bf2e3d63f78c4d012c83790c51b74a1b82dd8682737c498e2b,18,native split FP64/TPDF
+feather,705600,24,XI/frozen-banks.json,feather,06da7c5dff1816392d97dd4cc6cf3e96b225e090b6d6f6212607179d29172dbf,2,native split FP64/TPDF
+moderate,705600,24,XI/frozen-banks.json,moderate,588b474d085987986eedeacaaf3bfe772e1eea735bb0cc05214569071f905721,6,native split FP64/TPDF
+source2,705600,24,XI/frozen-banks.json,source2,96bdc528532ffa3becb6cc67c74fda3ffcf4d75d0341c19b89f7292d67004eda,12,native split FP64/TPDF
+bridge,705600,24,XI/frozen-banks.json,bridge,7ebbc8dd5044f0f11d1d5b89146d2969d667a0844009039a8eaf3c206ea24960,16,native split FP64/TPDF
+deep125,705600,24,XI/frozen-banks.json,deep125,e6654b07995edfe9ad1247828c5604a83b1a7f88431cd540c4d83dedb2656e0e,20,native split FP64/TPDF
+hump2,705600,24,XI/frozen-banks.json,hump2,e0ef24e3d3eea59550741b432724fd4be53294f5a5ea7bed59461ca715e805a6,17,native split FP64/TPDF
+hump4,705600,24,XI/frozen-banks.json,hump4,7ddd0c2c7ae101426f33ce3622ae0b7354d0b7d2a01d6e94c08e40caf6b09202,18,native split FP64/TPDF
+gentle,705600,24,XI/challengers.json,gentle,3551d95048a471c28bdb3eecfdc0fb04042016523c1146760e55c773939a6c22,6,native split FP64/TPDF
+twopole,705600,24,XI/challengers.json,twopole,bc6be2a2e65b40d7113f750a8fa20cb7f1359cc08e8aec223e684e6324ab671e,2,native split FP64/TPDF
+one_strict,705600,24,XI/one-section.json,one_strict,6bd11cf5f8d6dca8bbd5ee139623c229ed0d87746f6e1ca1af0d5d6f0f94c506,2,native split FP64/TPDF
+one_relaxed,705600,24,XI/one-section.json,one_relaxed,3849bfd6ab8794d1ede7ce769c9150685114bf1c551969724dec41a37a0c0ede,2,native split FP64/TPDF
+standard,705600,32,control,standard,,0,standard
+nearest,705600,32,control,nearest,,0,nearest
+flat,705600,32,control,flat,,0,native split FP64/TPDF
+compact,705600,32,IX/finalists.json,target,e86abfbd19dfa4a46d9ed2c6bbc8837af8e3480851e773a5e77c1ae17b4c31e7,8,native split FP64/TPDF
+deep,705600,32,IX/finalists.json,cap18,9f3c490fa100d0b6d40e6e258a0e37b237b38a7bbfeeb57d945a422b81b6e337,18,native split FP64/TPDF
+lowgain,705600,32,X/banks/lowgain-705600-32.txt,IX Part III physical fixture,41e467a13b666e3b19d6cf5c9c67d7280a49dfadedd03eadc2c2aebbdfa9ec3f,11,native split FP64/TPDF
+free12n32,705600,32,IX/part-iii/free-sos.json,"('free12n32', 0)",3aeb74a6b80688adeb9f1385749cadc972557f2fa070cea060bc300167e2a01f,31,native split FP64/TPDF
+free18n32,705600,32,IX/part-iii/free-sos.json,"('free18n32', 0)",7a37322457b25e7d876efc037b97be21337ddd635107c54fef0f2a0edeae94c3,31,native split FP64/TPDF
+free18n48,705600,32,IX/part-iii/free-sos.json,"('free18n48', 0)",d691d29595df23e1cb10e4342db01225ae4003e669fefa1022e356eefce8b71f,48,native split FP64/TPDF
+free18n48guard12,705600,32,IX/part-iii/free-sos.json,"('free18n48', -12)",ec6c9945315259df7b366f9fec6bcf6bc556f89025ca7285bdb017ef305e6976,48,native split FP64/TPDF
+reach14,705600,32,IX/part-iv/finalists.json,reach14,4af7969b9fb6c2780ed71298cb0dc8715a6f9cc411a651892bcef4bf42164ad4,14,native split FP64/TPDF
+reach400,705600,32,IX/part-iv/finalists.json,reach400,c73d290fdba1b50ce6ed1a0272513c44da7c7d330c267ad5971d60250f684da1,18,native split FP64/TPDF
+ensemble420,705600,32,IX/part-iv/finalists.json,ensemble420,5b46ce0ca90bc4e2ceec2aa6dc17b9a349f070fbfb09e96626c9a031169376cc,18,native split FP64/TPDF
+ensemble31,705600,32,IX/part-iv/finalists.json,ensemble31,7f1d42c9ee171ebb1abea7785b67d714708195b62252714021fd0f711b6126a5,31,native split FP64/TPDF
+matchedReach,705600,32,IX/part-iv/finalists.json,matchedReach,467acc681dd4bf2e143deee57d02d704c3eff5a252e5321d4dd05bcaad0eacf1,18,native split FP64/TPDF
+reach400R,705600,32,IX/part-iv/finalists.json,reach400R,3f06036212df109a88b4f17328c830b9fc589f260f7cddd89a27701662cee0b0,18,native split FP64/TPDF
+retune360,705600,32,IX/part-iv/search-banks.json,row 3 in search.csv,750e8a89507650bf2e3d63f78c4d012c83790c51b74a1b82dd8682737c498e2b,18,native split FP64/TPDF
+feather,705600,32,XI/frozen-banks.json,feather,06da7c5dff1816392d97dd4cc6cf3e96b225e090b6d6f6212607179d29172dbf,2,native split FP64/TPDF
+moderate,705600,32,XI/frozen-banks.json,moderate,588b474d085987986eedeacaaf3bfe772e1eea735bb0cc05214569071f905721,6,native split FP64/TPDF
+source2,705600,32,XI/frozen-banks.json,source2,96bdc528532ffa3becb6cc67c74fda3ffcf4d75d0341c19b89f7292d67004eda,12,native split FP64/TPDF
+bridge,705600,32,XI/frozen-banks.json,bridge,7ebbc8dd5044f0f11d1d5b89146d2969d667a0844009039a8eaf3c206ea24960,16,native split FP64/TPDF
+deep125,705600,32,XI/frozen-banks.json,deep125,e6654b07995edfe9ad1247828c5604a83b1a7f88431cd540c4d83dedb2656e0e,20,native split FP64/TPDF
+hump2,705600,32,XI/frozen-banks.json,hump2,e0ef24e3d3eea59550741b432724fd4be53294f5a5ea7bed59461ca715e805a6,17,native split FP64/TPDF
+hump4,705600,32,XI/frozen-banks.json,hump4,7ddd0c2c7ae101426f33ce3622ae0b7354d0b7d2a01d6e94c08e40caf6b09202,18,native split FP64/TPDF
+gentle,705600,32,XI/challengers.json,gentle,3551d95048a471c28bdb3eecfdc0fb04042016523c1146760e55c773939a6c22,6,native split FP64/TPDF
+twopole,705600,32,XI/challengers.json,twopole,bc6be2a2e65b40d7113f750a8fa20cb7f1359cc08e8aec223e684e6324ab671e,2,native split FP64/TPDF
+one_strict,705600,32,XI/one-section.json,one_strict,6bd11cf5f8d6dca8bbd5ee139623c229ed0d87746f6e1ca1af0d5d6f0f94c506,2,native split FP64/TPDF
+one_relaxed,705600,32,XI/one-section.json,one_relaxed,3849bfd6ab8794d1ede7ce769c9150685114bf1c551969724dec41a37a0c0ede,2,native split FP64/TPDF
+standard,768000,24,control,standard,,0,standard
+nearest,768000,24,control,nearest,,0,nearest
+flat,768000,24,control,flat,,0,native split FP64/TPDF
+compact,768000,24,IX/finalists.json,target,1553d09ef6e9090ca1164f496aa42bdc4814ce7fbb6256824d451e51f71562e5,12,native split FP64/TPDF
+deep,768000,24,IX/finalists.json,cap18,c3d1155c174f81042c11aa6e5244cae1fba37929cc6662ff8a8689f671f31fd5,19,native split FP64/TPDF
+lowgain,768000,24,X/banks/lowgain-768000-24.txt,IX Part III physical fixture,f8be9da8d56308931366102ac30a1140adf434894ed363bf479655f1b4f67fac,15,native split FP64/TPDF
+free12n32,768000,24,IX/part-iii/free-sos.json,"('free12n32', 0)",5223d95c30a051e3cd4b9a273a76c505886cab2f306b1ce13dce646aa557a3ca,31,native split FP64/TPDF
+free18n32,768000,24,IX/part-iii/free-sos.json,"('free18n32', 0)",ac92fc9b98133b21c72899cf84c93dc91aeaa3865aa8cc235b9b6f11d576dc0d,31,native split FP64/TPDF
+free18n48,768000,24,IX/part-iii/free-sos.json,"('free18n48', 0)",d05919b18ecac0488637a7411224521bea83127ac2adaf66390f630c360fdadf,48,native split FP64/TPDF
+free18n48guard12,768000,24,IX/part-iii/free-sos.json,"('free18n48', -12)",82005189a171465e9c1d0462956c94f2ba9ed4da77a65dda71bb6a52ed6cd261,48,native split FP64/TPDF
+reach14,768000,24,IX/part-iv/finalists.json,reach14,1a8aa2d9598f5cc6f8bdc24c08dd47add4dd6ab024d1cf173877523cc085f29e,14,native split FP64/TPDF
+reach400,768000,24,IX/part-iv/finalists.json,reach400,01c185c43a219bea5df667b241465dd432af19476e6e958dd07bb1c33daaaba2,19,native split FP64/TPDF
+ensemble420,768000,24,IX/part-iv/finalists.json,ensemble420,7f1aef5d290df4c01271b388d8a570d8bccd063e13b46df84873f1117f14abbd,19,native split FP64/TPDF
+ensemble31,768000,24,IX/part-iv/finalists.json,ensemble31,414462a821dfcefc415b44f4437c429335f802c5131738361cdd1a4a8b194e39,31,native split FP64/TPDF
+matchedReach,768000,24,IX/part-iv/finalists.json,matchedReach,19f2fe25e539ca2540a8e4bba7896808b97c0d446742ddf83dab75374f8b531f,19,native split FP64/TPDF
+reach400R,768000,24,IX/part-iv/finalists.json,reach400R,ab9ff6a9f016586e27a7e453f14db6834a8ed3bf38c8cd36764ee88d7e92fe7b,19,native split FP64/TPDF
+retune360,768000,24,IX/part-iv/search-banks.json,row 39 in search.csv,1cc6dfd6bc65242d9261a233f8f720b09d1f65936b7fc8c645519c6b566a4ea0,19,native split FP64/TPDF
+feather,768000,24,XI/frozen-banks.json,feather,18572f508dc47792f98f01d0cb0eb98dc10acf357bca6d4508b4e484212035c6,2,native split FP64/TPDF
+moderate,768000,24,XI/frozen-banks.json,moderate,410333ed3efcc8d30fd50d60e40a130c397b690b7ed0c6e935f16718ec31dc1a,6,native split FP64/TPDF
+source2,768000,24,XI/frozen-banks.json,source2,89d55d9b8693d38cbb021747d3ce4f1d95e7ab1fdb7f955e03909aea38d5ccd1,12,native split FP64/TPDF
+bridge,768000,24,XI/frozen-banks.json,bridge,2d16e7cafb4b492ebf3f6d9987460448af3378188c5146124c8dacd0390dd0d7,16,native split FP64/TPDF
+deep125,768000,24,XI/frozen-banks.json,deep125,7b910dfb5df9dc703528928e3764461a7b7b96c49700599ade6da5010afbd4a8,20,native split FP64/TPDF
+hump2,768000,24,XI/frozen-banks.json,hump2,cf15f277e62674fd9c6772212980266c26cf0448fc0a0662e42f00cd853135c6,17,native split FP64/TPDF
+hump4,768000,24,XI/frozen-banks.json,hump4,18f637728f0a450a5b6285aa1869611a4e44cd6f462ba539fec515c13843d689,18,native split FP64/TPDF
+gentle,768000,24,XI/challengers.json,gentle,3551d95048a471c28bdb3eecfdc0fb04042016523c1146760e55c773939a6c22,6,native split FP64/TPDF
+twopole,768000,24,XI/challengers.json,twopole,bc6be2a2e65b40d7113f750a8fa20cb7f1359cc08e8aec223e684e6324ab671e,2,native split FP64/TPDF
+one_strict,768000,24,XI/one-section.json,one_strict,6bd11cf5f8d6dca8bbd5ee139623c229ed0d87746f6e1ca1af0d5d6f0f94c506,2,native split FP64/TPDF
+one_relaxed,768000,24,XI/one-section.json,one_relaxed,3849bfd6ab8794d1ede7ce769c9150685114bf1c551969724dec41a37a0c0ede,2,native split FP64/TPDF
+standard,768000,32,control,standard,,0,standard
+nearest,768000,32,control,nearest,,0,nearest
+flat,768000,32,control,flat,,0,native split FP64/TPDF
+compact,768000,32,IX/finalists.json,target,9d8754bde2354b9411b699c929d6cb73fe952797238b1573248b70c5f2a3e4dd,8,native split FP64/TPDF
+deep,768000,32,IX/finalists.json,cap18,c3d1155c174f81042c11aa6e5244cae1fba37929cc6662ff8a8689f671f31fd5,19,native split FP64/TPDF
+lowgain,768000,32,X/banks/lowgain-768000-32.txt,IX Part III physical fixture,8e63d2c108b61c1952de0461b8e048ca943436397ecb8becd7f84de14c0bcc98,11,native split FP64/TPDF
+free12n32,768000,32,IX/part-iii/free-sos.json,"('free12n32', 0)",5223d95c30a051e3cd4b9a273a76c505886cab2f306b1ce13dce646aa557a3ca,31,native split FP64/TPDF
+free18n32,768000,32,IX/part-iii/free-sos.json,"('free18n32', 0)",ac92fc9b98133b21c72899cf84c93dc91aeaa3865aa8cc235b9b6f11d576dc0d,31,native split FP64/TPDF
+free18n48,768000,32,IX/part-iii/free-sos.json,"('free18n48', 0)",d05919b18ecac0488637a7411224521bea83127ac2adaf66390f630c360fdadf,48,native split FP64/TPDF
+free18n48guard12,768000,32,IX/part-iii/free-sos.json,"('free18n48', -12)",82005189a171465e9c1d0462956c94f2ba9ed4da77a65dda71bb6a52ed6cd261,48,native split FP64/TPDF
+reach14,768000,32,IX/part-iv/finalists.json,reach14,1a8aa2d9598f5cc6f8bdc24c08dd47add4dd6ab024d1cf173877523cc085f29e,14,native split FP64/TPDF
+reach400,768000,32,IX/part-iv/finalists.json,reach400,01c185c43a219bea5df667b241465dd432af19476e6e958dd07bb1c33daaaba2,19,native split FP64/TPDF
+ensemble420,768000,32,IX/part-iv/finalists.json,ensemble420,7f1aef5d290df4c01271b388d8a570d8bccd063e13b46df84873f1117f14abbd,19,native split FP64/TPDF
+ensemble31,768000,32,IX/part-iv/finalists.json,ensemble31,414462a821dfcefc415b44f4437c429335f802c5131738361cdd1a4a8b194e39,31,native split FP64/TPDF
+matchedReach,768000,32,IX/part-iv/finalists.json,matchedReach,19f2fe25e539ca2540a8e4bba7896808b97c0d446742ddf83dab75374f8b531f,19,native split FP64/TPDF
+reach400R,768000,32,IX/part-iv/finalists.json,reach400R,ab9ff6a9f016586e27a7e453f14db6834a8ed3bf38c8cd36764ee88d7e92fe7b,19,native split FP64/TPDF
+retune360,768000,32,IX/part-iv/search-banks.json,row 39 in search.csv,1cc6dfd6bc65242d9261a233f8f720b09d1f65936b7fc8c645519c6b566a4ea0,19,native split FP64/TPDF
+feather,768000,32,XI/frozen-banks.json,feather,18572f508dc47792f98f01d0cb0eb98dc10acf357bca6d4508b4e484212035c6,2,native split FP64/TPDF
+moderate,768000,32,XI/frozen-banks.json,moderate,410333ed3efcc8d30fd50d60e40a130c397b690b7ed0c6e935f16718ec31dc1a,6,native split FP64/TPDF
+source2,768000,32,XI/frozen-banks.json,source2,89d55d9b8693d38cbb021747d3ce4f1d95e7ab1fdb7f955e03909aea38d5ccd1,12,native split FP64/TPDF
+bridge,768000,32,XI/frozen-banks.json,bridge,2d16e7cafb4b492ebf3f6d9987460448af3378188c5146124c8dacd0390dd0d7,16,native split FP64/TPDF
+deep125,768000,32,XI/frozen-banks.json,deep125,7b910dfb5df9dc703528928e3764461a7b7b96c49700599ade6da5010afbd4a8,20,native split FP64/TPDF
+hump2,768000,32,XI/frozen-banks.json,hump2,cf15f277e62674fd9c6772212980266c26cf0448fc0a0662e42f00cd853135c6,17,native split FP64/TPDF
+hump4,768000,32,XI/frozen-banks.json,hump4,18f637728f0a450a5b6285aa1869611a4e44cd6f462ba539fec515c13843d689,18,native split FP64/TPDF
+gentle,768000,32,XI/challengers.json,gentle,3551d95048a471c28bdb3eecfdc0fb04042016523c1146760e55c773939a6c22,6,native split FP64/TPDF
+twopole,768000,32,XI/challengers.json,twopole,bc6be2a2e65b40d7113f750a8fa20cb7f1359cc08e8aec223e684e6324ab671e,2,native split FP64/TPDF
+one_strict,768000,32,XI/one-section.json,one_strict,6bd11cf5f8d6dca8bbd5ee139623c229ed0d87746f6e1ca1af0d5d6f0f94c506,2,native split FP64/TPDF
+one_relaxed,768000,32,XI/one-section.json,one_relaxed,3849bfd6ab8794d1ede7ce769c9150685114bf1c551969724dec41a37a0c0ede,2,native split FP64/TPDF

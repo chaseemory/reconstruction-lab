@@ -1,0 +1,90 @@
+[
+  {
+    "name": "one_strict",
+    "fs": 705600,
+    "sos": [
+      [
+        -1.92365142826292,
+        0.9380571258053598,
+        -1.6964169800274993,
+        0.7452420644101905
+      ]
+    ],
+    "sha256": "6bd11cf5f8d6dca8bbd5ee139623c229ed0d87746f6e1ca1af0d5d6f0f94c506",
+    "origin": {
+      "n": 2,
+      "cap": 1.0,
+      "shape": "strict",
+      "trial": 2,
+      "draw5": 3.341917003130135e-06,
+      "source": 11.358678926104766
+    },
+    "coordinate": "normalized source Nyquist"
+  },
+  {
+    "name": "one_strict",
+    "fs": 768000,
+    "sos": [
+      [
+        -1.92365142826292,
+        0.9380571258053598,
+        -1.6964169800274993,
+        0.7452420644101905
+      ]
+    ],
+    "sha256": "6bd11cf5f8d6dca8bbd5ee139623c229ed0d87746f6e1ca1af0d5d6f0f94c506",
+    "origin": {
+      "n": 2,
+      "cap": 1.0,
+      "shape": "strict",
+      "trial": 2,
+      "draw5": 3.341917003130135e-06,
+      "source": 11.358678926104766
+    },
+    "coordinate": "normalized source Nyquist"
+  },
+  {
+    "name": "one_relaxed",
+    "fs": 705600,
+    "sos": [
+      [
+        -1.9126303412172452,
+        0.9293738305013873,
+        -1.6805322640501177,
+        0.7596935233036208
+      ]
+    ],
+    "sha256": "3849bfd6ab8794d1ede7ce769c9150685114bf1c551969724dec41a37a0c0ede",
+    "origin": {
+      "n": 2,
+      "cap": 1.0,
+      "shape": "relaxed",
+      "trial": 2,
+      "draw5": 0.9949036877821026,
+      "source": 14.08602708960954
+    },
+    "coordinate": "normalized source Nyquist"
+  },
+  {
+    "name": "one_relaxed",
+    "fs": 768000,
+    "sos": [
+      [
+        -1.9126303412172452,
+        0.9293738305013873,
+        -1.6805322640501177,
+        0.7596935233036208
+      ]
+    ],
+    "sha256": "3849bfd6ab8794d1ede7ce769c9150685114bf1c551969724dec41a37a0c0ede",
+    "origin": {
+      "n": 2,
+      "cap": 1.0,
+      "shape": "relaxed",
+      "trial": 2,
+      "draw5": 0.9949036877821026,
+      "source": 14.08602708960954
+    },
+    "coordinate": "normalized source Nyquist"
+  }
+]

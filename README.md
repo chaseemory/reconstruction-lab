@@ -6,7 +6,7 @@ This project began with a relatively modest question about pre-echo in digital r
 
 What followed was a somewhat disproportionate investigation into windowed-sinc interpolation, million-tap filters, SIMD optimization, the limitations of double precision, and eventually exact wide-integer convolution using floating-point matrix hardware. At various points, the limiting factor was computational throughput, coefficient representation, accumulation order, output rounding, and our increasingly unreasonable expectations of reconstruction accuracy.
 
-[Browse the ten research chapters](research/README.md) · [Reproduce the experiments](REPRODUCE.md) · [Coefficient catalog](coefficients/README.md) · [Original research brief](research/01-from-pre-echo-to-a-pi-filter/BRIEF.md)
+[Browse the eleven research chapters](research/README.md) · [Reproduce the experiments](REPRODUCE.md) · [Coefficient catalog](coefficients/README.md) · [Original research brief](research/01-from-pre-echo-to-a-pi-filter/BRIEF.md)
 
 ## 1. From pre-echo to a filter the Pi could run
 
@@ -217,6 +217,12 @@ Part IV trades some of that extreme suppression for less noise near the audible 
 How much of Standard’s transient timing survives integer PCM? On the historical 141 cases at 48 → 768 kHz, the pre-quantization waveform had **0.424 as RMS full-band crest displacement**. At 32 bits it became **1.38 ps with flat TPDF, 4.34 ps with the retuned inverse Chebyshev and 11.9 ps with direct order 48**. The deepest in-band shaper moved crests farther in the full-band waveform. Restoring the original source bandwidth changed the ranking again. Reach 400R gave **−335.9 dBFS** of total waveform error under the protected 24 kHz projection, compared with **−217.3 dBFS** for direct order 48. [The Temporal Gauntlet](research/10-the-temporal-gauntlet/README.md) · [Measured distributions](research/10-the-temporal-gauntlet/figures/distributions.png) · [Bandwidth and boundary conventions](research/10-the-temporal-gauntlet/METHODS.md)
 
 On a common, smoothly tapered projection supported strictly below 20 kHz, several 32-bit shapers preserved Standard’s **−336.7 dBFS** waveform RMS and **0.0123 as** crest RMS to the reported precision. The literal brick-wall reconstruction of a short PCM record gave a different answer because its endpoints are part of that waveform. Lab X preserves both results, the signed per-feature shifts, and tests of how well derivative-weighted noise power predicts timing on held-out signals. [Stage crossover](research/10-the-temporal-gauntlet/stage-crossover.csv) · [Held-out moment predictions](research/10-the-temporal-gauntlet/rank-correlations.csv) · [Reproduction and raw evidence](research/10-the-temporal-gauntlet/REPRODUCE.md)
+
+## 11. The Last Stand of Noise Shaping
+
+How much full-band timing accuracy does useful source-band suppression cost? At both 16× rates, a single biquad suppressed the entire source band by **14.09 dB** while keeping each of the three full-band noise moments within **+1 dB** of flat TPDF. On the historical 768 kHz, 32-bit cohort, full-band crest RMS rose from **1.38 to 1.45 ps** and protected-source crest RMS fell from **25.2 to 5.41 fs**. Across the broadly monotonic designs the trade-off was nearly linear, with roughly 15 dB of source suppression available per 1 dB of ideal worst-moment cost. [The Last Stand of Noise Shaping](research/11-the-last-stand-of-noise-shaping/README.md) · [Ideal and verified finite frontiers](research/11-the-last-stand-of-noise-shaping/figures/frontier-source.png) · [Operating points at both depths](research/11-the-last-stand-of-noise-shaping/operating-points.csv)
+
+Flat TPDF remains our recommended default. The single biquad is the optional candidate for users who prioritize protected-source fidelity. A deliberately nonmonotonic design did beat flat TPDF on maximum-slope timing, reducing RMS from 206 to 131 ps, but concentrated noise around 27 kHz and more than tripled crossing displacement. [Optimized noise hump](research/11-the-last-stand-of-noise-shaping/figures/hump-and-moments.png) · [Paired seed measurements](research/11-the-last-stand-of-noise-shaping/seed-intervals.csv) · [Reproduce Lab XI](research/11-the-last-stand-of-noise-shaping/REPRODUCE.md)
 
 ## What actually reaches the DAC?
 
