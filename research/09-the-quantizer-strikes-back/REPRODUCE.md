@@ -84,3 +84,7 @@ The physical Pi follow-up uses a dependency-free timing harness, per-thread Linu
 | What changed with precision? | [Native versus high precision](attribution.csv) · [Per-operation replay](operation-errors.csv) · [Coefficient rounding](coefficient-width.csv) · [State rounding](state-width.csv) |
 | Did the actual Raspberry Pi feed the SMSL at both 16× rates and depths? | [USB playback](pi4/usb-playback.csv) · [Captured PCM accuracy](pi4/usb-noise.csv) · [Native reproduction](pi4/README.md) |
 | What did the M1 actually run? | [M1 native](bench-m1.csv) · [M1 three-worker pipeline](pipeline-m1.csv) · [Long buffered trial](pipeline-long-m1.csv) |
+
+## Part III evidence and reproduction
+
+The stability and precision-frontier extension lives in the same chapter. Its search, native arithmetic controls, measurement fixtures and physical streaming harnesses have their own working directory. [Part III reproduction instructions and evidence index](part-iii/REPRODUCE.md)

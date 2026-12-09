@@ -1,0 +1,5 @@
+rate,bits,audio_seconds,frames,duration_source,quant_cpu_pct,xruns,work_trace,submitted_hw_pointer,sampled_running,sampled_nonrunning
+705600,24,300.00181405895694,211681280,accepted frames and successful ALSA drain,12.389876883109551,0.0,True,,,
+705600,32,3600.0014512471657,2540161024,accepted frames and successful ALSA drain,12.269909148313648,0.0,True,,,
+768000,32,3600.0,2764800000,accepted frames and successful ALSA drain,14.171982299666666,0.0,True,,,
+768000,24,386.32933984375,296700933,live ALSA hw_ptr immediately before requested stop,14.296092557282252,,False,296716357,77,1

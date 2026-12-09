@@ -1,0 +1,24 @@
+{
+  "machine": "arm64",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "cpu": "Apple M1",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "historical_sha256": {
+    "kernel.cpp": "877a25bb6e07ee4f4d0e29809d651b24b43fbdfa7056811f61c45381fbcc04cb",
+    "finalists.json": "269ea5c10f7845d89d0c4bb71ab407338e4612cd9f6f1d2a8db0404de299e6c1",
+    "verification.csv": "e808be33c917570c14dff78b4de45976925b0c23f006f2f28e2578d8a97e022c",
+    "pi4/capture-runs.csv": "97618dcad4eb84c1211b092f83d523d6505f7835d7cd53ae44e9f9de125951fd",
+    "pi4/usb-noise.csv": "e4e7f6e0016ba30fbea575da10ae8837d30b168c50ebd692c44b0c43bfc073ba",
+    "pi4/usb_pipeline.cpp": "aba9a18a2048c075f0e1273caa86be4451efcc72f8e17aec84f7e2baa0c90a4c",
+    "pi4/worker.csv": "41d1af1a13d6f90651ed345aae30e805916de58f4d4465540b6de2b2365e54d1"
+  },
+  "recipe_sha256": {
+    "picks.json": "e611254521d6918483982166cd88a20cda5b4c2475deae1dd5e7ccffffbf901c",
+    "shelves.json": "e5e4a7c85cb8740518ecdce2739c73a5bf4de8c571629d68e12e47ba3a153d7d",
+    "bounded.json": "d5819af481f240dd0c3958b3f0b350dfe53531c170d1a25b9b3a187bce5da5a7",
+    "free-sos.json": "aa14557e1d8328091827d666f1d450357862fc990e14c90708149c19e1e764f6"
+  }
+}
