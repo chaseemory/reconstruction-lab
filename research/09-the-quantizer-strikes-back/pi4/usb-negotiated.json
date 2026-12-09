@@ -1,0 +1,50 @@
+[
+  {
+    "trial": "usb-00",
+    "fs": 705600,
+    "bits": 32,
+    "params": "access: RW_INTERLEAVED\nformat: S32_LE\nsubformat: STD\nchannels: 2\nrate: 705600 (705600/1)\nperiod_size: 2048\nbuffer_size: 16384\nSMSL SMSL USB AUDIO at usb-0000:01:00.0-1.2, high speed : USB Audio\n\nPlayback:\n  Status: Running\n    Interface = 1\n    Altset = 1\n    Packet Size = 776\n    Momentary freq = 705694 Hz (0x58.3638)\n    Feedback Format = 16.16"
+  },
+  {
+    "trial": "usb-01",
+    "fs": 705600,
+    "bits": 24,
+    "params": "access: RW_INTERLEAVED\nformat: S32_LE\nsubformat: STD\nchannels: 2\nrate: 705600 (705600/1)\nperiod_size: 2048\nbuffer_size: 16384\nSMSL SMSL USB AUDIO at usb-0000:01:00.0-1.2, high speed : USB Audio\n\nPlayback:\n  Status: Running\n    Interface = 1\n    Altset = 1\n    Packet Size = 776\n    Momentary freq = 705693 Hz (0x58.3630)\n    Feedback Format = 16.16"
+  },
+  {
+    "trial": "usb-02",
+    "fs": 768000,
+    "bits": 24,
+    "params": "access: RW_INTERLEAVED\nformat: S32_LE\nsubformat: STD\nchannels: 2\nrate: 768000 (768000/1)\nperiod_size: 2048\nbuffer_size: 16384\nSMSL SMSL USB AUDIO at usb-0000:01:00.0-1.2, high speed : USB Audio\n\nPlayback:\n  Status: Running\n    Interface = 1\n    Altset = 1\n    Packet Size = 776\n    Momentary freq = 768101 Hz (0x60.0338)\n    Feedback Format = 16.16"
+  },
+  {
+    "trial": "usb-03",
+    "fs": 768000,
+    "bits": 32,
+    "params": "access: RW_INTERLEAVED\nformat: S32_LE\nsubformat: STD\nchannels: 2\nrate: 768000 (768000/1)\nperiod_size: 2048\nbuffer_size: 16384\nSMSL SMSL USB AUDIO at usb-0000:01:00.0-1.2, high speed : USB Audio\n\nPlayback:\n  Status: Running\n    Interface = 1\n    Altset = 1\n    Packet Size = 776\n    Momentary freq = 768103 Hz (0x60.0348)\n    Feedback Format = 16.16"
+  },
+  {
+    "trial": "usb-04",
+    "fs": 768000,
+    "bits": 32,
+    "params": "access: RW_INTERLEAVED\nformat: S32_LE\nsubformat: STD\nchannels: 2\nrate: 768000 (768000/1)\nperiod_size: 2048\nbuffer_size: 16384\nSMSL SMSL USB AUDIO at usb-0000:01:00.0-1.2, high speed : USB Audio\n\nPlayback:\n  Status: Running\n    Interface = 1\n    Altset = 1\n    Packet Size = 776\n    Momentary freq = 768102 Hz (0x60.0340)\n    Feedback Format = 16.16"
+  },
+  {
+    "trial": "usb-05",
+    "fs": 768000,
+    "bits": 24,
+    "params": "access: RW_INTERLEAVED\nformat: S32_LE\nsubformat: STD\nchannels: 2\nrate: 768000 (768000/1)\nperiod_size: 2048\nbuffer_size: 16384\nSMSL SMSL USB AUDIO at usb-0000:01:00.0-1.2, high speed : USB Audio\n\nPlayback:\n  Status: Running\n    Interface = 1\n    Altset = 1\n    Packet Size = 776\n    Momentary freq = 768101 Hz (0x60.0338)\n    Feedback Format = 16.16"
+  },
+  {
+    "trial": "usb-06",
+    "fs": 705600,
+    "bits": 32,
+    "params": "access: RW_INTERLEAVED\nformat: S32_LE\nsubformat: STD\nchannels: 2\nrate: 705600 (705600/1)\nperiod_size: 2048\nbuffer_size: 16384\nSMSL SMSL USB AUDIO at usb-0000:01:00.0-1.2, high speed : USB Audio\n\nPlayback:\n  Status: Running\n    Interface = 1\n    Altset = 1\n    Packet Size = 776\n    Momentary freq = 705692 Hz (0x58.3628)\n    Feedback Format = 16.16"
+  },
+  {
+    "trial": "usb-07",
+    "fs": 705600,
+    "bits": 24,
+    "params": "access: RW_INTERLEAVED\nformat: S32_LE\nsubformat: STD\nchannels: 2\nrate: 705600 (705600/1)\nperiod_size: 2048\nbuffer_size: 16384\nSMSL SMSL USB AUDIO at usb-0000:01:00.0-1.2, high speed : USB Audio\n\nPlayback:\n  Status: Running\n    Interface = 1\n    Altset = 1\n    Packet Size = 776\n    Momentary freq = 705693 Hz (0x58.3630)\n    Feedback Format = 16.16"
+  }
+]

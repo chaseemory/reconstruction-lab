@@ -43,7 +43,9 @@ def main():
     with np.load(D/'traces-m1.npz') as z:
         for r in rows('bench-m1'):
             t=z[r['trial']][1];checked(len(t)==int(r['reps']) and np.sum(t>float(r['deadline_us']))==int(r['late']))
-    for p in D.glob('*.py'):ast.parse(p.read_text())
+    import subprocess,sys
+    subprocess.run([sys.executable,D/'pi4/verify.py'],check=True)
+    for p in D.rglob('*.py'):ast.parse(p.read_text())
     for p in D.glob('*.md'):
         for dest in re.findall(r'\]\(([^)]+)\)',p.read_text()):
             if '://' not in dest and not dest.startswith('#'):

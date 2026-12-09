@@ -70,7 +70,7 @@ The native driver runs scalar split (mode 0), conventional full-scale FP64 (1), 
 
 The scratch three-worker pipeline uses the actual packed FIR, a persistent bank of moving PEQ filters and the stereo quantizer. Two bounded queues connect three native calls dispatched by independent host threads; verification, allocation, transfers and Python scheduling contribute to total latency. Each 128-frame source block produces 2,048 stereo output frames. The producer releases at source rate, and end-to-end completion is judged against the nominal release plus the stated reservoir. Workers are unpinned on macOS. Buffered deadlines model a primed consumer. They do not measure a physical USB stream.
 
-The native timing driver also supports 64-bit Linux on ARM. With the Pi hold lifted, `IX_PIN=3 python3 benchmark.py` on the Pi runs the isolated worker on core 3 and records Linux-specific files. Set the affinity to the worker core actually reserved for the trial. The Linux host must expose the thermal/frequency sysfs files for telemetry. For hardware counters, wrap a representative native invocation in an available `perf stat` environment and record multiplexing and affinity. The M1 streaming PEQ harness uses a Darwin dylib and is not a Pi pipeline qualification. No Pi timing or temperature values are extrapolated in this report.
+The physical Pi follow-up uses a dependency-free timing harness, per-thread Linux hardware counters, the same packed FIR and Rust PEQ, and a separate ALSA writer. The board sends stereo S32_LE directly to the SMSL. The archive includes per-block traces, observed hardware parameters, sampled temperature and frequency, and independent measurement of the exact integers submitted to ALSA. [Pi reproduction guide and audit](pi4/README.md)
 
 ## Evidence map
 
@@ -82,4 +82,5 @@ The native timing driver also supports 64-bit Linux on ARM. With the Pi hold lif
 | How can such small numbers be measured? | [Independent FIR/FFT check](independent-meter.csv) · [Dynamic range injection](sensitivity.csv) · [Deep measurements](deep-meter.csv) · [Finite-record discrepancy](finite-record.csv) |
 | What happens on silence, near DC and overload? | [Exact record means](dc-duration.csv) · [Line tests](line-tests.csv) · [Distribution](innovation-histogram.csv) · [Rail probes](production-rails.csv) · [Real intersample overload](overshoot.csv) |
 | What changed with precision? | [Native versus high precision](attribution.csv) · [Per-operation replay](operation-errors.csv) · [Coefficient rounding](coefficient-width.csv) · [State rounding](state-width.csv) |
-| What did the hardware actually run? | [M1 native](bench-m1.csv) · [M1 three-worker pipeline](pipeline-m1.csv) · [Long buffered trial](pipeline-long-m1.csv) |
+| Did the actual Raspberry Pi feed the SMSL at both 16× rates and depths? | [USB playback](pi4/usb-playback.csv) · [Captured PCM accuracy](pi4/usb-noise.csv) · [Native reproduction](pi4/README.md) |
+| What did the M1 actually run? | [M1 native](bench-m1.csv) · [M1 three-worker pipeline](pipeline-m1.csv) · [Long buffered trial](pipeline-long-m1.csv) |

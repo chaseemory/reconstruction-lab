@@ -1,0 +1,28 @@
+{
+  "board": "Raspberry Pi 4 Model B Rev 1.2",
+  "kernel": "7.3.7-1-aarch64-ARCH",
+  "architecture": "aarch64",
+  "gcc": "g++ (GCC) 16.1.1 20260430",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25) (Arch Linux rust 1:1.100.1-1.1)",
+  "alsa": "aplay: version 1.2.16 by Jaroslav Kysela <perex@perex.cz>",
+  "governor": "performance",
+  "frequency_khz": "1500000",
+  "thermal_trip_millic": "90000",
+  "perf_paranoid": "2",
+  "build_flags": "-O3 -std=c++17 -mcpu=cortex-a72 -ffp-contract=off (quantizer); -O3 -mcpu=cortex-a72 (FIR); cargo --release --offline (PEQ)",
+  "affinity": {
+    "FIR": 1,
+    "PEQ": 2,
+    "quantizer": 3,
+    "ALSA writer": 0
+  },
+  "kernel_scheduler": "ordinary SCHED_OTHER",
+  "source_sha256": {
+    "kernel.cpp": "877a25bb6e07ee4f4d0e29809d651b24b43fbdfa7056811f61c45381fbcc04cb",
+    "interpolate.cpp": "f7678171168710bbf1a46c80f15921e82375b74d727c27eb110a60ac9c66a977",
+    "standard.lanes": "32dcbaa8d0a1e4adc1ee79ed3cd8a1593412d4ab71d1c493fa411cb5aa15ceb4",
+    "eq/src/lib.rs": "df800ccdde2813d3c368d2980176ce093b37922f5fd0ea3c566cbb4fda581a15",
+    "eq/Cargo.lock": "123140852f8f06c591e0c11d65610c77fdd12905269b89eff3f63c7d4161b892",
+    "crates/contour-dsp/src/bell.rs": "97d9aeaf0be349e00e35146e5b364b9d0f5d5a4f7d0ea2fd18131f31429ce4e3"
+  }
+}

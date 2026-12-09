@@ -10,7 +10,7 @@ python3 tools/check_banks.py
 
 This verifies the SHA-256 manifest of 68 canonical study banks and the recorded digests of research sources. It then derives all four factors for the dense-only and compatibility configurations, compares the dense results with independently generated bespoke banks, and checks the packed β=36 4× result against the deployment SHA-256 recorded in the study. To save a set of your own, use the [coefficient catalog](coefficients/README.md).
 
-The [chapter index](research/README.md) links the reproduction guide for each study. The final-stage quantizer has a standalone numerical replay and a separate private-music and worker pipeline replay. [Quantizer reproduction guide](research/09-the-quantizer-strikes-back/REPRODUCE.md)
+The [chapter index](research/README.md) links the reproduction guide for each study. The final-stage quantizer has a standalone numerical replay and a separate private-music and worker pipeline replay. [Quantizer reproduction guide](research/09-the-quantizer-strikes-back/REPRODUCE.md) · [Native Pi and USB replay](research/09-the-quantizer-strikes-back/pi4/README.md)
 
 ## Repeating measurements
 

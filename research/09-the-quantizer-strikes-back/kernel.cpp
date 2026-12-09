@@ -112,7 +112,7 @@ static void simd(Quant& v,const double* src,int32_t* dst){
     double dr[2]={dither(v,0),dither(v,1)};
     float64x2_t fb=vdupq_n_f64(0);float64x2_t s[max_sections],t[max_sections];
     for(int i=0;i<v.sections;i++){
-        s[i]={v.state[0][i][0],v.state[1][i][0]};t[i]={v.state[0][i][1],v.state[1][i][1]};fb+=s[i];
+        s[i]=float64x2_t{v.state[0][i][0],v.state[1][i][0]};t[i]=float64x2_t{v.state[0][i][1],v.state[1][i][1]};fb+=s[i];
     }
     auto u=frac+fb;auto offset=vrndmq_f64(u+vld1q_f64(dr)+vdupq_n_f64(.5));auto y=base+offset;
     if(!(std::abs(src[0])<=1 && std::abs(src[1])<=1 && y[0]>=-v.scale&&y[0]<v.scale&&y[1]>=-v.scale&&y[1]<v.scale)){
