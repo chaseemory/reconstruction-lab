@@ -2,9 +2,13 @@
 
 **How accurately can we reconstruct the waveform between audio samples, what does that accuracy cost, and where do the returns from additional computation end?**
 
+*Diminishing returns, undiminished enthusiasm.*
+
 This project began with a relatively modest question about pre-echo in digital reconstruction filters. Purifi showed how passband ripple can create faint copies of a transient before and after it. We wanted to see how far we could push those echoes down with an oversampling filter that could run on a Raspberry Pi 4 for Contour. [Purifi’s pre-echo article](https://purifi-audio.com/blog/tech-notes-1/dac-filters-pre-echo-26)
 
 What followed was a somewhat disproportionate investigation into windowed-sinc interpolation, million-tap filters, SIMD optimization, the limitations of double precision, and eventually exact wide-integer convolution using floating-point matrix hardware. At various points, the limiting factor was computational throughput, coefficient representation, accumulation order, output rounding, and our increasingly unreasonable expectations of reconstruction accuracy.
+
+Much of this investigation ran on a fanless M1 MacBook Air, now affectionately known as the **Rontism Reactor Mark I**. It was purchased for considerably less ambitious purposes.
 
 [Browse the eleven research chapters](research/README.md) · [Reproduce the experiments](REPRODUCE.md) · [Coefficient catalog](coefficients/README.md) · [Original research brief](research/01-from-pre-echo-to-a-pi-filter/BRIEF.md)
 
@@ -101,6 +105,8 @@ All of the following designs preserve 98.09% of input Nyquist. The table shows t
 The first four rows use the matched 141-case historical cohort. Q128 uses a separate 14-case diagnostic cohort and is not a directly matched comparison. No native M1 runtime cost is reported for that Q128 configuration. [Numerical and cost results](research/07-beyond-binary64/README.md)
 
 In the separate 14-case Q128 diagnostic, one independently verified crest displacement was **6.1981 × 10⁻⁴⁰ seconds**. Independent multiprecision root evaluation differed by about 5.8 × 10⁻⁵³ seconds. That displacement belongs to the mathematical waveform. We had run out of useful SI prefixes long before running out of mathematical questions. [Diagnostic data](research/07-beyond-binary64/deep-summary.csv) · [Independent root checks](research/07-beyond-binary64/root-validation.csv)
+
+A rontosecond is 10⁻²⁷ seconds; a quectosecond is 10⁻³⁰ seconds. Neither was a unit of time we had anticipated needing in an audio reconstruction project. We call the pursuit of such thoroughly unnecessary numerical temporal precision **Rontism**. It is a research philosophy, not a claim about human hearing.
 
 <a id="8-ordinary-decibels"></a>
 
@@ -204,11 +210,17 @@ SoX reached −177.7 dB relative to signal RMS on the 20 kHz music. Its two reco
 
 ## 9. The Quantizer Strikes Back
 
+Having spent seven chapters reducing reconstruction error to levels of questionable practical significance, and an eighth putting those results in context, we encountered an inconvenient fact: the DAC still expects integers.
+
+The quantizer was not particularly impressed by our attoseconds.
+
 The last conversion in the playback chain changes the scale of the problem. At 768 kHz our existing TPDF quantizer measured **−205.6 dBFS** of integrated DC–20 kHz error at 32 bits. By shaping the final quantization error we measured **−335.8 dBFS at 32 bits and −334.2 dBFS at 24 bits**, relative to the actual FP64 samples arriving from the DSP. The compact designs raised peak ultrasonic noise gain by **12.6 and 16.2 dB**, respectively. Seven lossless excerpts processed through Standard and moving PEQ agreed with the analytical tests. [Quantizer study](research/09-the-quantizer-strikes-back/README.md) · [Measured operating points](research/09-the-quantizer-strikes-back/operating-points.csv) · [Music results](research/09-the-quantizer-strikes-back/music.csv)
 
 That performance depends on both output rate and how noise is measured. Keeping noise below the unshaped density through 40 kHz makes −330 dBFS expensive at 8× and rules out modest-gain solutions at 4×. Clipping or abruptly cutting a record can raise its measured low-frequency error by many tens of decibels. The physical Pi 4 subsequently delivered **581.6 million stereo frames** to an SMSL USB DAC across 705.6 and 768 kHz compact-design trials with zero ALSA underruns. At 768 kHz/32 bits, Standard interpolation, 12 moving/static PEQ bands and quantization used **52.9%, 18.7% and 8.8%** of their respective cores. The USB-bound PCM measured **−335.98 dBFS** relative to its post-PEQ input. [Gain bounds](research/09-the-quantizer-strikes-back/jensen.csv) · [Finite-record measurements](research/09-the-quantizer-strikes-back/finite-record.csv) · [Buffered M1 pipeline](research/09-the-quantizer-strikes-back/pipeline-long-m1.csv) · [Pi playback and captured words](research/09-the-quantizer-strikes-back/README.md#physical-raspberry-pi-4-and-smsl-usb-playback)
 
 Part III reached **−494.79 dBFS** in captured Pi USB output words at 768 kHz and 32 bits with split FP64, a 40 kHz guard and less than +18 dB peak noise gain. The recommended 18th/19th-order shapers completed one physical hour at each 16× rate with 32-bit PCM and zero ALSA underruns. At 768 kHz the quantizer used 14.17% of one Pi core. The report also locates the 8× limit, bounds every stored feedback state, and measures the additional ultrasonic noise and CPU time needed for a −753 dBFS double-double control. [Stability and the precision frontier](research/09-the-quantizer-strikes-back/part-iii/README.md) · [Physical playback durations](research/09-the-quantizer-strikes-back/part-iii/playback-durations.csv) · [Reproduction and evidence](research/09-the-quantizer-strikes-back/part-iii/REPRODUCE.md)
+
+The original quantization objective was −330 dBFS. Somewhere along the way, this ceased to function as a stopping criterion.
 
 Part IV trades some of that extreme suppression for less noise near the audible band. At 768 kHz, **Reach 400R** holds the historical order and maximum pole radius, lowers integrated 30–40 kHz noise by **12.26 dB**, and measures **−400 dBFS at 32 bits and −352 dBFS at 24 bits**. The report compares the actual spectra, held-out downstream filters and nonlinear mixing at equal total noise power. [Beyond the Guard Band](research/09-the-quantizer-strikes-back/part-iv/README.md) · [Frequency-response overlays](research/09-the-quantizer-strikes-back/part-iv/responses-768000.png) · [Methods and evidence](research/09-the-quantizer-strikes-back/part-iv/REPRODUCE.md)
 
@@ -222,11 +234,44 @@ On a common, smoothly tapered projection supported strictly below 20 kHz, severa
 
 How much full-band timing accuracy does useful source-band suppression cost? At both 16× rates, a single biquad suppressed the entire source band by **14.09 dB** while keeping each of the three full-band noise moments within **+1 dB** of flat TPDF. On the historical 768 kHz, 32-bit cohort, full-band crest RMS rose from **1.38 to 1.45 ps** and protected-source crest RMS fell from **25.2 to 5.41 fs**. Across the broadly monotonic designs the trade-off was nearly linear, with roughly 15 dB of source suppression available per 1 dB of ideal worst-moment cost. [The Last Stand of Noise Shaping](research/11-the-last-stand-of-noise-shaping/README.md) · [Ideal and verified finite frontiers](research/11-the-last-stand-of-noise-shaping/figures/frontier-source.png) · [Operating points at both depths](research/11-the-last-stand-of-noise-shaping/operating-points.csv)
 
-Flat TPDF remains our recommended default. The single biquad is the optional candidate for users who prioritize protected-source fidelity. A deliberately nonmonotonic design did beat flat TPDF on maximum-slope timing, reducing RMS from 206 to 131 ps, but concentrated noise around 27 kHz and more than tripled crossing displacement. [Optimized noise hump](research/11-the-last-stand-of-noise-shaping/figures/hump-and-moments.png) · [Paired seed measurements](research/11-the-last-stand-of-noise-shaping/seed-intervals.csv) · [Reproduce Lab XI](research/11-the-last-stand-of-noise-shaping/REPRODUCE.md)
+### A Brief History of Poorly Specified Objectives
+
+Much of the noise-shaping investigation consisted of discovering the consequences of asking a perfectly competent optimizer the wrong question.
+
+Minimizing audible-band noise produced enormous ultrasonic shelves. Protecting an additional guard band moved noise elsewhere. Penalizing broadband noise improved one aspect of the result without necessarily improving temporal fidelity. Finally, optimizing derivative-weighted error produced a spectral distribution sufficiently unconventional that we initially regarded it as a joke.
+
+None of these outcomes was an optimization failure. The optimizers were rather good at their jobs. The difficulty was deciding what we actually wanted to optimize.
+
+### The Cursed Rontist Noise Hump
+
+Minimizing derivative-weighted quantization error rather than total error power led to a curious result: under a source-band noise constraint, the ideal spectrum concentrates noise immediately above the protected band and then falls toward output Nyquist. What began as a somewhat cursed conceptual sketch turned out to have a legitimate mathematical basis.
+
+![Ideal derivative-optimal spectra above; cumulative waveform and derivative noise power for the realized filters below](research/11-the-last-stand-of-noise-shaping/figures/hump-and-moments.png)
+
+Flat TPDF remained our recommended default, with the single biquad initially nominated as the optional candidate for users who prioritize protected-source fidelity. On the historical 768 kHz, 32-bit cohort, Hump 4 reduced full-band maximum-slope RMS displacement from 206 to 131 ps. It concentrated noise around 27 kHz and raised rising zero-crossing RMS displacement from 53 to 180 fs. [Realized hump responses](research/11-the-last-stand-of-noise-shaping/figures/stored-responses.png) · [Matched timing measurements](research/11-the-last-stand-of-noise-shaping/operating-points.csv) · [Paired seed measurements](research/11-the-last-stand-of-noise-shaping/seed-intervals.csv) · [Reproduce Lab XI](research/11-the-last-stand-of-noise-shaping/REPRODUCE.md)
+
+For Part II we kept Hump 2, the first-derivative design. Across the complete 768 kHz, 32-bit corpus, it beat flat TPDF on full-band maximum-slope timing. Unfortunately for Rontism, flat TPDF won the same comparison after each of the three modeled low-pass filters. Reality remains stubbornly dependent on the system boundary. [Paired results by bandwidth](research/11-the-last-stand-of-noise-shaping/part-ii/rontist-vs-flat.csv)
 
 ### Part II — The Final Four
 
 The four frozen quantizers now have matched results for all 1,647 stimulus/offset combinations at each rate and depth. Deep delivered approximately **−330 dBFS over the whole source band** at 24 and 32 bits. On the historical 768 kHz, 32-bit cases, protected-source crest displacement rose from **13.45 zs for unquantized Standard to 16.36 zs with Deep**. Full-band crest RMS was **3.801 ps with Deep and 1.379 ps with flat TPDF**. Rontist (Hump 2) improved full-band maximum-slope RMS on the complete corpus at both depths. It improved complete-corpus crest RMS at 32 bits and worsened it at 24 bits. Flat TPDF remains the default, with Gentle, Deep and Rontist retained for distinct reconstruction objectives. [The Final Four](research/11-the-last-stand-of-noise-shaping/part-ii/README.md) · [Matched results](research/11-the-last-stand-of-noise-shaping/part-ii/comparison.csv) · [Frozen banks and implementation handoff](research/11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)
+
+| Profile | NTF order | Optimization philosophy |
+|---|---:|---|
+| TPDF | 0 | Minimize broadband quantization noise |
+| Gentle | 2 | Modest source-band protection at a small full-band moment cost |
+| Deep | 32 | Preserve approximately −330 dBFS whole-source-band quantization accuracy |
+| Rontist (Hump 2) | 17 | Reduce full-band derivative error at the expense of waveform error |
+
+![The four frozen noise transfer functions at 768 kHz, at both significant output depths](research/11-the-last-stand-of-noise-shaping/part-ii/figures/ntf-768000.png)
+
+![Predicted versus observed RMS shifts for held-out crossings, crests and maximum-slope features at 768 kHz](research/11-the-last-stand-of-noise-shaping/part-ii/figures/prediction.png)
+
+The upper panels predict timing from the error spectrum and feature geometry. The lower panels use the residual measured at each individual feature. Both are compared with the actual displacements on held-out signals. All four profiles have frozen coefficient banks, native measurements and reference vectors for implementation; physical playback and audibility are separate questions.
+
+After investigating noise shapers of up to 96th order, extreme arithmetic precision, mathematical spectral bounds and millions of temporal feature measurements, our recommended default is ordinary TPDF.
+
+We are keeping the other three anyway.
 
 ## What actually reaches the DAC?
 
@@ -243,6 +288,10 @@ After investigating waveform errors spanning hundreds of decibels, we returned t
 Each comparison contains **209,190,912 paired quantization draws per format** from 1,024 dither realizations over the same periodic in-band signals and offsets. Every changed 32-bit code differed by one step. The mixed-width and analytical renders changed exactly the same eight codes, four upward and four downward. Four-row compensation matched five of those eight corrections and changed one additional code, leaving four discrepancies relative to the ideal reference.
 
 The 1,024 dither realizations reuse the same signals and offsets. The counts tell us how rarely wider arithmetic crossed a final quantization boundary on that cohort. [Paired PCM results](research/07-beyond-binary64/dither-summary.csv) · [Individual code changes](research/07-beyond-binary64/dither-locations.csv)
+
+After developing an exact wide-integer convolution architecture, exploiting floating-point matrix hardware for integer arithmetic, and independently validating the results against arbitrary-precision analytical references, we had successfully corrected eight integers.
+
+Our first guess was zero. The dither model predicted 8.65. This was, technically, a victory.
 
 ### Conventional reconstruction gives us lots of different integers
 
@@ -283,11 +332,27 @@ Intersample overshoot matters rather more in an actual playback chain. Even afte
 
 For ordinary Contour playback, we’d keep the FP64 windowed-sinc interpolator. On the historical in-band signals, switching from FP64 to exact Q66 × Q88 convolution changed eight 32-bit codes by one step each. Changing the phase response or putting recorded music into a different transition band bought us much larger differences. SoX also showed how close an existing high-quality software resampler already comes to ideal when the music stays inside its passband.
 
-We started by investigating the pre-echo of conventional reconstruction filters, spent seven investigations establishing a numerical reference, and then returned to the conventional filters with a much better understanding of what we were measuring.
+## What did we actually accomplish?
+
+We started by investigating the pre-echo of conventional reconstruction filters, developed a computationally efficient interpolator that reaches the limits of double precision, and then proceeded well beyond those limits to understand what they meant.
+
+We developed exact wide-integer convolution, corrected eight 32-bit integers, measured transient displacements for which even the newest SI prefixes were woefully inadequate, and investigated how the final quantizer changes the reconstructed waveform.
+
+We discovered that minimizing waveform error does not necessarily minimize every measure of temporal error, that an extraordinarily low audible-band noise floor can come at the expense of full-band fidelity, and that the optimal distribution of quantization noise depends on which property of the waveform we choose to preserve and where we define the system boundary.
+
+The practical result is remarkably simple: a single-stage windowed-sinc interpolator, a small collection of fixed coefficient banks, and four quantization modes with thoroughly characterized trade-offs.
+
+Our recommended default quantizer is TPDF.
 
 **We spent an extraordinary amount of computational effort establishing exactly how much computational effort we didn't need to spend.**
 
 The research was worth doing anyway.
+
+We make no claim that attosecond, yoctosecond, rontosecond or quectosecond reconstruction accuracy is perceptually necessary. The numerical questions were interesting in their own right, and answering them gave us a better understanding of the algorithms we actually intend to use.
+
+**Complexity in the research. Simplicity in the implementation.**
+
+*Diminishing returns, undiminished enthusiasm.*
 
 ## Working in the lab
 
