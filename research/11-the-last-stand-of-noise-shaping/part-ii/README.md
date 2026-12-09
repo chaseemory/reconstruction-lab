@@ -51,6 +51,8 @@ For one matched 768 kHz, 32-bit multitone draw (seed 97), TPDF differed from Gen
 
 ## Implementation decision
 
+The four profiles are intended for implementation in Attokin and Contour at both depths, including Deep at 24 bits. TPDF is the default. Gentle is a practical option. Deep and Rontist are experimental options for controlled comparison. [Profile names and provenance](../../../references/QUANTIZER-PROFILES.md)
+
 - **TPDF** retains the lowest broadband residual and needs no feedback state. Keep it as the 24- and 32-bit default.
 - **Gentle** is the lowest-cost optional source-protection mode at either depth. Its measured 768 kHz, 32-bit historical crest RMS increased by 5% from flat while protected-source crest RMS fell by 79%.
 - **Deep** serves experiments prioritizing the reconstructed source band. Use the exact rate- and depth-specific order-32 bank. The full-band cost is higher at 24 bits, where the stationary broadband residual reaches −132.20 dBFS.

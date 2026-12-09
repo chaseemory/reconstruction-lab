@@ -1,5 +1,7 @@
 # Physical Pi 4 qualification
 
+> **Historical recommendation.** The compact shapers tested on the physical Pi document the decision at this stage. Lab XI Part II supersedes that selection with TPDF, Gentle, Deep and Rontist. [Final comparison](../../11-the-last-stand-of-noise-shaping/part-ii/README.md) · [Current implementation package](../../11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)
+
 The quantizer ran on a 1.5 GHz Raspberry Pi 4 Model B Rev 1.2. The SMSL USB AUDIO device provided the playback clock. Eight ordinary playback runs and twelve numerical capture runs completed without an ALSA XRUN. The tests cover two meaningful boundaries: the integer words accepted by ALSA and the scheduling of the actual USB playback stream. An analog residual, effective analog bit depth or an electrical capture of the USB packets would require separate instrumentation. [Chapter results and recommendation](../README.md#physical-raspberry-pi-4-and-smsl-usb-playback) · [Machine and source fingerprints](host.json)
 
 ## What went through the device

@@ -2,6 +2,8 @@
 
 The folders follow the chapters in the [main README](../README.md). Each chapter opens with its report and keeps its experiments, data and figures together.
 
+Attokin is the intended shared DSP library for these algorithms. TPDF is the default at both depths. Gentle provides optional source protection. Deep and Rontist are experimental implementation modes. [Candidate glossary and coefficient provenance](../references/QUANTIZER-PROFILES.md) · [Four-profile implementation package](11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)
+
 | Chapter | Report | Reproduce |
 |---|---|---|
 | 1 | [From pre-echo to a filter the Pi could run](01-from-pre-echo-to-a-pi-filter/README.md) | [Guide](01-from-pre-echo-to-a-pi-filter/REPRODUCE.md) |

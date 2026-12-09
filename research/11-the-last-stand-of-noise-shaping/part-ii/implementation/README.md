@@ -1,5 +1,7 @@
 # Reference for Attokin and Contour
 
+**Implement all four modes at both depths, including 24-bit Deep.** Attokin is the intended shared DSP library for these algorithms. Contour’s default remains flat TPDF. Gentle is an optional source-protection mode. Deep and Rontist are experimental source-preservation and derivative-fidelity modes. All four need the same implementation quality, reproducibility and lifecycle verification. The listening protocol below tests a separate perceptual question. [Historical names and exact provenance](../../../../references/QUANTIZER-PROFILES.md)
+
 Select by **(profile, input rate, output rate, significant bits)**. The supported inputs are 44,100 and 48,000 Hz, each with exactly 16× output and true signed 24- or 32-bit codes. Reject any other tuple. Use TPDF if the user requests the default. A left-justified 24-bit transport word is formed only after quantization to 24 significant bits.
 
 | Mode | Coefficient selection | SOS count | Positive / negative reserve, output codes |

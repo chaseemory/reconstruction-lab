@@ -1,6 +1,10 @@
 # XI. The Last Stand of Noise Shaping
 
+> **Historical recommendation.** The initial single-biquad nomination document the decision at this stage. Lab XI Part II supersedes that selection with TPDF, Gentle, Deep and Rontist. [Final comparison](part-ii/README.md) · [Current implementation package](part-ii/implementation/README.md)
+
 **Keep flat, full-amplitude TPDF as the default for both 24- and 32-bit PCM. Carry one optional source-band shaper into formal verification.** A single biquad bought 14.09 dB of suppression over the entire input band at both 16× rates. Its largest full-band moment penalty was +1.00 dB, equivalent to 12.2% in RMS for a fixed feature geometry. That is a useful exchange when source-band fidelity has explicit priority. Flat TPDF still minimizes total noise power, uses less CPU and needs no feedback state. The measurements supply no requirement to switch modes automatically with word depth. [Operating points](operating-points.csv) · [Exact single-section coefficients](one-section.json)
+
+[Candidate names, coefficient provenance and implementation status](../../references/QUANTIZER-PROFILES.md)
 
 ## How much suppression does a small timing budget buy?
 
@@ -59,6 +63,8 @@ On the matched historical 768 kHz, 32-bit cohort, the two humps have different p
 The first noise entry uses the theoretical stationary moment of the stored bank. The second subtracts the matched flat total-waveform RMS level from the candidate’s measured level. Each comparison uses the archived population for its view. The timing columns use 423 common accepted feature observations per column. Part II tests Rontist on the expanded corpus, where rare, poorly conditioned crests reverse the 24-bit RMS result. [Stored-bank moments](measured-response.csv) · [Historical native results](operating-points.csv) · [Part II paired results](part-ii/rontist-vs-flat.csv)
 
 ## Production decision
+
+The following was the recommendation at the end of this stage. [Current four-profile selection](part-ii/implementation/README.md)
 
 The proposed optional bank is **one_relaxed**. The same normalized SOS works for both 16× families. Its measured-coefficient moment powers relative to flat are 1.200, 1.259 and 1.251 (+0.792, +1.000 and +0.974 dB). Its mild ultrasonic rise peaks at +1.97 dB, the largest pole radius is 0.872 and its broad-envelope drawdown is 0.995 dB. Conservative positive-rail reserve rounds up to five output codes. The next strict six-pole finalist buys just 0.19 dB more source suppression. [Bank manifest](manifest.csv) · [State and rail bounds](stability.csv) · [Runtime state traces](ordering-and-states.csv)
 

@@ -1,5 +1,7 @@
 # Beyond the Guard Band
 
+> **Historical recommendation.** The Reach 400R verification nomination document the decision at this stage. Lab XI Part II supersedes that selection with TPDF, Gentle, Deep and Rontist. [Final comparison](../../11-the-last-stand-of-noise-shaping/part-ii/README.md) · [Current implementation package](../../11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)
+
 **Carry Reach 400R forward alongside the historical inverse-Chebyshev shaper for Attokin formal verification.** At both 16× rates it keeps the historical order and maximum pole radius. It gives up 10.2 dB of predicted audible suppression at 705.6 kHz and 21.4 dB at 768 kHz. In exchange, it lowers noise in every measured interval from 20 to 80 kHz. The measured stationary DC–20 kHz error is still about **−400 dBFS at 32 bits and −352 dBFS at 24 bits**. Keep the historical bank as the qualified production reference until the new candidate has equivalent integration coverage. [Stored banks](finalists.json) · [Consolidated measurements and costs](comparison.csv) · [Part III hardware qualification](../part-iii/README.md)
 
 ## What changed in the spectrum
@@ -21,6 +23,8 @@ The table uses **32-bit integrated RMS dBFS**, relative to full-scale peak. The 
 The 768 kHz comparison with direct order 48 buys **78.55 dB in 20–30 kHz**, **21.50 dB in 30–40 kHz**, and **1.31 dB broadband**. Against historical order 19 the corresponding gains are **7.57, 12.26 and 0.29 dB**. Some energy does move outward. Above 160 kHz the new design is 0.43 dB louder at 768 kHz and 0.17 dB louder at 705.6 kHz. Its peak increases by 0.64 and 0.17 dB respectively. These differences explain why peak gain alone gives a poor account of the change. [All bands and peak gains](spectral.csv) · [Earlier sharp and stronger-guard controls at 768 kHz](controls-768000.png) · [Corresponding 705.6 kHz controls](controls-705600.png)
 
 ## Which objective earns its cost?
+
+The following was the recommendation at the end of this stage. [Current four-profile selection](../../11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)
 
 | New family | Purpose and outcome |
 |---|---|

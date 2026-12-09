@@ -1,5 +1,7 @@
 # Stability and the precision frontier
 
+> **Historical recommendation.** The order-18/19 default and direct order-48 option document the decision at this stage. Lab XI Part II supersedes that selection with TPDF, Gentle, Deep and Rontist. [Final comparison](../../11-the-last-stand-of-noise-shaping/part-ii/README.md) · [Current implementation package](../../11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)
+
 Part III extends *The Quantizer Strikes Back*. The original single-SOS-bank physical results remain the reference for the compact, lower-gain and deep designs. All new shapers still deliver ordinary signed PCM with independent, fully shaped TPDF. The comparison varies the noise transfer function, arithmetic and worker layout. [Part II physical control records](../pi4/usb-noise.csv) · [Methods](METHODS.md) · [Reproduction and evidence index](REPRODUCE.md)
 
 ## What changes when the guard band is enforced
@@ -90,6 +92,8 @@ The order-48 combined worker's maximum release-to-ready time was 19.24 ms; the s
 ## Operating policy
 
 The [consolidated operating points](operating-points.csv) join stored-response predictions, measured in-band and broadband noise, certified reserve, physical USB captures and isolated Pi costs by bank, rate and depth. Blank entries identify unmeasured combinations.
+
+The following was the recommendation at the end of this stage. [Current four-profile selection](../../11-the-last-stand-of-noise-shaping/part-ii/implementation/README.md)
 
 **Use the rate-specific order-18/19 inverse-Chebyshev design as the 16× default.** It places 32-bit stationary noise below −410 dBFS at both rates, keeps peak noise gain under +18 dB, and has the strongest combination of bounded-state analysis, continuous numerical endurance and physical playback coverage. For a lower-noise option, the historical lower-gain 768 kHz designs reach about −336 dBFS at 24 bits and −338 dBFS at 32 bits. Their peak gains are +14.51 and +10.94 dB respectively. The preference for a lower ultrasonic level is most consequential with 24 significant bits. [Part II USB controls](../pi4/usb-noise.csv) · [Matched Part III measurements](matched.csv)
 
